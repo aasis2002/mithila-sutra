@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ category.name }} Collection — {{ site_settings.site_name }} Nepal{% endblock %}
+{% block meta_description %}{{ category.description|default:"Browse our curated selection of luxury handcrafted pieces."|truncatewords:25 }} Available with Cash on Delivery and WhatsApp inquiry concierge.{% endblock %}
+
+{% block content %}
+<!-- Category Hero Banner with Golden & Black Obsidian Aesthetics -->
+<div class="relative bg-[#080706] text-white py-16 sm:py-20 overflow-hidden border-b border-[#30251D] transition-colors">
+  {% if category.image %}
+    <div class="absolute inset-0 opacity-20 pointer-events-none">
+      <img src="{{ category.image.url }}" alt="{{ category.name }}" class="w-full h-full object-cover">
+    </div>
+  {% endif %}
+  <div class="absolute inset-0 bg-gradient-to-r from-[#080706] via-[#080706]/90 to-transparent pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <nav class="flex items-center text-xs text-[#F8F1E5]/70 mb-4 space-x-2" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}" class="hover:text-[#F4D27A] transition-colors">Home</a>
+      <span>/</span>
+      <a href="{% url 'category_list' %}" class="hover:text-[#F4D27A] transition-colors">Collections</a>
+      <span>/</span>
+      <span class="text-[#F4D27A] font-semibold" aria-current="page">{{ category.name }}</span>
+    </nav>
+
+    <div class="max-w-3xl space-y-3">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1C1612] text-[#F4D27A] text-[11px] font-bold tracking-wider uppercase border border-[#D4AF37]/40 shadow-xs">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse"></span>
+        <span>Curated Mithila Craft</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white mb-3">
+        {{ category.name }}
+      </h1>
+
+      {% if category.description %}
+        <p class="text-sm sm:text-base text-[#F8F1E5]/80 max-w-2xl leading-relaxed font-light">
+          {{ category.description }}
+        </p>
+      {% endif %}
+
+      <div class="pt-4 flex flex-wrap items-center gap-4 text-xs text-[#F8F1E5]/70">
+        <span class="font-semibold text-[#F8F1E5]">{{ paginator.count }} Available Creations</span>
+        <span>•</span>
+        <a href="{{ whatsapp_general_url }}" target="_blank" rel="noopener noreferrer" class="text-[#F4D27A] hover:text-[#D4AF37] transition-colors inline-flex items-center gap-1.5 font-bold">
+          <span>Inquire about bespoke draping &amp; scents on WhatsApp</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Product Grid -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+  {% if products %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      {% for product in products %}
+        {% include 'components/product_card.html' with product=product %}
+      {% endfor %}
+    </div>
+
+    <!-- Pagination with Dark Mode Contrast -->
+    {% if is_paginated %}
+      <div class="mt-14 flex items-center justify-center space-x-2 text-xs sm:text-sm" aria-label="Pagination Navigation">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}" class="px-4 py-2.5 rounded-xl border border-[#E8DCCF] dark:border-[#30251D] bg-white dark:bg-[#1C1612] font-semibold text-[#080706] dark:text-[#F8F1E5] hover:bg-[#F8F1E5] hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors shadow-xs">
+            &larr; Previous
+          </a>
+        {% endif %}
+
+        {% for num in paginator.page_range %}
+          {% if page_obj.number == num %}
+            <span class="w-10 h-10 rounded-xl bg-[#641E2B] text-[#F4D27A] border border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#080706] flex items-center justify-center font-bold shadow-xs" aria-current="page">
+              {{ num }}
+            </span>
+          {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            <a href="?page={{ num }}" class="w-10 h-10 rounded-xl border border-[#E8DCCF] dark:border-[#30251D] bg-white dark:bg-[#1C1612] text-[#080706] dark:text-[#F8F1E5] hover:bg-[#F8F1E5] hover:text-[#641E2B] dark:hover:text-[#F4D27A] flex items-center justify-center font-medium transition-colors shadow-xs">
+              {{ num }}
+            </a>
+          {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}" class="px-4 py-2.5 rounded-xl border border-[#E8DCCF] dark:border-[#30251D] bg-white dark:bg-[#1C1612] font-semibold text-[#080706] dark:text-[#F8F1E5] hover:bg-[#F8F1E5] hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors shadow-xs">
+            Next &rarr;
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+  {% else %}
+    <div class="text-center py-20 bg-white dark:bg-[#1C1612] rounded-3xl border border-dashed border-[#E8DCCF] dark:border-[#30251D] max-w-md mx-auto p-8 shadow-xs">
+      <div class="w-12 h-12 rounded-2xl bg-[#641E2B] border border-[#D4AF37]/50 text-[#F4D27A] flex items-center justify-center mx-auto mb-4 font-serif text-xl font-bold">
+        M
+      </div>
+      <h3 class="font-serif text-2xl font-bold text-[#080706] dark:text-[#F4D27A] mb-2">Collection Expanding</h3>
+      <p class="text-xs sm:text-sm text-[#30251D]/70 dark:text-[#F8F1E5]/70 mb-6 leading-relaxed">
+        New pieces for {{ category.name }} are currently being crafted at our Biratnagar atelier. Connect with our concierge to preview or place bespoke requests.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="{% url 'product_list' %}" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#641E2B] hover:bg-[#7E2637] text-[#F4D27A] border border-[#D4AF37]/40 text-xs font-bold uppercase tracking-wider transition-colors shadow-xs">
+          View Complete Catalog
+        </a>
+        <a href="{{ whatsapp_general_url }}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb355] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-xs border border-emerald-400/30">
+          WhatsApp Concierge
+        </a>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: mithila-sutra
+    runtime: python
+    plan: free
+    region: singapore # Closest free region to Nepal
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn wearwell.wsgi:application --workers 2 --threads 4"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        value: ".onrender.com,localhost,127.0.0.1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mithila-sutra-db
+          property: connectionString
+      - key: DJANGO_SUPERUSER_USERNAME
+        value: admin
+      - key: DJANGO_SUPERUSER_EMAIL
+        value: concierge@mithilasutra.com
+      - key: DJANGO_SUPERUSER_PASSWORD
+        generateValue: true
+
+databases:
+  - name: mithila-sutra-db
+    plan: free
+    region: singapore
+    databaseName: mithilasutradb
+    user: mithilasutra_user

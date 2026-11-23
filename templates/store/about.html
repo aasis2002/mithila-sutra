@@ -1,0 +1,404 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Story &amp; Artisanal Craft — {{ site_settings.site_name }} Nepal{% endblock %}
+{% block meta_description %}{{ site_settings.tagline }}. Handcrafted silk sarees, bespoke bridal draping, and artisanal candle artistry in Biratnagar-01, Morang, Nepal. Follow us on Instagram, TikTok, Facebook, or visit our atelier studio.{% endblock %}
+
+{% block content %}
+<!-- Luxury Hero Header with Mithila Sutra Brand Contrast -->
+<div class="bg-gradient-to-b from-[#F4EBE1] via-[#F8F1E5] to-transparent dark:from-[#15100C] dark:via-[#080706] dark:to-transparent py-16 md:py-24 border-b border-[#E8DCCF] dark:border-[#30251D] transition-colors">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#1C1612] text-[#641E2B] dark:text-[#F4D27A] text-xs font-bold tracking-wider uppercase border border-[#E8DCCF] dark:border-[#443428] animate-fade-in shadow-xs">
+      <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse"></span>
+      <span>The Mithila Sutra Philosophy</span>
+    </div>
+    
+    <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-[#080706] dark:text-[#F4D27A] leading-[1.15] tracking-tight animate-slide-up">
+      Tradition in Elegance, Light in Every Moment
+    </h1>
+    
+    <p class="text-base sm:text-lg text-[#30251D] dark:text-[#F8F1E5]/90 font-light max-w-2xl mx-auto leading-relaxed pt-2">
+      We believe that a handwoven saree carries generational grace, and a flickering hand-poured candle brings serenity to sacred spaces.
+    </p>
+  </div>
+</div>
+
+<!-- Narrative Content -->
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 space-y-24">
+  
+  <!-- Our Story Section with Logo Artwork -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <div class="space-y-5">
+      <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-[#641E2B] dark:text-[#F4D27A]">
+        <span>Generational Artistry</span>
+      </div>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#080706] dark:text-white leading-tight">
+        Mithila Saree Artistry &amp; Silk Traditions
+      </h2>
+      <div class="text-sm sm:text-base text-[#30251D] dark:text-[#BAA99B] leading-relaxed space-y-4 font-light">
+        <p>{{ site_settings.about_story }}</p>
+        <p>
+          Each saree is crafted with reverence for ancient Mithila motifs, delicate floral borders, and rich pallus that cascade with effortless nobility.
+        </p>
+      </div>
+
+      <!-- Location Highlight Badge -->
+      <div class="pt-2">
+        <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#641E2B]/10 dark:bg-[#1C1612] border border-[#641E2B]/20 dark:border-[#D4AF37]/35 text-xs font-semibold text-[#641E2B] dark:text-[#F4D27A]">
+          <svg class="w-4 h-4 text-[#D4AF37] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span>Atelier Studio: {{ site_settings.address }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Official Brand Artwork Frame -->
+    <div class="rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] bg-[#080706] border-2 border-[#D4AF37]/60 relative group">
+      <img src="{% static 'images/mithila_sutra_logo.jpg' %}" 
+           alt="Mithila Sutra Silk Sarees and Handcrafted Candles" 
+           class="w-full h-full object-cover img-zoom transition-transform duration-700" 
+           loading="lazy">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+    </div>
+  </div>
+
+  <!-- The Concierge Model (Adaptive Light & Dark Luxury Theme) -->
+  <div class="bg-gradient-to-br from-white via-[#F8F1E5] to-white dark:from-[#080706] dark:via-[#1C1612] dark:to-[#080706] text-[#080706] dark:text-white rounded-3xl p-8 sm:p-12 md:p-14 border border-[#D4AF37]/50 shadow-2xl shadow-[#641E2B]/10 dark:shadow-[#641E2B]/25 space-y-10 transition-colors">
+    <div class="max-w-3xl space-y-3">
+      <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-[#641E2B] dark:text-[#F4D27A]">
+        <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-ping"></span>
+        <span>The Concierge Connection</span>
+      </div>
+      <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#080706] dark:text-[#F8F1E5] leading-tight">
+        Personal WhatsApp Styling &amp; Consultation
+      </h2>
+      <p class="text-sm sm:text-base text-[#30251D]/90 dark:text-[#E8DCCF] leading-relaxed font-light">
+        Unlike detached online stores, Mithila Sutra pairs every patron directly with our styling team in Biratnagar to ensure perfect draping, exact color nuance, and prompt insured courier delivery.
+      </p>
+    </div>
+
+    <!-- 3 Pillars Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white dark:bg-[#1C1612] p-6 rounded-2xl border border-[#E8DCCF] dark:border-[#443428] hover:border-[#D4AF37]/80 space-y-3 transition-colors shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-[#F8F1E5] dark:bg-[#080706] border border-[#D4AF37] text-[#641E2B] dark:text-[#F4D27A] flex items-center justify-center font-bold text-lg font-serif">1</div>
+        <h3 class="font-serif font-bold text-[#080706] dark:text-[#F8F1E5] text-lg">Bespoke Bridal Draping</h3>
+        <p class="text-xs sm:text-sm text-[#6E5C50] dark:text-[#BAA99B] leading-relaxed font-light">
+          We guide you on petticoat sizing, blouse sleeve pairings, and pleat lengths for your height and ceremony.
+        </p>
+      </div>
+
+      <div class="bg-white dark:bg-[#1C1612] p-6 rounded-2xl border border-[#E8DCCF] dark:border-[#443428] hover:border-[#D4AF37]/80 space-y-3 transition-colors shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-[#F8F1E5] dark:bg-[#080706] border border-[#D4AF37] text-[#641E2B] dark:text-[#F4D27A] flex items-center justify-center font-bold text-lg font-serif">2</div>
+        <h3 class="font-serif font-bold text-[#080706] dark:text-[#F8F1E5] text-lg">Live Fabric &amp; Candle Videos</h3>
+        <p class="text-xs sm:text-sm text-[#6E5C50] dark:text-[#BAA99B] leading-relaxed font-light">
+          Receive unedited, daylight videos showcasing the genuine silk sheen, zari reflections, and candle wax textures before ordering.
+        </p>
+      </div>
+
+      <div class="bg-white dark:bg-[#1C1612] p-6 rounded-2xl border border-[#E8DCCF] dark:border-[#443428] hover:border-[#D4AF37]/80 space-y-3 transition-colors shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-[#F8F1E5] dark:bg-[#080706] border border-[#D4AF37] text-[#641E2B] dark:text-[#F4D27A] flex items-center justify-center font-bold text-lg font-serif">3</div>
+        <h3 class="font-serif font-bold text-[#080706] dark:text-[#F8F1E5] text-lg">Insured COD Nationwide</h3>
+        <p class="text-xs sm:text-sm text-[#6E5C50] dark:text-[#BAA99B] leading-relaxed font-light">
+          Enjoy total trust with Cash on Delivery (COD) across all provinces of Nepal, or instant verification via eSewa &amp; Khalti.
+        </p>
+      </div>
+    </div>
+
+    <!-- Action Link -->
+    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="{{ whatsapp_general_url }}" target="_blank" rel="noopener noreferrer" class="touch-target w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1fb355] text-white text-sm font-bold py-4 px-8 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 border border-emerald-400/30">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+        </svg>
+        <span>Speak with Styling Concierge</span>
+      </a>
+      <a href="{% url 'contact' %}" class="touch-target w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-[#D4AF37] hover:border-[#641E2B] dark:hover:border-[#F4D27A] text-[#080706] dark:text-[#F8F1E5] hover:text-[#641E2B] dark:hover:text-[#F4D27A] text-sm font-semibold transition-colors">
+        <span>Visit Biratnagar Studio</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Handcrafted Soy Wax Candles & Pure Botanical Essences Section -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <div class="order-2 md:order-1 rounded-3xl overflow-hidden shadow-2xl aspect-[16/9] md:aspect-[4/3] bg-[#080706] border-2 border-[#D4AF37]/60 relative group">
+      <img src="{% static 'images/mithila_sutra_banner.jpg' %}" 
+           alt="Handcrafted candles and silk sarees by Mithila Sutra" 
+           class="w-full h-full object-cover img-zoom transition-transform duration-700" 
+           loading="lazy">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+    </div>
+    
+    <div class="order-1 md:order-2 space-y-5">
+      <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-[#641E2B] dark:text-[#F4D27A]">
+        <span>Candle Luminescence</span>
+      </div>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#080706] dark:text-white leading-tight">
+        Aroma Candles Hand-Poured in Small Batches
+      </h2>
+      <div class="text-sm sm:text-base text-[#30251D] dark:text-[#BAA99B] leading-relaxed space-y-4 font-light">
+        <p>{{ site_settings.about_mission }}</p>
+        <p>
+          Formulated with clean-burning soy wax, natural cotton wicks, and pure botanical essences, each candle is poured in Biratnagar to illuminate your sanctuary with peace, warmth, and grace.
+        </p>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="pt-3 flex flex-wrap gap-2 text-xs font-semibold">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#641E2B]/10 text-[#641E2B] dark:bg-[#1C1612] dark:text-[#F4D27A] border border-[#641E2B]/20 dark:border-[#D4AF37]/35">
+          🌿 100% Soy Wax
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#641E2B]/10 text-[#641E2B] dark:bg-[#1C1612] dark:text-[#F4D27A] border border-[#641E2B]/20 dark:border-[#D4AF37]/35">
+          ✨ Hand-Poured in Biratnagar
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#641E2B]/10 text-[#641E2B] dark:bg-[#1C1612] dark:text-[#F4D27A] border border-[#641E2B]/20 dark:border-[#D4AF37]/35">
+          🕯️ Lead-Free Cotton Wicks
+        </span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================================
+       SOCIAL COMMUNITY & CONTACT CONNECTIONS (INSTAGRAM, TIKTOK, FACEBOOK, MAPS, QR)
+       ========================================================================= -->
+  <div class="space-y-12 pt-8 border-t border-[#E8DCCF] dark:border-[#30251D]">
+    
+    <!-- Header -->
+    <div class="text-center max-w-2xl mx-auto space-y-3">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#641E2B]/10 dark:bg-[#1C1612] text-[#641E2B] dark:text-[#F4D27A] text-xs font-bold tracking-wider uppercase border border-[#641E2B]/20 dark:border-[#D4AF37]/30">
+        <span class="w-2 h-2 rounded-full bg-[#D4AF37]"></span>
+        <span>Follow &amp; Get in Touch</span>
+      </div>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#080706] dark:text-white">
+        Connect with Mithila Sutra
+      </h2>
+      <p class="text-sm text-[#6E5C50] dark:text-[#BAA99B] leading-relaxed font-light">
+        Join our growing community of saree connoisseurs and aromatherapy lovers across Nepal. Follow our channels for live draping reels, new candle drops, and atelier updates.
+      </p>
+    </div>
+
+    <!-- 3 Major Social Channels Grid (Instagram, TikTok, Facebook) -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      
+      <!-- Instagram Card -->
+      <a href="{{ site_settings.instagram_url|default:'https://instagram.com/mithilasutra' }}" target="_blank" rel="noopener noreferrer"
+         class="group bg-white dark:bg-[#1C1612] p-7 rounded-3xl border border-[#E8DCCF] dark:border-[#30251D] hover:border-[#E1306C] shadow-xs hover-lift transition-all flex flex-col justify-between space-y-5">
+        <div class="flex items-center justify-between">
+          <div class="w-13 h-13 rounded-2xl bg-gradient-to-tr from-[#FD1D1D] via-[#E1306C] to-[#405DE6] text-white flex items-center justify-center shadow-md">
+            <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </div>
+          <span class="text-xs font-bold text-[#E1306C] group-hover:underline">@mithilasutra &rarr;</span>
+        </div>
+        <div>
+          <h3 class="font-serif font-bold text-xl text-[#080706] dark:text-white">Instagram</h3>
+          <p class="text-xs text-[#6E5C50] dark:text-[#BAA99B] mt-1 leading-relaxed">
+            Live saree draping reels, fabric luster close-ups, and daily atelier moments.
+          </p>
+        </div>
+        <div class="pt-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E1306C]/10 text-[#E1306C] text-xs font-bold">
+            Follow on Instagram
+          </span>
+        </div>
+      </a>
+
+      <!-- TikTok Card -->
+      <a href="{{ site_settings.tiktok_url|default:'https://tiktok.com/@mithilasutra' }}" target="_blank" rel="noopener noreferrer"
+         class="group bg-white dark:bg-[#1C1612] p-7 rounded-3xl border border-[#E8DCCF] dark:border-[#30251D] hover:border-[#000000] dark:hover:border-white shadow-xs hover-lift transition-all flex flex-col justify-between space-y-5">
+        <div class="flex items-center justify-between">
+          <div class="w-13 h-13 rounded-2xl bg-[#000000] text-white flex items-center justify-center shadow-md border border-white/20">
+            <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.97v7.54c-.01 2.37-.87 4.7-2.48 6.42-1.8 1.9-4.44 2.97-7.07 2.98-2.6-.01-5.18-1.07-6.97-2.94-1.83-1.89-2.85-4.51-2.77-7.14.07-2.61 1.16-5.18 3.03-7 1.83-1.81 4.41-2.82 7-2.8 1.03.01 2.05.18 3.02.5v4.19c-.8-.28-1.66-.41-2.52-.39-1.57.02-3.1 1.01-3.69 2.45-.63 1.51-.12 3.39 1.19 4.38 1.25.96 3.07 1.02 4.39.15.82-.55 1.34-1.47 1.39-2.46.04-2.82.02-5.65.02-8.47V.02z"/></svg>
+          </div>
+          <span class="text-xs font-bold text-slate-900 dark:text-white group-hover:underline">@mithilasutra &rarr;</span>
+        </div>
+        <div>
+          <h3 class="font-serif font-bold text-xl text-[#080706] dark:text-white">TikTok</h3>
+          <p class="text-xs text-[#6E5C50] dark:text-[#BAA99B] mt-1 leading-relaxed">
+            Viral pleating hacks, candle lighting aesthetics, and bridal draping showcases.
+          </p>
+        </div>
+        <div class="pt-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#30251D] text-slate-900 dark:text-white text-xs font-bold">
+            Follow on TikTok
+          </span>
+        </div>
+      </a>
+
+      <!-- Facebook Card -->
+      <a href="{{ site_settings.facebook_url|default:'https://facebook.com/mithilasutra' }}" target="_blank" rel="noopener noreferrer"
+         class="group bg-white dark:bg-[#1C1612] p-7 rounded-3xl border border-[#E8DCCF] dark:border-[#30251D] hover:border-[#1877F2] shadow-xs hover-lift transition-all flex flex-col justify-between space-y-5">
+        <div class="flex items-center justify-between">
+          <div class="w-13 h-13 rounded-2xl bg-[#1877F2] text-white flex items-center justify-center shadow-md">
+            <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </div>
+          <span class="text-xs font-bold text-[#1877F2] group-hover:underline">Mithila Sutra &rarr;</span>
+        </div>
+        <div>
+          <h3 class="font-serif font-bold text-xl text-[#080706] dark:text-white">Facebook</h3>
+          <p class="text-xs text-[#6E5C50] dark:text-[#BAA99B] mt-1 leading-relaxed">
+            Bridal albums, festive catalogs, and patron feedback across Koshi Province.
+          </p>
+        </div>
+        <div class="pt-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1877F2]/10 text-[#1877F2] text-xs font-bold">
+            Connect on Facebook
+          </span>
+        </div>
+      </a>
+
+    </div>
+
+
+    <!-- 2 Pillars: Google Maps Studio Pin + Feedback & Review QR Card -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-4">
+      
+      <!-- Studio Google Maps Card (7 cols) -->
+      <div class="lg:col-span-7 bg-white dark:bg-[#1C1612] p-6 sm:p-8 rounded-3xl border border-[#E8DCCF] dark:border-[#30251D] shadow-xs flex flex-col justify-between space-y-6">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-[#E8DCCF] dark:border-[#30251D]">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-[#641E2B]/10 dark:bg-[#30251D] text-[#641E2B] dark:text-[#F4D27A] border border-[#641E2B]/20 flex items-center justify-center font-bold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-lg text-[#080706] dark:text-white">Atelier Studio &amp; Location</h3>
+                <p class="text-xs text-[#6E5C50] dark:text-[#BAA99B]">Biratnagar-01, Morang, Nepal</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800">
+              Open for Visits
+            </span>
+          </div>
+
+          <div class="mt-5 space-y-3">
+            <p class="text-xs sm:text-sm text-[#30251D] dark:text-[#BAA99B] leading-relaxed">
+              Experience the fabric sheen and hand-poured candle aromas in person at our atelier studio:
+            </p>
+            <div class="p-4 rounded-2xl bg-[#F8F1E5] dark:bg-[#080706] border border-[#E8DCCF] dark:border-[#30251D] space-y-2">
+              <div class="flex items-start gap-2.5">
+                <span class="text-sm">📍</span>
+                <div>
+                  <span class="font-bold text-xs text-[#080706] dark:text-[#F8F1E5] block">{{ site_settings.address }}</span>
+                  <span class="text-[11px] text-[#6E5C50] dark:text-[#BAA99B]">Biratnagar-01, Morang, Koshi Province, Nepal</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5 text-xs text-[#6E5C50] dark:text-[#BAA99B] pt-1 border-t border-[#E8DCCF]/60 dark:border-[#30251D]">
+                <span>⏰ Hours: {{ site_settings.business_hours|default:'Sun - Fri: 10:00 AM - 7:00 PM NPT' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <a href="{{ google_maps_studio_url }}" target="_blank" rel="noopener noreferrer"
+             class="touch-target flex-1 inline-flex items-center justify-center gap-2 bg-[#080706] dark:bg-[#D4AF37] hover:bg-[#30251D] dark:hover:bg-[#F4D27A] text-[#F4D27A] dark:text-[#080706] text-xs font-bold uppercase tracking-wider py-3.5 px-5 rounded-2xl shadow-sm transition-all border border-[#D4AF37]/50">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <span>Open in Google Maps</span>
+          </a>
+          <a href="{{ whatsapp_general_url }}" target="_blank" rel="noopener noreferrer"
+             class="touch-target inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1fb355] text-white text-xs font-bold py-3.5 px-5 rounded-2xl shadow-sm transition-all border border-emerald-400/30">
+            <span>Ask Studio Directions</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Feedback & Review QR Card (5 cols) -->
+      <div class="lg:col-span-5 bg-gradient-to-br from-white via-[#F8F1E5] to-white dark:from-[#1C1612] dark:via-[#080706] dark:to-[#1C1612] p-6 sm:p-8 rounded-3xl border-2 border-[#D4AF37]/60 shadow-lg flex flex-col justify-between text-center relative overflow-hidden group">
+        
+        <!-- Glowing background aura -->
+        <div class="absolute -top-12 -right-12 w-32 h-32 bg-[#D4AF37]/15 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#641E2B]/10 dark:bg-[#30251D] text-[#641E2B] dark:text-[#F4D27A] text-[10px] font-bold uppercase tracking-widest border border-[#D4AF37]/40 mb-3">
+            ⭐ Client Feedback &amp; Review
+          </span>
+          <h3 class="font-serif font-bold text-xl text-[#080706] dark:text-white">Scan to Share Feedback</h3>
+          <p class="text-xs text-[#6E5C50] dark:text-[#BAA99B] mt-1 max-w-xs mx-auto">
+            Scan with your phone camera to leave a 5-star Google Review, share suggestions, or get in touch directly.
+          </p>
+
+          <!-- SVG Luxury QR Code with Lotus Emblem -->
+          <div class="my-5 p-4 rounded-3xl bg-white shadow-md border-2 border-[#D4AF37]/50 max-w-[200px] mx-auto relative group-hover:scale-105 transition-transform duration-300">
+            <!-- Stylized QR Code SVG -->
+            <svg class="w-full h-auto aspect-square text-[#080706]" viewBox="0 0 100 100" fill="currentColor">
+              <!-- Corner Finder 1 (Top-Left) -->
+              <rect x="5" y="5" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="5"/>
+              <rect x="12" y="12" width="14" height="14" rx="2" fill="currentColor"/>
+              <!-- Corner Finder 2 (Top-Right) -->
+              <rect x="67" y="5" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="5"/>
+              <rect x="74" y="12" width="14" height="14" rx="2" fill="currentColor"/>
+              <!-- Corner Finder 3 (Bottom-Left) -->
+              <rect x="5" y="67" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="5"/>
+              <rect x="12" y="74" width="14" height="14" rx="2" fill="currentColor"/>
+              
+              <!-- Data Pattern Dots -->
+              <rect x="38" y="8" width="6" height="6" rx="1"/>
+              <rect x="48" y="8" width="6" height="6" rx="1"/>
+              <rect x="56" y="8" width="6" height="6" rx="1"/>
+              <rect x="38" y="18" width="6" height="6" rx="1"/>
+              <rect x="56" y="18" width="6" height="6" rx="1"/>
+              <rect x="38" y="28" width="6" height="6" rx="1"/>
+              <rect x="48" y="28" width="6" height="6" rx="1"/>
+              
+              <rect x="8" y="38" width="6" height="6" rx="1"/>
+              <rect x="18" y="38" width="6" height="6" rx="1"/>
+              <rect x="28" y="38" width="6" height="6" rx="1"/>
+              <rect x="8" y="48" width="6" height="6" rx="1"/>
+              <rect x="28" y="48" width="6" height="6" rx="1"/>
+              <rect x="8" y="56" width="6" height="6" rx="1"/>
+              <rect x="18" y="56" width="6" height="6" rx="1"/>
+              
+              <rect x="67" y="38" width="6" height="6" rx="1"/>
+              <rect x="77" y="38" width="6" height="6" rx="1"/>
+              <rect x="87" y="38" width="6" height="6" rx="1"/>
+              <rect x="67" y="48" width="6" height="6" rx="1"/>
+              <rect x="87" y="48" width="6" height="6" rx="1"/>
+              <rect x="77" y="56" width="6" height="6" rx="1"/>
+              
+              <rect x="38" y="67" width="6" height="6" rx="1"/>
+              <rect x="48" y="67" width="6" height="6" rx="1"/>
+              <rect x="56" y="67" width="6" height="6" rx="1"/>
+              <rect x="38" y="77" width="6" height="6" rx="1"/>
+              <rect x="56" y="87" width="6" height="6" rx="1"/>
+              <rect x="48" y="87" width="6" height="6" rx="1"/>
+              <rect x="67" y="67" width="6" height="6" rx="1"/>
+              <rect x="87" y="77" width="6" height="6" rx="1"/>
+              <rect x="77" y="87" width="6" height="6" rx="1"/>
+              <rect x="87" y="87" width="6" height="6" rx="1"/>
+              
+              <!-- Center Mithila Sutra Lotus Emblem -->
+              <circle cx="50" cy="50" r="13" fill="#080706" stroke="#D4AF37" stroke-width="2"/>
+              <path d="M50 42 C53 45 55 49 50 54 C45 49 47 45 50 42 Z" fill="#F4D27A"/>
+              <path d="M43 47 C46 48 48 51 46 54 C43 53 42 50 43 47 Z" fill="#D4AF37"/>
+              <path d="M57 47 C54 48 52 51 54 54 C57 53 58 50 57 47 Z" fill="#D4AF37"/>
+            </svg>
+            <span class="text-[9px] font-bold text-[#641E2B] uppercase tracking-wider block mt-1">Mithila Sutra QR</span>
+          </div>
+
+          <div class="flex items-center justify-center gap-1 text-amber-500 text-sm">
+            <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+            <span class="text-xs text-[#080706] dark:text-[#F8F1E5] font-bold ml-1.5">5.0 Google Rating</span>
+          </div>
+        </div>
+
+        <div class="pt-4 space-y-2">
+          <a href="{{ feedback_whatsapp_url }}" target="_blank" rel="noopener noreferrer"
+             class="touch-target w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1fb355] text-white text-xs font-bold py-3.5 px-4 rounded-xl shadow-xs transition-colors border border-emerald-400/30">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <span>Send Direct Feedback</span>
+          </a>
+          <a href="{% url 'stamp_card' %}"
+             class="touch-target w-full inline-flex items-center justify-center gap-1.5 bg-[#F8F1E5] dark:bg-[#080706] text-[#641E2B] dark:text-[#F4D27A] hover:bg-[#641E2B]/10 text-xs font-bold py-2.5 px-4 rounded-xl border border-[#D4AF37]/40 transition-colors">
+            <span>🎫 Claim Google Review Stamp Reward &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

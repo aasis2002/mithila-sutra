@@ -1,0 +1,105 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load static %}
+
+{% block page_title %}Categories Management{% endblock %}
+
+{% block dashboard_content %}
+<div class="space-y-6">
+  
+  <div class="flex items-center justify-between">
+    <div>
+      <h2 class="font-serif text-2xl font-bold text-slate-900">Wardrobe Categories</h2>
+      <p class="text-xs text-slate-500 mt-1">Organize products into curated luxury lookbook collections</p>
+    </div>
+
+    <a href="{% url 'dashboard_category_create' %}" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold tracking-wide transition-colors shadow-xs">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+      <span>Create Category</span>
+    </a>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50 text-slate-400 text-[11px] uppercase tracking-wider border-b border-slate-100">
+          <tr>
+            <th class="px-5 py-3.5">Category</th>
+            <th class="px-4 py-3.5">Slug</th>
+            <th class="px-4 py-3.5">Products</th>
+            <th class="px-4 py-3.5">Display Order</th>
+            <th class="px-4 py-3.5">Featured</th>
+            <th class="px-4 py-3.5 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for category in categories %}
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="px-5 py-4 flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-slate-100 overflow-hidden flex-shrink-0 border border-slate-200">
+                  {% if category.image %}
+                    <img src="{{ category.image.url }}" alt="{{ category.name }}" class="w-full h-full object-cover">
+                  {% else %}
+                    <div class="w-full h-full flex items-center justify-center text-xs font-bold text-slate-400">
+                      {{ category.name|slice:":1" }}
+                    </div>
+                  {% endif %}
+                </div>
+                <div>
+                  <a href="{% url 'dashboard_category_edit' pk=category.pk %}" class="font-bold text-slate-900 hover:text-brand-gold transition-colors block">
+                    {{ category.name }}
+                  </a>
+                  <p class="text-xs text-slate-400 line-clamp-1 max-w-xs">{{ category.description|default:"No description" }}</p>
+                </div>
+              </td>
+
+              <td class="px-4 py-4 font-mono text-xs text-slate-500">
+                {{ category.slug }}
+              </td>
+
+              <td class="px-4 py-4 text-xs font-semibold text-slate-700">
+                {{ category.total_products_count }} items
+              </td>
+
+              <td class="px-4 py-4 text-xs text-slate-500 font-mono">
+                {{ category.order }}
+              </td>
+
+              <td class="px-4 py-4">
+                {% if category.is_featured %}
+                  <span class="inline-flex px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-brand-gold">
+                    Featured
+                  </span>
+                {% else %}
+                  <span class="text-slate-300 text-xs">—</span>
+                {% endif %}
+              </td>
+
+              <td class="px-4 py-4 text-right">
+                <div class="flex items-center justify-end space-x-2">
+                  <a href="{{ category.get_absolute_url }}" target="_blank" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg" title="View category">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                  </a>
+                  <a href="{% url 'dashboard_category_edit' pk=category.pk %}" class="p-1.5 text-slate-600 hover:text-brand-gold rounded-lg" title="Edit category">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                  </a>
+                  <a href="{% url 'dashboard_category_delete' pk=category.pk %}" class="p-1.5 text-rose-500 hover:text-rose-700 rounded-lg" title="Delete category">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </a>
+                </div>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="6" class="px-5 py-12 text-center text-slate-400 text-xs">
+                No categories created yet. Click "Create Category" above.
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+

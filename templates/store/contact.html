@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Atelier Concierge & Contact — {{ site_settings.site_name }} Nepal{% endblock %}
+{% block meta_description %}Connect with WearWell's bespoke tailoring and styling concierge in Biratnagar-01, Morang, Nepal. Inquire via WhatsApp or submit a consultation request.{% endblock %}
+
+{% block content %}
+<!-- Luxury Hero Header with Golden & Black Contrast -->
+<div class="bg-gradient-to-b from-[#F4EBE1] via-[#F8F1E5] to-transparent dark:from-[#1C1612] dark:via-[#080706] dark:to-transparent border-b border-[#E8DCCF] dark:border-[#30251D] py-14 sm:py-16 transition-colors">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex items-center text-xs text-[#30251D]/70 dark:text-[#F8F1E5]/70 mb-3 space-x-2" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}" class="hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors">Home</a>
+      <span>/</span>
+      <span class="text-[#641E2B] dark:text-[#D4AF37] font-semibold" aria-current="page">Contact Concierge</span>
+    </nav>
+
+    <div class="max-w-3xl space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-[#1C1612] text-[#641E2B] dark:text-[#D4AF37] text-[11px] font-bold tracking-wider uppercase border border-[#E8DCCF] dark:border-[#30251D]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse"></span>
+        <span>Atelier Client Services</span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold text-[#080706] dark:text-[#F4D27A] tracking-tight">
+        Connect with Mithila Sutra
+      </h1>
+      <p class="text-sm sm:text-base text-[#30251D]/80 dark:text-[#F8F1E5]/80 leading-relaxed font-light">
+        We are dedicated to offering attentive, bespoke care for every saree inquiry, custom draping specification, and candle scent consultation from our Biratnagar atelier.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+    
+    <!-- Left Column: Direct WhatsApp & Studio Info -->
+    <div class="lg:col-span-5 space-y-8">
+      
+      <!-- WhatsApp Priority Card with Gold & Emerald Highlights -->
+      <div class="bg-gradient-to-br from-[#25D366]/15 via-[#F8F1E5] to-white dark:from-[#1C1612] dark:via-[#080706] dark:to-[#1C1612] p-8 rounded-3xl border border-[#D4AF37]/40 dark:border-[#30251D] shadow-xs space-y-5 transition-colors">
+        <div class="flex items-center justify-between">
+          <div class="w-12 h-12 rounded-2xl bg-[#25D366] text-white flex items-center justify-center shadow-md">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          </div>
+          <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80">
+            Live Concierge
+          </span>
+        </div>
+
+        <div>
+          <h3 class="font-serif font-bold text-[#080706] dark:text-[#F8F1E5] text-xl">Instant WhatsApp Desk</h3>
+          <p class="text-xs sm:text-sm text-[#30251D]/80 dark:text-[#F8F1E5]/70 mt-1 leading-relaxed">
+            For prompt assistance regarding saree drape video previews, custom fragrance notes, and bespoke orders, speak directly with our Mithila Sutra stylist:
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white dark:bg-[#1C1612] border border-[#E8DCCF] dark:border-[#30251D] flex items-center justify-between shadow-xs">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider font-bold text-[#30251D]/60 dark:text-[#F8F1E5]/50">Direct Number</div>
+            <div class="text-base sm:text-lg font-bold text-[#080706] dark:text-[#F4D27A] font-mono">+{{ site_settings.whatsapp_number }}</div>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" title="Available"></span>
+        </div>
+
+        <a href="{{ whatsapp_general_url }}" target="_blank" rel="noopener noreferrer" class="touch-target w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1fb355] text-white font-bold py-3.5 px-6 rounded-2xl shadow-sm hover:shadow transition-all text-sm group border border-emerald-400/30">
+          <span>Start WhatsApp Consultation</span>
+          <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+
+      <!-- Studio Details Cards -->
+      <div class="space-y-4">
+        
+        <!-- Atelier Location -->
+        <div class="bg-white dark:bg-[#1C1612] p-5 rounded-2xl border border-[#E8DCCF] dark:border-[#30251D] shadow-xs flex items-start gap-4 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-[#F8F1E5] dark:bg-[#30251D] flex items-center justify-center text-[#641E2B] dark:text-[#D4AF37] flex-shrink-0 mt-0.5 border border-[#E8DCCF] dark:border-[#423328]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div class="flex-grow">
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif font-bold text-[#080706] dark:text-[#F8F1E5] text-sm">Main Studio &amp; Atelier</h4>
+              <span class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">Open for visits</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#30251D]/80 dark:text-[#F8F1E5]/80 mt-1 leading-relaxed">{{ site_settings.address }}</p>
+            <p class="text-[11px] text-[#30251D]/60 dark:text-[#F8F1E5]/60 mt-0.5">Biratnagar-01, Morang, Koshi Province, Nepal</p>
+          </div>
+        </div>
+
+        <!-- Direct Email -->
+        <div class="bg-white dark:bg-[#1C1612] p-5 rounded-2xl border border-[#E8DCCF] dark:border-[#30251D] shadow-xs flex items-start gap-4 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-[#F8F1E5] dark:bg-[#30251D] flex items-center justify-center text-[#641E2B] dark:text-[#D4AF37] flex-shrink-0 mt-0.5 border border-[#E8DCCF] dark:border-[#423328]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="flex-grow">
+            <h4 class="font-serif font-bold text-[#080706] dark:text-[#F8F1E5] text-sm">Direct Email</h4>
+            <a href="mailto:{{ site_settings.email }}" class="text-xs sm:text-sm text-[#641E2B] dark:text-[#D4AF37] hover:underline mt-1 block font-semibold transition-colors">
+              {{ site_settings.email }}
+            </a>
+            <p class="text-[11px] text-[#30251D]/60 dark:text-[#F8F1E5]/60 mt-0.5">For bridal styling, bulk gifting, and bespoke catalogs.</p>
+          </div>
+        </div>
+
+        <!-- Concierge Hours -->
+        <div class="bg-white dark:bg-[#1C1612] p-5 rounded-2xl border border-[#E8DCCF] dark:border-[#30251D] shadow-xs flex items-start gap-4 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-[#F8F1E5] dark:bg-[#30251D] flex items-center justify-center text-[#641E2B] dark:text-[#D4AF37] flex-shrink-0 mt-0.5 border border-[#E8DCCF] dark:border-[#423328]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="flex-grow">
+            <h4 class="font-serif font-bold text-[#080706] dark:text-[#F8F1E5] text-sm">Concierge &amp; Studio Hours</h4>
+            <p class="text-xs sm:text-sm text-[#30251D]/80 dark:text-[#F8F1E5]/80 mt-1 leading-relaxed">{{ site_settings.business_hours }}</p>
+            <p class="text-[11px] text-[#30251D]/60 dark:text-[#F8F1E5]/60 mt-0.5">Nepal Standard Time (UTC +5:45)</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Right Column: Interactive Inquiry Form -->
+    <div class="lg:col-span-7">
+      <div class="bg-white dark:bg-[#1C1612] p-8 sm:p-10 rounded-3xl border border-[#E8DCCF] dark:border-[#30251D] shadow-sm space-y-6 transition-colors">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-[#641E2B] dark:text-[#D4AF37] mb-1">
+            <span>Direct Message</span>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#080706] dark:text-[#F4D27A]">
+            Send an Inquiry
+          </h3>
+          <p class="text-xs sm:text-sm text-[#30251D]/70 dark:text-[#F8F1E5]/70 mt-1">
+            Fill out your details below and our team will get back to you promptly by WhatsApp or email.
+          </p>
+        </div>
+
+        {% if inquiry_submitted %}
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 p-6 rounded-2xl space-y-4 animate-fade-in">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <h4 class="font-serif font-bold text-emerald-900 dark:text-emerald-200 text-base">Inquiry Successfully Received</h4>
+                <p class="text-xs text-emerald-700 dark:text-emerald-300">Thank you, {{ submitted_inquiry.name }}. An atelier advisor will connect with you promptly.</p>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-emerald-200/80 dark:border-emerald-800/60">
+              <p class="text-xs text-emerald-800 dark:text-emerald-300 mb-3">Want an instant conversation regarding this message?</p>
+              <a href="{{ whatsapp_direct_link }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1fb355] text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow-xs transition-colors border border-emerald-400/30">
+                <span>Continue on WhatsApp with this message</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+            </div>
+          </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'contact' %}" class="space-y-5">
+          {% csrf_token %}
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="{{ form.name.id_for_label }}" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
+                Your Full Name <span class="text-[#D4AF37]">*</span>
+              </label>
+              {{ form.name }}
+              {% if form.name.errors %}
+                <p class="text-xs text-rose-600 dark:text-rose-400 mt-1.5 font-medium">{{ form.name.errors.0 }}</p>
+              {% endif %}
+            </div>
+
+            <div>
+              <label for="{{ form.email.id_for_label }}" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
+                Email Address <span class="text-[#D4AF37]">*</span>
+              </label>
+              {{ form.email }}
+              {% if form.email.errors %}
+                <p class="text-xs text-rose-600 dark:text-rose-400 mt-1.5 font-medium">{{ form.email.errors.0 }}</p>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="{{ form.phone.id_for_label }}" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
+                Phone / WhatsApp Number
+              </label>
+              {{ form.phone }}
+              {% if form.phone.errors %}
+                <p class="text-xs text-rose-600 dark:text-rose-400 mt-1.5 font-medium">{{ form.phone.errors.0 }}</p>
+              {% endif %}
+            </div>
+
+            <div>
+              <label for="{{ form.subject.id_for_label }}" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
+                Subject
+              </label>
+              {{ form.subject }}
+              {% if form.subject.errors %}
+                <p class="text-xs text-rose-600 dark:text-rose-400 mt-1.5 font-medium">{{ form.subject.errors.0 }}</p>
+              {% endif %}
+            </div>
+          </div>
+
+          <div>
+            <label for="{{ form.message.id_for_label }}" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
+              Your Message <span class="text-[#D4AF37]">*</span>
+            </label>
+            {{ form.message }}
+            {% if form.message.errors %}
+              <p class="text-xs text-rose-600 dark:text-rose-400 mt-1.5 font-medium">{{ form.message.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <button type="submit" class="touch-target w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#641E2B] hover:bg-[#7E2637] text-[#F4D27A] border border-[#D4AF37]/50 dark:bg-[#D4AF37] dark:hover:bg-[#F4D27A] dark:text-[#080706] text-xs font-bold tracking-widest uppercase transition-all shadow-md hover:shadow-lg hover:shadow-[#D4AF37]/20 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#D4AF37]">
+              Submit Inquiry
+            </button>
+            <span class="text-xs text-[#30251D]/70 dark:text-[#F8F1E5]/60 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <span>Your privacy and inquiry details are strictly confidential.</span>
+            </span>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

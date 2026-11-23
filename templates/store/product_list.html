@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Curated Catalog (Nepal) — {{ site_settings.site_name }}{% endblock %}
+{% block meta_description %}Explore {{ paginator.count }} handcrafted apparel and luxury footwear pieces available across Nepal with Cash on Delivery and prompt Biratnagar express dispatch.{% endblock %}
+
+{% block extra_head %}
+<!-- JSON-LD BreadcrumbList Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'home' %}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Catalog",
+      "item": "{{ request.build_absolute_uri }}"
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<!-- Page Header & Breadcrumbs with Golden & Black Contrast -->
+<div class="bg-gradient-to-b from-[#F4EBE1] via-[#F8F1E5] to-transparent dark:from-[#1C1612] dark:via-[#080706] dark:to-transparent border-b border-[#E8DCCF] dark:border-[#30251D] py-10 transition-colors">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex items-center text-xs text-[#30251D]/70 dark:text-[#F8F1E5]/70 mb-3 space-x-2" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}" class="hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors">Home</a>
+      <span>/</span>
+      <span class="text-[#080706] dark:text-[#F8F1E5] font-semibold">Catalog</span>
+      {% if selected_category_obj %}
+        <span>/</span>
+        <span class="text-[#641E2B] dark:text-[#D4AF37] font-semibold">{{ selected_category_obj.name }}</span>
+      {% endif %}
+    </nav>
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#080706] dark:text-[#F4D27A]">
+          {% if selected_category_obj %}
+            {{ selected_category_obj.name }}
+          {% elif current_q %}
+            Search: "{{ current_q }}"
+          {% else %}
+            Curated Sarees &amp; Artisanal Candles
+          {% endif %}
+        </h1>
+        <p class="text-xs sm:text-sm text-[#30251D]/80 dark:text-[#F8F1E5]/70 mt-1">
+          {% if page_obj %}
+            Showing {{ page_obj.start_index }}-{{ page_obj.end_index }} of {{ paginator.count }} pieces handcrafted in Nepal
+          {% else %}
+            0 pieces found
+          {% endif %}
+        </p>
+      </div>
+
+      <!-- Quick Delivery & COD Trust Pill -->
+      <div class="inline-flex items-center gap-2 text-xs bg-white dark:bg-[#1C1612] py-2 px-3.5 rounded-xl border border-[#E8DCCF] dark:border-[#30251D] text-[#30251D] dark:text-[#F8F1E5] shadow-xs">
+        <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse"></span>
+        <span>COD &amp; Biratnagar Hub Nationwide Courier</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Catalog Area -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  
+  <!-- Filter & Search Controls Bar -->
+  <form method="GET" action="{% url 'product_list' %}" class="bg-white dark:bg-[#1C1612] p-5 rounded-2xl border border-[#E8DCCF] dark:border-[#30251D] shadow-xs mb-8" role="search">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-center">
+      
+      <!-- Search Input -->
+      <div class="lg:col-span-4 relative">
+        <label for="q-input" class="sr-only">Search catalog</label>
+        <div class="relative">
+          <input type="text" 
+                 id="q-input"
+                 name="q" 
+                 value="{{ current_q }}" 
+                 placeholder="Search by saree silk, candle aroma, SKU..." 
+                 class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E8DCCF] dark:border-[#30251D] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37] bg-white dark:bg-[#080706] text-[#080706] dark:text-[#F8F1E5] placeholder-[#30251D]/50 dark:placeholder-[#F8F1E5]/40 transition-colors">
+          <svg class="w-4 h-4 text-[#D4AF37] absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="lg:col-span-3">
+        <label for="cat-select" class="sr-only">Filter by category</label>
+        <select id="cat-select" name="category" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DCCF] dark:border-[#30251D] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37] bg-white dark:bg-[#080706] text-[#080706] dark:text-[#F8F1E5]">
+          <option value="">All Collections</option>
+          {% for cat in categories %}
+            <option value="{{ cat.slug }}" {% if current_category == cat.slug %}selected{% endif %}>
+              {{ cat.name }} ({{ cat.active_count }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Stock Status Filter -->
+      <div class="lg:col-span-2">
+        <label for="stock-select" class="sr-only">Filter by availability</label>
+        <select id="stock-select" name="stock" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DCCF] dark:border-[#30251D] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37] bg-white dark:bg-[#080706] text-[#080706] dark:text-[#F8F1E5]">
+          <option value="">Availability: All</option>
+          <option value="in_stock" {% if current_stock == 'in_stock' %}selected{% endif %}>In Stock</option>
+          <option value="limited" {% if current_stock == 'limited' %}selected{% endif %}>Limited Stock</option>
+          <option value="pre_order" {% if current_stock == 'pre_order' %}selected{% endif %}>Pre-Order</option>
+          <option value="made_to_order" {% if current_stock == 'made_to_order' %}selected{% endif %}>Bespoke</option>
+        </select>
+      </div>
+
+      <!-- Sort Filter -->
+      <div class="lg:col-span-2">
+        <label for="sort-select" class="sr-only">Sort products</label>
+        <select id="sort-select" name="sort" onchange="this.form.submit()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DCCF] dark:border-[#30251D] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37] bg-white dark:bg-[#080706] text-[#080706] dark:text-[#F8F1E5]">
+          <option value="featured" {% if current_sort == 'featured' %}selected{% endif %}>Sort: Featured</option>
+          <option value="newest" {% if current_sort == 'newest' %}selected{% endif %}>Sort: Newest</option>
+          <option value="price_asc" {% if current_sort == 'price_asc' %}selected{% endif %}>Price: Low to High (रू)</option>
+          <option value="price_desc" {% if current_sort == 'price_desc' %}selected{% endif %}>Price: High to Low (रू)</option>
+          <option value="name_asc" {% if current_sort == 'name_asc' %}selected{% endif %}>Name: A to Z</option>
+        </select>
+      </div>
+
+      <!-- Submit Filter -->
+      <div class="lg:col-span-1">
+        <button type="submit" class="touch-target w-full py-2.5 px-3 bg-[#641E2B] hover:bg-[#7E2637] text-[#F4D27A] border border-[#D4AF37]/50 dark:bg-[#D4AF37] dark:hover:bg-[#F4D27A] dark:text-[#080706] rounded-xl text-xs font-bold tracking-wide transition-colors shadow-xs">
+          Apply
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Filters Summary -->
+    {% if current_q or current_category or current_stock %}
+      <div class="mt-4 pt-3 border-t border-[#E8DCCF] dark:border-[#30251D] flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-[#30251D]/70 dark:text-[#F8F1E5]/60 font-medium">Active Filters:</span>
+        {% if current_q %}
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#F8F1E5] dark:bg-[#30251D] border border-[#E8DCCF] dark:border-[#423328] text-[#080706] dark:text-[#F8F1E5]">
+            "{{ current_q }}"
+          </span>
+        {% endif %}
+        {% if current_category %}
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#F8F1E5] dark:bg-[#30251D] border border-[#E8DCCF] dark:border-[#423328] text-[#080706] dark:text-[#F8F1E5]">
+            Collection: {{ selected_category_obj.name|default:current_category }}
+          </span>
+        {% endif %}
+        {% if current_stock %}
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#F8F1E5] dark:bg-[#30251D] border border-[#E8DCCF] dark:border-[#423328] text-[#080706] dark:text-[#F8F1E5]">
+            Availability: {{ current_stock }}
+          </span>
+        {% endif %}
+        <a href="{% url 'product_list' %}" class="text-[#641E2B] dark:text-[#F4D27A] hover:underline font-semibold ml-2">
+          Clear all
+        </a>
+      </div>
+    {% endif %}
+  </form>
+
+  <!-- Products Grid (Breakpoints: 360px -> 640px -> 1024px -> 1536px) -->
+  {% if products %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      {% for product in products %}
+        {% include 'components/product_card.html' with product=product %}
+      {% endfor %}
+    </div>
+
+    <!-- Accessible Pagination -->
+    {% if is_paginated %}
+      <nav class="mt-12 flex items-center justify-center space-x-2" aria-label="Catalog Pagination">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}{% if current_q %}&q={{ current_q }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_stock %}&stock={{ current_stock }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" 
+             class="touch-target px-4 py-2 rounded-xl border border-[#E8DCCF] dark:border-[#30251D] bg-white dark:bg-[#1C1612] text-xs font-semibold text-[#080706] dark:text-[#F8F1E5] hover:bg-[#F8F1E5] hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors"
+             aria-label="Previous Page">
+            &larr; Previous
+          </a>
+        {% endif %}
+
+        {% for num in paginator.page_range %}
+          {% if page_obj.number == num %}
+            <span class="touch-target w-10 h-10 rounded-xl bg-[#641E2B] text-[#F4D27A] border border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#080706] flex items-center justify-center text-xs font-bold shadow-xs" aria-current="page">
+              {{ num }}
+            </span>
+          {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            <a href="?page={{ num }}{% if current_q %}&q={{ current_q }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_stock %}&stock={{ current_stock }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" 
+               class="touch-target w-10 h-10 rounded-xl border border-[#E8DCCF] dark:border-[#30251D] bg-white dark:bg-[#1C1612] text-[#080706] dark:text-[#F8F1E5] hover:bg-[#F8F1E5] hover:text-[#641E2B] dark:hover:text-[#F4D27A] flex items-center justify-center text-xs font-medium transition-colors">
+              {{ num }}
+            </a>
+          {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}{% if current_q %}&q={{ current_q }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_stock %}&stock={{ current_stock }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" 
+             class="touch-target px-4 py-2 rounded-xl border border-[#E8DCCF] dark:border-[#30251D] bg-white dark:bg-[#1C1612] text-xs font-semibold text-[#080706] dark:text-[#F8F1E5] hover:bg-[#F8F1E5] hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors"
+             aria-label="Next Page">
+            Next &rarr;
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
+
+  {% else %}
+    <!-- Empty State -->
+    <div class="text-center py-20 bg-white dark:bg-[#1C1612] rounded-3xl border border-dashed border-[#E8DCCF] dark:border-[#30251D] max-w-lg mx-auto p-8 shadow-xs">
+      <div class="w-16 h-16 rounded-2xl bg-[#641E2B] border border-[#D4AF37]/50 text-[#F4D27A] flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+      </div>
+      <h2 class="font-serif text-2xl font-bold text-[#080706] dark:text-[#F4D27A] mb-2">No Matching Creations Found</h2>
+      <p class="text-xs text-[#30251D]/80 dark:text-[#F8F1E5]/70 mb-6 leading-relaxed">
+        We couldn't locate any pieces matching your current filters. Try searching a different term or ask our concierge for custom saree curation or candle scents in Biratnagar.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="{% url 'product_list' %}" class="touch-target w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#641E2B] hover:bg-[#7E2637] text-[#F4D27A] border border-[#D4AF37]/40 text-xs font-bold transition-colors">
+          Reset All Filters
+        </a>
+        <a href="{{ whatsapp_general_url }}" target="_blank" rel="noopener noreferrer" class="touch-target w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#25D366] text-white text-xs font-bold border border-emerald-400/30">
+          Ask Concierge on WhatsApp
+        </a>
+      </div>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

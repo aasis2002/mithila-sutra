@@ -1,0 +1,155 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load static %}
+
+{% block page_title %}{% if is_new %}Add Milestone Reward{% else %}Edit Stamp {{ reward.stamp_number }}: {{ reward.title }}{% endif %}{% endblock %}
+
+{% block dashboard_content %}
+<div class="max-w-3xl mx-auto space-y-6">
+
+  <!-- Breadcrumbs -->
+  <a href="{% url 'dashboard_stamp_rewards' %}" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-[#080706] transition-colors">
+    &larr; Back to Milestones &amp; Rewards
+  </a>
+
+  <!-- Reward Form Card -->
+  <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8DCCF] shadow-xs space-y-6">
+    <div class="border-b border-[#E8DCCF] pb-4 flex items-center justify-between">
+      <div>
+        <h2 class="font-serif font-black text-2xl text-[#080706]">
+          {% if is_new %}Create Milestone Reward{% else %}Edit Stamp {{ reward.stamp_number }} Reward{% endif %}
+        </h2>
+        <p class="text-xs text-[#6E5C50] mt-0.5">Customize how this milestone appears on the patron's digital stamp card.</p>
+      </div>
+      {% if not is_new %}
+      <div class="w-12 h-12 rounded-full bg-[#080706] text-white border-2 border-[#D4AF37] flex items-center justify-center text-xl shrink-0 shadow-sm">
+        {{ reward.icon }}
+      </div>
+      {% endif %}
+    </div>
+
+    <form method="POST" class="space-y-6">
+      {% csrf_token %}
+
+      {% if form.errors %}
+      <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
+        Please correct the errors indicated below.
+      </div>
+      {% endif %}
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Stamp Number *</label>
+          {{ form.stamp_number }}
+          <p class="text-[11px] text-slate-500 mt-1">Order position (e.g. 1 to 10)</p>
+          {% if form.stamp_number.errors %}<span class="text-xs text-rose-600">{{ form.stamp_number.errors.0 }}</span>{% endif %}
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Milestone Title *</label>
+          {{ form.title }}
+          {% if form.title.errors %}<span class="text-xs text-rose-600">{{ form.title.errors.0 }}</span>{% endif %}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Subtitle / Feature *</label>
+          {{ form.subtitle }}
+          <p class="text-[11px] text-slate-500 mt-1">E.g. <span class="text-slate-800 font-semibold">रू 1,850 Gift</span>, <span class="text-slate-800 font-semibold">Instant Bonus</span>, or <span class="text-slate-800 font-semibold">Soy Candle</span></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Reward Value in NPR (रू)</label>
+          {{ form.reward_value_npr }}
+          <p class="text-[11px] text-slate-500 mt-1">E.g. <span class="text-slate-800 font-semibold">रू 1,850 Gift</span> or <span class="text-slate-800 font-semibold">15% Lifetime VIP</span></p>
+        </div>
+      </div>
+
+      <!-- Icon & Emoji Picker Chips -->
+      <div class="p-4 rounded-2xl bg-[#F8F1E5]/60 border border-[#E8DCCF] space-y-2">
+        <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider">Milestone Icon / Emoji</label>
+        <div class="flex items-center gap-3">
+          <div class="w-20">
+            {{ form.icon }}
+          </div>
+          <div class="flex-1 flex flex-wrap items-center gap-1.5 text-lg">
+            <span class="text-[11px] text-slate-500 mr-1 font-sans">Quick select:</span>
+            <button type="button" onclick="document.getElementById('{{ form.icon.id_for_label }}').value='⭐'" class="p-1 hover:bg-white rounded-lg transition-transform hover:scale-125">⭐</button>
+            <button type="button" onclick="document.getElementById('{{ form.icon.id_for_label }}').value='🎁'" class="p-1 hover:bg-white rounded-lg transition-transform hover:scale-125">🎁</button>
+            <button type="button" onclick="document.getElementById('{{ form.icon.id_for_label }}').value='🕯️'" class="p-1 hover:bg-white rounded-lg transition-transform hover:scale-125">🕯️</button>
+            <button type="button" onclick="document.getElementById('{{ form.icon.id_for_label }}').value='🥻'" class="p-1 hover:bg-white rounded-lg transition-transform hover:scale-125">🥻</button>
+            <button type="button" onclick="document.getElementById('{{ form.icon.id_for_label }}').value='🏆'" class="p-1 hover:bg-white rounded-lg transition-transform hover:scale-125">🏆</button>
+            <button type="button" onclick="document.getElementById('{{ form.icon.id_for_label }}').value='✨'" class="p-1 hover:bg-white rounded-lg transition-transform hover:scale-125">✨</button>
+            <button type="button" onclick="document.getElementById('{{ form.icon.id_for_label }}').value='🌸'" class="p-1 hover:bg-white rounded-lg transition-transform hover:scale-125">🌸</button>
+            <button type="button" onclick="document.getElementById('{{ form.icon.id_for_label }}').value='👑'" class="p-1 hover:bg-white rounded-lg transition-transform hover:scale-125">👑</button>
+            <button type="button" onclick="document.getElementById('{{ form.icon.id_for_label }}').value='🪔'" class="p-1 hover:bg-white rounded-lg transition-transform hover:scale-125">🪔</button>
+            <button type="button" onclick="document.getElementById('{{ form.icon.id_for_label }}').value='💎'" class="p-1 hover:bg-white rounded-lg transition-transform hover:scale-125">💎</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Milestone Prize Toggle & Badge Text -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 p-4 rounded-2xl bg-amber-50/50 border border-amber-200">
+        <div class="flex items-start gap-3">
+          {{ form.is_milestone_reward }}
+          <div>
+            <label for="{{ form.is_milestone_reward.id_for_label }}" class="text-xs font-bold text-slate-900 cursor-pointer block">
+              Physical Prize / Discount Milestone
+            </label>
+            <span class="text-[11px] text-slate-600 leading-snug block">
+              Check this if this stamp awards a tangible gift (e.g. Candle Tin at Stamp 5, Lifetime VIP at Stamp 10).
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1">Ribbon Badge Text (Optional)</label>
+          {{ form.badge_text }}
+          <span class="text-[10px] text-slate-500">E.g. "Reward", "Instant Bonus", or "Grand Finale"</span>
+        </div>
+      </div>
+
+      <!-- Detailed Description -->
+      <div>
+        <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Detailed Reward Description</label>
+        {{ form.reward_description }}
+        <p class="text-[11px] text-slate-500 mt-1">Explains what the customer receives and terms of redemption.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+        <div class="flex items-center gap-2">
+          {{ form.is_active }}
+          <label for="{{ form.is_active.id_for_label }}" class="text-xs font-bold text-slate-800 cursor-pointer">
+            Active (Visible on Public Stamp Card)
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1">Display Order</label>
+          {{ form.order }}
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-6 border-t border-[#E8DCCF]">
+        {% if not is_new %}
+        <a href="{% url 'dashboard_stamp_reward_delete' reward.pk %}" class="text-xs font-bold text-rose-600 hover:text-rose-800">
+          Delete Milestone
+        </a>
+        {% else %}
+        <div></div>
+        {% endif %}
+
+        <div class="flex items-center space-x-3">
+          <a href="{% url 'dashboard_stamp_rewards' %}" class="px-5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors">
+            Cancel
+          </a>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#080706] hover:bg-[#1C1612] text-[#F4D27A] border border-[#D4AF37]/50 text-xs font-bold uppercase tracking-wider transition-colors shadow-sm">
+            Save Milestone
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,327 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load static %}
+
+{% block page_title %}Brand &amp; Site Settings{% endblock %}
+
+{% block dashboard_content %}
+<div class="max-w-4xl mx-auto space-y-8">
+  
+  <div class="flex items-center justify-between pb-2 border-b border-[#E8DCCF]">
+    <div>
+      <h2 class="font-serif text-2xl font-bold text-[#080706]">Mithila Sutra Atelier Control Panel</h2>
+      <p class="text-xs text-[#6E5C50] mt-1">
+        Configure every individual element: WhatsApp routing, store credentials, logo artwork, hero showcase, and social connections.
+      </p>
+    </div>
+    <a href="{% url 'home' %}" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#641E2B] bg-[#641E2B]/10 border border-[#641E2B]/30 hover:bg-[#641E2B]/20 transition-colors">
+      <span>View Live Storefront &rarr;</span>
+    </a>
+  </div>
+
+  <form method="POST" enctype="multipart/form-data" class="space-y-8">
+    {% csrf_token %}
+
+    <!-- =======================================================================
+         1. WHATSAPP CONCIERGE ENGINE
+         ======================================================================= -->
+    <div class="bg-gradient-to-br from-emerald-50 via-white to-white p-6 sm:p-8 rounded-3xl border border-emerald-300 shadow-xs space-y-6">
+      <div class="flex items-center gap-3.5 border-b border-emerald-100 pb-4">
+        <div class="w-12 h-12 rounded-2xl bg-[#25D366] text-white flex items-center justify-center shadow-md">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-serif font-bold text-lg text-slate-900">WhatsApp Inquiries Routing</h3>
+          <p class="text-xs text-slate-600">All "Inquire on WhatsApp" buttons throughout the storefront route to this number.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
+            WhatsApp Phone Number (Digits with Country Code) *
+          </label>
+          {{ form.whatsapp_number }}
+          {% if form.whatsapp_number.errors %}
+            <p class="text-xs text-rose-600 mt-1 font-semibold">{{ form.whatsapp_number.errors.0 }}</p>
+          {% endif %}
+          <p class="text-[11px] text-slate-500 mt-1.5">
+            Format: Country code + number without '+' or dashes. E.g. <span class="font-mono font-bold text-slate-800">9779707419064</span> for Nepal.
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
+            Default Greeting Message
+          </label>
+          {{ form.whatsapp_default_message }}
+          <p class="text-[11px] text-slate-500 mt-1.5">Used for general inquiries (floating button and header)</p>
+        </div>
+      </div>
+
+      <!-- Test Live Link Preview -->
+      <div class="p-4 rounded-2xl bg-emerald-100/70 border border-emerald-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="text-xs text-emerald-950">
+          <span class="font-bold">Active WhatsApp Link Test:</span>
+          <span class="font-mono text-emerald-800 ml-1">https://wa.me/{{ settings_obj.clean_whatsapp_number }}</span>
+        </div>
+        <a href="https://wa.me/{{ settings_obj.clean_whatsapp_number }}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-[#25D366] text-white text-xs font-bold rounded-xl hover:bg-[#1fb355] transition-colors shadow-xs">
+          Open Test Chat &rarr;
+        </a>
+      </div>
+    </div>
+
+
+    <!-- =======================================================================
+         2. BRAND IDENTITY & LOGO MEDIA
+         ======================================================================= -->
+    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8DCCF] shadow-xs space-y-6">
+      <div class="border-b border-[#E8DCCF] pb-3">
+        <h3 class="font-serif font-bold text-lg text-[#080706]">Brand Identity &amp; Logo Media</h3>
+        <p class="text-xs text-[#6E5C50] mt-0.5">Upload your official circular emblem, favicon, and brand name.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Brand / Store Name *</label>
+          {{ form.site_name }}
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Brand Tagline</label>
+          {{ form.tagline }}
+        </div>
+      </div>
+
+      <!-- Logo & Favicon Upload with Preview -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-[#E8DCCF]">
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider">Brand Logo Emblem</label>
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#F8F1E5] border border-[#E8DCCF]">
+            <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-[#D4AF37] shrink-0 bg-[#080706] shadow-sm">
+              <img src="{% if settings_obj.logo %}{{ settings_obj.logo.url }}{% else %}{% static 'images/mithila_sutra_logo.jpg' %}{% endif %}" alt="Logo preview" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <span class="text-xs font-bold text-[#080706] block">Active Logo Emblem</span>
+              <span class="text-[10px] text-[#6E5C50]">Shown in navbar, mobile menu &amp; footer</span>
+            </div>
+          </div>
+          {{ form.logo }}
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider">Browser Favicon</label>
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#F8F1E5] border border-[#E8DCCF]">
+            <div class="w-10 h-10 rounded-lg overflow-hidden border border-[#D4AF37] shrink-0 bg-white shadow-sm flex items-center justify-center">
+              {% if settings_obj.favicon %}
+                <img src="{{ settings_obj.favicon.url }}" alt="Favicon preview" class="w-full h-full object-cover">
+              {% else %}
+                <span class="font-serif font-bold text-amber-700">M</span>
+              {% endif %}
+            </div>
+            <div>
+              <span class="text-xs font-bold text-[#080706] block">Browser Tab Icon</span>
+              <span class="text-[10px] text-[#6E5C50]">Small icon displayed in browser tab</span>
+            </div>
+          </div>
+          {{ form.favicon }}
+        </div>
+      </div>
+    </div>
+
+
+    <!-- =======================================================================
+         3. ATELIER CONTACT & LOCATION
+         ======================================================================= -->
+    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8DCCF] shadow-xs space-y-6">
+      <div class="border-b border-[#E8DCCF] pb-3">
+        <h3 class="font-serif font-bold text-lg text-[#080706]">Atelier Studio Location &amp; Contact</h3>
+        <p class="text-xs text-[#6E5C50] mt-0.5">Physical atelier address in Biratnagar, public phone, and operational hours.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Public Email</label>
+          {{ form.email }}
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Public Phone (Display)</label>
+          {{ form.phone }}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Physical Studio Address</label>
+          {{ form.address }}
+          <p class="text-[11px] text-slate-500 mt-1">E.g. Namuna Marg, Biratnagar-01, Morang, Nepal</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Concierge Business Hours</label>
+          {{ form.business_hours }}
+          <p class="text-[11px] text-slate-500 mt-1">E.g. Sun - Fri: 10:00 AM - 7:00 PM NPT</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 border-t border-[#E8DCCF]">
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Currency Symbol</label>
+          {{ form.currency_symbol }}
+          <p class="text-[11px] text-slate-500 mt-1">E.g. <span class="font-bold">रू</span> or <span class="font-bold">NPR</span></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Currency Code</label>
+          {{ form.currency_code }}
+          <p class="text-[11px] text-slate-500 mt-1">E.g. <span class="font-bold">NPR</span></p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- =======================================================================
+         4. HOMEPAGE HERO BANNER & SHOWCASE HEADLINES
+         ======================================================================= -->
+    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8DCCF] shadow-xs space-y-6">
+      <div class="flex items-center justify-between border-b border-[#E8DCCF] pb-3">
+        <div>
+          <h3 class="font-serif font-bold text-lg text-[#080706]">Homepage Hero Showcase Banner</h3>
+          <p class="text-xs text-[#6E5C50] mt-0.5">Control the main headline, location pill badge, and introductory narrative in real-time.</p>
+        </div>
+        <span class="text-xs px-3 py-1 rounded-full bg-amber-50 text-amber-900 font-bold border border-amber-300">
+          Live Homepage
+        </span>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Hero Location &amp; Pill Badge</label>
+        {{ form.hero_badge }}
+        <p class="text-[11px] text-slate-500 mt-1">Pill badge shown above the main headline (e.g. <span class="font-semibold text-slate-800">🇳🇵 Biratnagar-01, Morang &amp; Nationwide Nepal</span>).</p>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Hero Main Title (H1 Headline)</label>
+        {{ form.hero_title }}
+        <p class="text-[11px] text-slate-500 mt-1">Primary statement (e.g. <span class="font-semibold text-slate-800">Artisanal Craftsmanship, Designed for Modern Living</span>).</p>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Hero Narrative Subtitle</label>
+        {{ form.hero_subtitle }}
+        <p class="text-[11px] text-slate-500 mt-1">Paragraph under the headline introducing the sarees and candles.</p>
+      </div>
+    </div>
+
+
+    <!-- =======================================================================
+         5. ABOUT STORY & ATELIER MISSION
+         ======================================================================= -->
+    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8DCCF] shadow-xs space-y-6">
+      <div class="border-b border-[#E8DCCF] pb-3">
+        <h3 class="font-serif font-bold text-lg text-[#080706]">About Story &amp; Sustainability Mission</h3>
+        <p class="text-xs text-[#6E5C50] mt-0.5">Narrative presented on the Our Story page about Mithila artistry and candle craft.</p>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Atelier Story &amp; Heritage</label>
+        {{ form.about_story }}
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Candle Mission &amp; Craftsmanship Statement</label>
+        {{ form.about_mission }}
+      </div>
+    </div>
+
+
+    <!-- =======================================================================
+         6. SOCIAL MEDIA CHANNELS & FOLLOW LINKS
+         ======================================================================= -->
+    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8DCCF] shadow-xs space-y-6">
+      <div class="border-b border-[#E8DCCF] pb-3">
+        <h3 class="font-serif font-bold text-lg text-[#080706]">Social Media &amp; Community Channels</h3>
+        <p class="text-xs text-[#6E5C50] mt-0.5">Links for Instagram, Facebook, TikTok, and Pinterest displayed across the website and About page.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Instagram URL</label>
+          {{ form.instagram_url }}
+          <p class="text-[11px] text-slate-500 mt-1">E.g. <span class="font-mono text-slate-700">https://instagram.com/mithilasutra</span></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Facebook URL</label>
+          {{ form.facebook_url }}
+          <p class="text-[11px] text-slate-500 mt-1">E.g. <span class="font-mono text-slate-700">https://facebook.com/mithilasutra</span></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">TikTok URL</label>
+          {{ form.tiktok_url }}
+          <p class="text-[11px] text-slate-500 mt-1">E.g. <span class="font-mono text-slate-700">https://tiktok.com/@mithilasutra</span></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Pinterest URL</label>
+          {{ form.pinterest_url }}
+          <p class="text-[11px] text-slate-500 mt-1">E.g. <span class="font-mono text-slate-700">https://pinterest.com/mithilasutra</span></p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- =======================================================================
+         7. PRIVILEGE STAMP CARD & LOYALTY MARKETING
+         ======================================================================= -->
+    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8DCCF] shadow-xs space-y-6">
+      <div class="border-b border-[#E8DCCF] pb-3 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif font-bold text-lg text-[#080706]">Privilege Stamp Card Program Marketing</h3>
+          <p class="text-xs text-[#6E5C50] mt-0.5">Control the public headings, Google Review bonus promo, and review destination link.</p>
+        </div>
+        <a href="{% url 'dashboard_stamp_rewards' %}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#080706] text-[#F4D27A] text-xs font-bold border border-[#D4AF37]/50 hover:bg-[#1C1612] transition-colors">
+          <span>🎁 Edit Milestone Rewards &rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Stamp Program Headline</label>
+          {{ form.stamp_program_title }}
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Instant Review Bonus Callout</label>
+          {{ form.stamp_instant_bonus_text }}
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Program Narrative / Subtitle</label>
+        {{ form.stamp_program_subtitle }}
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Direct Google Review Destination Link</label>
+        {{ form.stamp_google_review_url }}
+        <p class="text-[11px] text-slate-500 mt-1">Direct Google Maps / Business Profile review link for customers. If empty, defaults to Biratnagar studio search.</p>
+      </div>
+    </div>
+
+
+    <!-- Save Button -->
+    <div class="flex items-center justify-end space-x-4 pt-4">
+      <a href="{% url 'dashboard_home' %}" class="px-6 py-3.5 rounded-xl border border-[#E8DCCF] text-slate-700 text-xs font-bold hover:bg-slate-100 transition-colors">
+        Cancel
+      </a>
+      <button type="submit" class="px-8 py-3.5 rounded-xl bg-[#080706] hover:bg-[#1C1612] text-[#F4D27A] border border-[#D4AF37]/60 text-xs font-bold uppercase tracking-wider transition-all shadow-md transform hover:-translate-y-0.5">
+        Save All Settings
+      </button>
+    </div>
+
+  </form>
+
+</div>
+{% endblock %}

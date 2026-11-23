@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Curated Collections — {{ site_settings.site_name }} Nepal{% endblock %}
+{% block meta_description %}Explore our intentional wardrobe collections designed in Nepal with premium cashmere, pure silk, and fine tailoring. Available with nationwide Cash on Delivery.{% endblock %}
+
+{% block content %}
+<!-- Luxury Hero Header with Golden & Black Contrast -->
+<div class="bg-gradient-to-b from-[#F4EBE1] via-[#F8F1E5] to-transparent dark:from-[#1C1612] dark:via-[#080706] dark:to-transparent border-b border-[#E8DCCF] dark:border-[#30251D] py-14 sm:py-16 transition-colors">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex items-center text-xs text-[#30251D]/70 dark:text-[#F8F1E5]/70 mb-3 space-x-2" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}" class="hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors">Home</a>
+      <span>/</span>
+      <span class="text-[#641E2B] dark:text-[#D4AF37] font-semibold" aria-current="page">Collections</span>
+    </nav>
+
+    <div class="max-w-3xl space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-[#1C1612] text-[#641E2B] dark:text-[#D4AF37] text-[11px] font-bold tracking-wider uppercase border border-[#E8DCCF] dark:border-[#30251D]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse"></span>
+        <span>Sarees • Candles • Aromatherapy</span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold text-[#080706] dark:text-[#F4D27A] tracking-tight">
+        Mithila Sutra Collections
+      </h1>
+      <p class="text-sm sm:text-base text-[#30251D]/80 dark:text-[#F8F1E5]/80 leading-relaxed font-light">
+        Explore our handcrafted silk sarees and artisanal aroma candles, designed in Biratnagar to bring elegance to your wardrobe and light to your sanctuary.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Collections Grid -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {% for category in categories %}
+      <div class="group bg-white dark:bg-[#1C1612] rounded-3xl overflow-hidden border border-[#E8DCCF] dark:border-[#30251D] hover:border-[#D4AF37]/70 shadow-xs hover-lift flex flex-col justify-between transition-all duration-300">
+        
+        <!-- Image Container with Scrim & Count Badge -->
+        <div class="relative aspect-[16/10] overflow-hidden bg-[#F8F1E5] dark:bg-[#080706]">
+          <a href="{{ category.get_absolute_url }}" class="block w-full h-full focus:outline-none" aria-label="View {{ category.name }} Collection">
+            {% if category.image %}
+              <img src="{{ category.image.url }}" alt="{{ category.name }}" class="w-full h-full object-cover img-zoom transition-transform duration-500 ease-out" loading="lazy" decoding="async">
+            {% else %}
+              <div class="w-full h-full bg-[#080706] flex items-center justify-center p-6 text-[#F4D27A] font-serif text-2xl font-bold border-b border-[#30251D]">
+                {{ category.name }}
+              </div>
+            {% endif %}
+          </a>
+          
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none"></div>
+          
+          <!-- Piece Count Pill Badge -->
+          <div class="absolute top-4 right-4 pointer-events-none">
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/95 dark:bg-[#080706]/90 backdrop-blur-md text-[#080706] dark:text-[#F4D27A] border border-[#E8DCCF] dark:border-[#D4AF37]/40 shadow-sm">
+              {{ category.active_count }} Pieces
+            </span>
+          </div>
+
+          <!-- Bottom Title -->
+          <div class="absolute bottom-4 left-4 right-4 pointer-events-none">
+            <h2 class="font-serif text-2xl font-bold text-white group-hover:text-[#F4D27A] transition-colors drop-shadow-sm">
+              <a href="{{ category.get_absolute_url }}" class="pointer-events-auto">{{ category.name }}</a>
+            </h2>
+          </div>
+        </div>
+
+        <!-- Content & Action -->
+        <div class="p-6 flex flex-col justify-between flex-grow bg-white dark:bg-[#1C1612]">
+          <p class="text-xs sm:text-sm text-[#30251D]/80 dark:text-[#F8F1E5]/80 leading-relaxed line-clamp-3 mb-6">
+            {{ category.description|default:"Curated sartorial garments crafted for distinguished comfort, natural drape, and elevated sophistication." }}
+          </p>
+
+          <a href="{{ category.get_absolute_url }}" class="inline-flex items-center justify-between w-full py-3.5 px-5 rounded-xl bg-[#F8F1E5] dark:bg-[#30251D] hover:bg-[#641E2B] dark:hover:bg-[#D4AF37] group-hover:bg-[#641E2B] dark:group-hover:bg-[#D4AF37] text-[#080706] dark:text-[#F8F1E5] hover:text-[#F4D27A] dark:hover:text-[#080706] group-hover:text-[#F4D27A] dark:group-hover:text-[#080706] text-xs font-bold tracking-wider uppercase transition-all duration-200 border border-[#E8DCCF] dark:border-[#423328] group-hover:border-[#D4AF37]/50 shadow-xs">
+            <span>Explore Collection</span>
+            <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    {% empty %}
+      <div class="col-span-1 md:col-span-2 lg:col-span-3 text-center py-20 bg-white dark:bg-[#1C1612] rounded-3xl border border-dashed border-[#E8DCCF] dark:border-[#30251D] p-8">
+        <h3 class="font-serif text-xl font-bold text-[#080706] dark:text-[#F4D27A] mb-2">Collections in Preparation</h3>
+        <p class="text-xs sm:text-sm text-[#30251D]/70 dark:text-[#F8F1E5]/70 max-w-sm mx-auto">
+          Our Biratnagar ateliers are handcrafting upcoming artisan pieces. Please check back shortly or inquire directly on WhatsApp.
+        </p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

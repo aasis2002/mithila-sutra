@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Your Selected Pieces — {{ site_settings.site_name }} Nepal{% endblock %}
+{% block meta_description %}Review your selected bespoke garments and submit your order directly via WhatsApp Concierge or Cash on Delivery in Nepal.{% endblock %}
+
+{% block content %}
+<div class="bg-[#F3EFEA] dark:bg-[#0F172A] border-b border-slate-200/80 dark:border-slate-800 py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex items-center text-xs text-slate-500 dark:text-slate-400 mb-3 space-x-2" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}" class="hover:text-slate-900 dark:hover:text-white">Home</a>
+      <span>/</span>
+      <span class="text-slate-900 dark:text-white font-semibold" aria-current="page">Curated Bag</span>
+    </nav>
+    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Your Selected Pieces</h1>
+    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Review pieces before connecting with our styling concierge</p>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    
+    <!-- Left: Cart Items List -->
+    <div class="lg:col-span-8 bg-white dark:bg-[#141E33] rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-6 sm:p-8 space-y-6">
+      
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+        <h2 class="font-serif font-bold text-lg text-slate-900 dark:text-white">Bag Items</h2>
+        <span class="text-xs text-slate-400">Direct Concierge Processing</span>
+      </div>
+
+      <!-- Sample Selected Item -->
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 py-4 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-20 rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden flex-shrink-0">
+            <img src="{% static 'images/placeholder-product.svg' %}" alt="Selected garment" class="w-full h-full object-cover" width="64" height="80" loading="lazy">
+          </div>
+          <div>
+            <h3 class="font-serif font-bold text-sm text-slate-900 dark:text-white">Napoli Double-Breasted Wool Blazer</h3>
+            <p class="text-xs text-slate-400">Size: 40R • Category: Men's Tailoring</p>
+            <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1">In Stock — Biratnagar Atelier Dispatch</p>
+          </div>
+        </div>
+
+        <div class="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-1">
+          <span class="text-base font-bold text-slate-900 dark:text-white font-sans nepali-rupee">
+            रू 680.00
+          </span>
+          <span class="text-[11px] text-slate-400">Qty: 1</span>
+        </div>
+      </div>
+
+      <!-- Nepali Delivery Selector -->
+      <div class="pt-2 space-y-3">
+        <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block uppercase tracking-wider">Select Delivery Location:</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <label class="p-4 rounded-2xl border-2 border-[#D4AF37] bg-amber-500/10 dark:bg-[#D4AF37]/10 flex items-start gap-3 cursor-pointer">
+            <input type="radio" name="delivery_zone" checked class="mt-0.5 text-[#D4AF37] focus:ring-[#D4AF37]">
+            <div>
+              <span class="font-bold text-slate-900 dark:text-white block">Biratnagar &amp; Morang</span>
+              <span class="text-slate-500 dark:text-slate-400 text-[11px]">1–2 Business Days • Local Express Dispatch</span>
+            </div>
+          </label>
+
+          <label class="p-4 rounded-2xl border border-stone-200 dark:border-[#26262C] bg-white dark:bg-[#121216] flex items-start gap-3 cursor-pointer">
+            <input type="radio" name="delivery_zone" class="mt-0.5 text-[#D4AF37] focus:ring-[#D4AF37]">
+            <div>
+              <span class="font-bold text-slate-900 dark:text-white block">Nationwide Nepal (Outside Morang)</span>
+              <span class="text-slate-500 dark:text-slate-400 text-[11px]">3–5 Business Days via Express Courier</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right: Summary & Order Action -->
+    <div class="lg:col-span-4 bg-white dark:bg-[#101014] rounded-3xl border border-stone-200/90 dark:border-[#222228] shadow-xs p-6 sm:p-8 space-y-6">
+      <h2 class="font-serif font-bold text-lg text-slate-900 dark:text-white border-b border-stone-100 dark:border-[#222228] pb-3">Order Summary</h2>
+
+      <div class="space-y-3 text-xs">
+        <div class="flex justify-between text-slate-600 dark:text-slate-400">
+          <span>Subtotal</span>
+          <span class="font-bold text-slate-900 dark:text-white">रू 680.00</span>
+        </div>
+        <div class="flex justify-between text-slate-600 dark:text-slate-400">
+          <span>Local Biratnagar Delivery</span>
+          <span class="font-bold text-emerald-600">FREE</span>
+        </div>
+        <div class="border-t border-stone-100 dark:border-[#222228] pt-3 flex justify-between text-sm font-bold text-slate-900 dark:text-white">
+          <span>Total Estimate</span>
+          <span class="text-base text-[#8F6E20] dark:text-[#D4AF37] nepali-rupee font-bold">रू 680.00</span>
+        </div>
+      </div>
+
+      <!-- Nepali Payment Trust Indicators -->
+      <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 text-[11px] space-y-2">
+        <span class="font-bold text-slate-800 dark:text-slate-200 block">Accepted at Doorstep / Online:</span>
+        <div class="flex items-center gap-2">
+          <span class="badge-cod">COD Cash</span>
+          <span class="badge-esewa">eSewa</span>
+          <span class="badge-khalti">Khalti</span>
+        </div>
+      </div>
+
+      <!-- Primary Conversion Button -->
+      <a href="{{ whatsapp_general_url }}" 
+         target="_blank" 
+         rel="noopener noreferrer" 
+         class="touch-target w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1fb355] text-white text-sm font-bold py-3.5 px-6 rounded-2xl shadow-md transition-all">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        <span>Confirm Order via WhatsApp</span>
+      </a>
+
+      <a href="{% url 'product_list' %}" class="block text-center text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white">
+        &larr; Continue browsing catalog
+      </a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+

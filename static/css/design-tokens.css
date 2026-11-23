@@ -1,0 +1,210 @@
+/**
+ * ==============================================================================
+ * Mithila Sutra — Visual Design Tokens (Royal Gold & Midnight Black Luxury Edition)
+ * ==============================================================================
+ * Brand Colors:
+ * - Midnight Black: #080706 (Primary background in dark mode, rich dark accents)
+ * - Royal Gold: #D4AF37 (Brand accent & foil shimmer)
+ * - Champagne Gold: #F4D27A (Highlights & radiant typography)
+ * - Warm Ivory: #F8F1E5 (Primary background in light mode)
+ * - Royal Burgundy: #641E2B (Saree accents & artisanal crimson)
+ * - Dark Espresso: #30251D (Secondary surfaces & elegant borders)
+ */
+
+:root,
+[data-theme="light"],
+.light {
+  /* --------------------------------------------------------------------------
+   * 1. Brand Color Palette (Mithila Sutra Master Colors)
+   * -------------------------------------------------------------------------- */
+  --color-midnight-black: #080706;  /* Primary dark */
+  --color-royal-gold: #D4AF37;      /* Brand accent */
+  --color-champagne-gold: #F4D27A;  /* Highlights */
+  --color-warm-ivory: #F8F1E5;      /* Light backgrounds */
+  --color-royal-burgundy: #641E2B;  /* Saree accents */
+  --color-dark-espresso: #30251D;   /* Secondary surfaces */
+
+  /* Gold & Champagne Spectrum */
+  --color-gold-50: #FBF8F0;
+  --color-gold-100: #F8F1E5;
+  --color-gold-200: #F4D27A;
+  --color-gold-300: #E6C05E;
+  --color-gold: #D4AF37;
+  --color-gold-bright: #D4AF37;
+  --color-gold-hover: #F4D27A;
+  --color-gold-dark: #8F6E20;
+  --color-gold-muted: #A38848;
+
+  /* Royal Burgundy Saree Spectrum */
+  --color-burgundy: #641E2B;
+  --color-burgundy-light: #7E2637;
+  --color-burgundy-dark: #4A141E;
+  --color-burgundy-muted: rgba(100, 30, 43, 0.12);
+
+  /* Legacy aliases */
+  --color-crimson: #641E2B;
+  --color-crimson-hover: #7E2637;
+  --color-crimson-light: #FBF5F2;
+  --color-crimson-border: #DDB8B0;
+
+  --color-saffron: #D4AF37;
+  --color-saffron-hover: #F4D27A;
+  --color-saffron-light: #FBF8F0;
+
+  /* Surfaces & Dark Tones */
+  --color-black-pure: #000000;
+  --color-black-rich: #080706;
+  --color-black-surface: #30251D;
+  --color-black-card: #1C1612;
+  --color-black-border: #443428;
+
+  /* Light Mode Neutrals (Warm Ivory Base) */
+  --color-onyx: #080706;
+  --color-onyx-subtle: #30251D;
+  --color-slate-600: #4A4A54;
+  --color-slate-400: #8C8C98;
+  --color-slate-200: #E8DCCF;
+  --color-slate-100: #F3EAE0;
+  --color-sand: #F8F1E5;
+  --color-white: #FFFFFF;
+
+  /* Payment Brand Tokens */
+  --color-esewa: #60BB46;
+  --color-khalti: #5C2D91;
+  --color-cod-emerald: #059669;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-dark: #128C7E;
+
+  /* Semantic Theme Tokens (LIGHT MODE: Warm Ivory & Dark Espresso) */
+  --bg-primary: #F8F1E5;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-muted: #F3EAE0;
+  --bg-inverse: #080706;
+
+  --text-primary: #080706;
+  --text-secondary: #30251D;
+  --text-muted: #6E5C50;
+  --text-inverse: #F8F1E5;
+  --text-accent: #641E2B;
+  --text-gold: #8F6E20;
+  --text-burgundy: #641E2B;
+
+  --border-subtle: #E8DCCF;
+  --border-strong: #D5C5B5;
+  --border-gold: #D4AF37;
+  --border-focus: #D4AF37;
+
+  /* --------------------------------------------------------------------------
+   * 2. Fluid Typography Scale
+   * -------------------------------------------------------------------------- */
+  --font-serif: 'Playfair Display', Georgia, Cambria, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Mukta', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.83rem + 0.2vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.35rem + 0.75vw, 1.875rem);
+  --text-3xl: clamp(1.875rem, 1.65rem + 1.1vw, 2.5rem);
+  --text-4xl: clamp(2.25rem, 1.95rem + 1.5vw, 3.25rem);
+  --text-5xl: clamp(2.75rem, 2.3rem + 2.25vw, 4.5rem);
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+
+  /* --------------------------------------------------------------------------
+   * 3. Spacing Scale (4px baseline)
+   * -------------------------------------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* --------------------------------------------------------------------------
+   * 4. Border Radii
+   * -------------------------------------------------------------------------- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-full: 9999px;
+
+  /* --------------------------------------------------------------------------
+   * 5. Depth Shadows & Elevation
+   * -------------------------------------------------------------------------- */
+  --shadow-xs: 0 1px 2px 0 rgba(10, 10, 12, 0.05);
+  --shadow-sm: 0 2px 4px -1px rgba(10, 10, 12, 0.06), 0 1px 2px -1px rgba(10, 10, 12, 0.04);
+  --shadow-md: 0 8px 16px -4px rgba(10, 10, 12, 0.08), 0 2px 6px -2px rgba(10, 10, 12, 0.04);
+  --shadow-lg: 0 16px 32px -8px rgba(10, 10, 12, 0.10), 0 4px 12px -3px rgba(10, 10, 12, 0.05);
+  --shadow-xl: 0 24px 48px -12px rgba(10, 10, 12, 0.15);
+  --shadow-gold: 0 10px 25px -5px rgba(212, 175, 55, 0.3);
+  --shadow-crimson: 0 10px 25px -5px rgba(100, 30, 43, 0.2);
+
+  /* --------------------------------------------------------------------------
+   * 6. Z-Index Layering
+   * -------------------------------------------------------------------------- */
+  --z-base: 1;
+  --z-dropdown: 40;
+  --z-sticky: 50;
+  --z-drawer: 60;
+  --z-modal: 70;
+  --z-toast: 80;
+
+  /* --------------------------------------------------------------------------
+   * 7. Transitions & Motion Curves
+   * -------------------------------------------------------------------------- */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --touch-target-min: 44px;
+}
+
+/* ----------------------------------------------------------------------------
+ * Dark Theme Custom Property Overrides (Strictly active on .dark or [data-theme="dark"])
+ * ---------------------------------------------------------------------------- */
+[data-theme="dark"],
+.dark {
+  --bg-primary: #080706;
+  --bg-surface: #1C1612;
+  --bg-card: #1C1612;
+  --bg-muted: #241B15;
+  --bg-inverse: #F8F1E5;
+
+  --text-primary: #F8F1E5;
+  --text-secondary: #F4D27A;
+  --text-muted: #BAA99B;
+  --text-inverse: #080706;
+  --text-accent: #F4D27A;
+  --text-gold: #D4AF37;
+  --text-burgundy: #EFA6B2;
+
+  --border-subtle: #30251D;
+  --border-strong: #443428;
+  --border-gold: #D4AF37;
+  --border-focus: #F4D27A;
+
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.7);
+  --shadow-sm: 0 2px 4px -1px rgba(0, 0, 0, 0.8);
+  --shadow-md: 0 8px 16px -4px rgba(0, 0, 0, 0.85);
+  --shadow-lg: 0 16px 32px -8px rgba(0, 0, 0, 0.9);
+  --shadow-gold: 0 8px 25px -4px rgba(212, 175, 55, 0.35);
+  --shadow-burgundy: 0 8px 25px -4px rgba(100, 30, 43, 0.35);
+  --shadow-crimson: 0 8px 25px -4px rgba(100, 30, 43, 0.35);
+}

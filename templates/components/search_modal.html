@@ -1,0 +1,51 @@
+<!-- Search Modal -->
+<div id="search-modal" class="fixed inset-0 z-50 bg-[#080706]/80 backdrop-blur-sm hidden items-start justify-center pt-20 px-4 sm:px-6">
+  <div class="bg-white dark:bg-[#1C1612] rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-[#E8DCCF] dark:border-[#30251D] animate-fade-in">
+    
+    <!-- Search Form Bar -->
+    <form action="{% url 'product_list' %}" method="GET" class="relative flex items-center border-b border-[#E8DCCF] dark:border-[#30251D] p-4">
+      <svg class="w-6 h-6 text-[#641E2B] dark:text-[#D4AF37] ml-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+      <input type="text" 
+             name="q"
+             id="modal-search-input" 
+             placeholder="Search silk sarees, hand-poured candles, bridal drapes, SKU..." 
+             autocomplete="off"
+             class="w-full px-4 py-2 text-base text-[#080706] dark:text-[#F8F1E5] placeholder-[#30251D]/50 dark:placeholder-[#F8F1E5]/40 focus:outline-none bg-transparent">
+      
+      <!-- Loading Spinner -->
+      <div id="search-loading" class="hidden mr-2">
+        <svg class="animate-spin h-5 w-5 text-[#D4AF37]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </div>
+
+      <button type="button" id="close-search-modal" class="text-xs bg-[#F8F1E5] dark:bg-[#30251D] hover:bg-[#E8DCCF] dark:hover:bg-[#423328] text-[#080706] dark:text-[#F8F1E5] font-semibold px-2.5 py-1.5 rounded-lg border border-[#E8DCCF] dark:border-[#423328] transition-colors">
+        ESC
+      </button>
+    </form>
+
+    <!-- Suggestions Result Container -->
+    <div id="search-suggestions" class="p-3 max-h-96 overflow-y-auto divide-y divide-[#E8DCCF] dark:divide-[#30251D]"></div>
+
+    <!-- Quick Footer Suggestions -->
+    <div class="bg-[#F8F1E5] dark:bg-[#080706] px-5 py-3 border-t border-[#E8DCCF] dark:border-[#30251D] flex items-center justify-between text-xs text-[#30251D]/70 dark:text-[#F8F1E5]/60">
+      <div class="flex items-center gap-2">
+        <span class="font-medium text-[#080706] dark:text-[#F8F1E5]">Curated:</span>
+        <a href="{% url 'product_list' %}?q=Candle" class="hover:text-[#641E2B] dark:hover:text-[#F4D27A] underline transition-colors">🕯️ Candles</a>
+        <a href="{% url 'product_list' %}?q=Saree" class="hover:text-[#641E2B] dark:hover:text-[#F4D27A] underline transition-colors">Saree</a>
+        <a href="{% url 'product_list' %}?q=Jasmine" class="hover:text-[#641E2B] dark:hover:text-[#F4D27A] underline transition-colors">Jasmine</a>
+        <a href="{% url 'product_list' %}?q=Cedarwood" class="hover:text-[#641E2B] dark:hover:text-[#F4D27A] underline transition-colors">Cedarwood</a>
+        <a href="{% url 'product_list' %}?q=Silk" class="hover:text-[#641E2B] dark:hover:text-[#F4D27A] underline transition-colors">Silk</a>
+      </div>
+      <div class="hidden sm:flex items-center gap-1.5 text-[11px] text-[#D4AF37]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse"></span>
+        <span>Typo-tolerant fuzzy search active</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+

@@ -1,0 +1,401 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} — {{ site_settings.site_name }} Nepal{% endblock %}
+{% block meta_description %}{{ product.short_description|default:product.description|truncatewords:25 }} Price: रू {{ product.price|floatformat:2 }}. Inquire on WhatsApp for Biratnagar dispatch and nationwide COD across Nepal.{% endblock %}
+
+{% block og_title %}{{ product.name }} | {{ site_settings.site_name }} Nepal{% endblock %}
+{% block og_description %}{{ product.short_description|default:product.description|truncatewords:25 }}{% endblock %}
+{% block og_image %}
+  {% if product.primary_image and product.primary_image.image %}
+    {{ request.scheme }}://{{ request.get_host }}{{ product.primary_image.image.url }}
+  {% else %}
+    {{ block.super }}
+  {% endif %}
+{% endblock %}
+
+{% block extra_head %}
+<!-- JSON-LD Product & BreadcrumbList Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'home' %}"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Catalog",
+          "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'product_list' %}"
+        },
+        {% if product.category %}
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "{{ product.category.name|escapejs }}",
+          "item": "{{ request.scheme }}://{{ request.get_host }}{{ product.category.get_absolute_url }}"
+        },
+        {% endif %}
+        {
+          "@type": "ListItem",
+          "position": {% if product.category %}4{% else %}3{% endif %},
+          "name": "{{ product.name|escapejs }}",
+          "item": "{{ request.build_absolute_uri }}"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "{{ product.name|escapejs }}",
+      {% if product.primary_image and product.primary_image.image %}
+      "image": [
+        "{{ request.scheme }}://{{ request.get_host }}{{ product.primary_image.image.url }}"
+      ],
+      {% endif %}
+      "description": "{{ product.short_description|default:product.description|striptags|truncatewords:40|escapejs }}",
+      "sku": "{{ product.sku|default:product.slug }}",
+      "brand": {
+        "@type": "Brand",
+        "name": "{{ site_settings.site_name }} Nepal"
+      },
+      {% if product.price %}
+      "offers": {
+        "@type": "Offer",
+        "url": "{{ request.build_absolute_uri }}",
+        "priceCurrency": "NPR",
+        "price": "{{ product.price }}",
+        "priceValidUntil": "2027-12-31",
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "{% if product.stock_status == 'out_of_stock' %}https://schema.org/OutOfStock{% elif product.stock_status == 'pre_order' %}https://schema.org/PreOrder{% else %}https://schema.org/InStock{% endif %}",
+        "seller": {
+          "@type": "Organization",
+          "name": "{{ site_settings.site_name }} Nepal"
+        }
+      }
+      {% endif %}
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb Bar with Golden & Black Contrast -->
+<div class="bg-gradient-to-b from-[#F4EBE1] via-[#F8F1E5] to-transparent dark:from-[#1C1612] dark:via-[#080706] dark:to-transparent border-b border-[#E8DCCF] dark:border-[#30251D] py-3.5 transition-colors">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex items-center text-xs text-[#30251D]/70 dark:text-[#F8F1E5]/70 space-x-2" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}" class="hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors">Home</a>
+      <span>/</span>
+      <a href="{% url 'product_list' %}" class="hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors">Catalog</a>
+      {% if product.category %}
+        <span>/</span>
+        <a href="{{ product.category.get_absolute_url }}" class="hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors">{{ product.category.name }}</a>
+      {% endif %}
+      <span>/</span>
+      <span class="text-[#080706] dark:text-[#F4D27A] font-semibold truncate max-w-xs" aria-current="page">{{ product.name }}</span>
+    </nav>
+  </div>
+</div>
+
+<!-- Product Detail Container -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+    
+    <!-- =========================================================================
+         LEFT COLUMN: PRODUCT IMAGE GALLERY (Accessible with aspect-ratio)
+         ========================================================================= -->
+    <div class="lg:col-span-7 space-y-4">
+      <!-- Main Featured Image Viewport -->
+      <div class="relative aspect-portrait sm:aspect-[4/5] rounded-3xl overflow-hidden bg-[#F8F1E5] dark:bg-[#1C1612] border border-[#E8DCCF] dark:border-[#30251D] shadow-xs group">
+        {% with primary=product.primary_image %}
+          {% if primary and primary.image %}
+            <img id="gallery-main-image"
+                 src="{{ primary.image.url }}" 
+                 alt="{{ primary.alt_text|default:product.name }}" 
+                 width="800"
+                 height="1000"
+                 decoding="async"
+                 class="w-full h-full object-cover object-center transition-opacity duration-300">
+          {% else %}
+            <img id="gallery-main-image"
+                 src="{% static 'images/placeholder-product.svg' %}" 
+                 alt="{{ product.name }}" 
+                 width="800"
+                 height="1000"
+                 decoding="async"
+                 class="w-full h-full object-cover">
+          {% endif %}
+        {% endwith %}
+
+        <!-- Overlay Badges -->
+        <div class="absolute top-4 left-4 flex flex-col gap-2 pointer-events-none">
+          {% if product.discount_percent > 0 %}
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#641E2B] text-[#F4D27A] border border-[#D4AF37]/50 shadow-xs">
+              -{{ product.discount_percent }}% OFF
+            </span>
+          {% endif %}
+          {% if product.is_featured %}
+            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#080706] text-[#D4AF37] border border-[#D4AF37]/40 shadow-xs">
+              Artisan Edition
+            </span>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Thumbnail Strip with Keyboard Accessibility -->
+      {% if images|length > 1 %}
+        <div class="flex items-center gap-3 overflow-x-auto pb-2" role="tablist" aria-label="Product Gallery Thumbnails">
+          {% for img in images %}
+            <button type="button" 
+                    role="tab"
+                    aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                    aria-label="View image {{ forloop.counter }} of {{ product.name }}"
+                    data-full-image="{{ img.image.url }}" 
+                    data-alt="{{ img.alt_text|default:product.name }}"
+                    class="gallery-thumb touch-target flex-shrink-0 w-20 h-24 rounded-2xl overflow-hidden border-2 {% if forloop.first %}border-[#D4AF37] ring-2 ring-[#D4AF37]{% else %}border-[#E8DCCF] dark:border-[#30251D] hover:border-[#D4AF37]/60{% endif %} transition-all focus-visible:outline-none bg-[#F8F1E5] dark:bg-[#1C1612]">
+              <img src="{{ img.image.url }}" alt="" width="80" height="96" loading="lazy" decoding="async" class="w-full h-full object-cover">
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+
+    <!-- =========================================================================
+         RIGHT COLUMN: PRODUCT DETAILS, NEPALI TRUST & CONCIERGE CTA
+         ========================================================================= -->
+    <div class="lg:col-span-5 space-y-6 sm:space-y-8">
+      
+      <!-- Title & Collection Header -->
+      <div class="space-y-2 border-b border-[#E8DCCF] dark:border-[#30251D] pb-6">
+        <div class="flex items-center justify-between text-xs text-[#30251D]/70 dark:text-[#F8F1E5]/70">
+          {% if product.category %}
+            <a href="{{ product.category.get_absolute_url }}" class="uppercase tracking-widest font-bold text-[#641E2B] dark:text-[#D4AF37] hover:underline">
+              {{ product.category.name }}
+            </a>
+          {% else %}
+            <span class="uppercase tracking-widest font-bold text-[#641E2B] dark:text-[#D4AF37]">Mithila Sutra • Nepal</span>
+          {% endif %}
+          
+          {% if product.sku %}
+            <span class="font-mono text-xs bg-[#F8F1E5] dark:bg-[#1C1612] text-[#080706] dark:text-[#F8F1E5] border border-[#E8DCCF] dark:border-[#30251D] px-2.5 py-1 rounded-md">
+              SKU: {{ product.sku }}
+            </span>
+          {% endif %}
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#080706] dark:text-[#F8F1E5] leading-tight">
+          {{ product.name }}
+        </h1>
+
+        <!-- Availability Badge -->
+        <div class="pt-2 flex items-center gap-3">
+          {% if product.stock_status == 'in_stock' %}
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#641E2B]/10 dark:bg-[#1C1612] text-[#641E2B] dark:text-[#F4D27A] border border-[#641E2B]/30 dark:border-[#D4AF37]/35">
+              <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse"></span>
+              In Stock — Biratnagar Atelier Dispatch
+            </span>
+          {% elif product.stock_status == 'limited' %}
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#641E2B]/10 dark:bg-[#30251D] text-[#641E2B] dark:text-[#F4D27A] border border-[#D4AF37]/40">
+              <span class="w-2 h-2 rounded-full bg-[#D4AF37]"></span>
+              Limited Artisan Pieces
+            </span>
+          {% elif product.stock_status == 'pre_order' %}
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#1C1612] text-[#080706] dark:text-[#F8F1E5] border border-[#E8DCCF] dark:border-[#30251D]">
+              <span class="w-2 h-2 rounded-full bg-[#D4AF37]"></span>
+              Accepting Pre-Orders
+            </span>
+          {% else %}
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#1C1612] text-[#30251D]/70 dark:text-[#F8F1E5]/70 border border-[#E8DCCF] dark:border-[#30251D]">
+              Sold Out (Custom Order via WhatsApp)
+            </span>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Pricing in Nepalese Rupee (NPR, रू) -->
+      <div class="flex items-baseline gap-4">
+        {% if product.price %}
+          <div class="text-3xl sm:text-4xl font-bold text-[#080706] dark:text-[#F4D27A] font-sans tracking-tight nepali-rupee">
+            {{ nepal_market.currency_symbol|default:site_settings.currency_symbol }} {{ product.price|floatformat:2 }}
+          </div>
+          {% if product.original_price and product.original_price > product.price %}
+            <div class="text-base text-[#30251D]/50 dark:text-[#F8F1E5]/40 line-through">
+              {{ nepal_market.currency_symbol|default:site_settings.currency_symbol }} {{ product.original_price|floatformat:2 }}
+            </div>
+            <span class="text-xs font-bold text-[#641E2B] dark:text-[#F4D27A] bg-[#641E2B]/10 dark:bg-[#30251D] border border-[#D4AF37]/40 px-2.5 py-1 rounded-lg">
+              Save {{ nepal_market.currency_symbol|default:site_settings.currency_symbol }} {{ product.original_price|add:product.price|floatformat:2 }}
+            </span>
+          {% endif %}
+        {% else %}
+          <div class="text-2xl font-bold text-[#080706] dark:text-[#F4D27A]">
+            Price Available on WhatsApp Inquiry
+          </div>
+        {% endif %}
+      </div>
+
+
+      <!-- =======================================================================
+           NEPALI DELIVERY & PAYMENT TRUST BOX
+           ======================================================================= -->
+      <div class="rounded-2xl bg-white dark:bg-[#1C1612] border border-[#E8DCCF] dark:border-[#30251D] p-5 space-y-3 shadow-xs">
+        <div class="text-xs font-bold text-[#080706] dark:text-[#F8F1E5] flex items-center justify-between">
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span>Artisan Delivery &amp; Payment</span>
+          </span>
+          <span class="badge-cod">COD Across Nepal</span>
+        </div>
+
+        <ul class="text-xs text-[#30251D]/80 dark:text-[#F8F1E5]/80 space-y-1.5 pt-1">
+          <li class="flex items-center gap-2">
+            <span class="font-bold text-[#080706] dark:text-[#F8F1E5]">Biratnagar Local:</span>
+            <span>Same or next-day express delivery</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="font-bold text-[#080706] dark:text-[#F8F1E5]">Nationwide Nepal:</span>
+            <span>2–4 Days insured courier across all provinces</span>
+          </li>
+          <li class="flex items-center gap-2 pt-1">
+            <span class="badge-esewa">eSewa</span>
+            <span class="badge-khalti">Khalti</span>
+            <span class="text-[11px] text-[#30251D]/70 dark:text-[#F8F1E5]/60">• Direct QR or Cash on Delivery</span>
+          </li>
+        </ul>
+      </div>
+
+
+      <!-- =======================================================================
+           PRIMARY WHATSAPP INQUIRY ACTION (CONVERSION CTA)
+           ======================================================================= -->
+      <div class="bg-gradient-to-br from-[#641E2B]/10 via-white to-[#F8F1E5] dark:from-[#1C1612] dark:via-[#080706] dark:to-[#1C1612] p-6 rounded-3xl border border-[#D4AF37]/40 dark:border-[#30251D] shadow-xs space-y-4">
+        <div>
+          <h3 class="font-serif font-bold text-[#080706] dark:text-[#F8F1E5] text-lg flex items-center gap-2">
+            <svg class="w-5 h-5 text-[#25D366] fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <span>Inquire on WhatsApp</span>
+          </h3>
+          <p class="text-xs text-[#30251D]/70 dark:text-[#F8F1E5]/70 mt-1 leading-relaxed">
+            Direct chat with our Mithila Sutra team in Biratnagar. Generates a pre-filled message with this piece's name, price in रू, and SKU for immediate response.
+          </p>
+        </div>
+
+        <!-- Primary CTA Inquire Button -->
+        <a id="primary-inquire-btn"
+           href="{{ whatsapp_inquiry_url }}" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="touch-target w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1fb355] text-white text-base font-bold py-4 px-6 rounded-2xl shadow-md transition-all group border border-emerald-400/30"
+           aria-label="Send purchase inquiry for {{ product.name }} via WhatsApp">
+          <svg class="w-6 h-6 fill-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          <span>Send Inquiry via WhatsApp</span>
+        </a>
+      </div>
+
+
+      <!-- Description & Story -->
+      <div class="space-y-4 border-t border-[#E8DCCF] dark:border-[#30251D] pt-6">
+        <h3 class="font-serif font-bold text-lg text-[#080706] dark:text-[#F8F1E5]">Design &amp; Craftsmanship</h3>
+        <div class="text-xs sm:text-sm text-[#30251D]/80 dark:text-[#F8F1E5]/80 leading-relaxed space-y-3 prose dark:prose-invert font-light">
+          {{ product.description|linebreaks }}
+        </div>
+      </div>
+
+
+      <!-- Technical Specifications Accordion -->
+      {% if product.specifications %}
+        <div class="border-t border-[#E8DCCF] dark:border-[#30251D] pt-6 space-y-3">
+          <h3 class="font-serif font-bold text-base text-[#080706] dark:text-[#F8F1E5]">Product Details &amp; Material</h3>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            {% for key, val in product.specifications.items %}
+              <div class="p-3.5 rounded-xl bg-white dark:bg-[#1C1612] border border-[#E8DCCF] dark:border-[#30251D]">
+                <dt class="font-bold text-[#641E2B] dark:text-[#D4AF37] uppercase tracking-wider text-[10px]">{{ key }}</dt>
+                <dd class="font-semibold text-[#080706] dark:text-[#F8F1E5] text-xs mt-0.5">{{ val }}</dd>
+              </div>
+            {% endfor %}
+          </dl>
+        </div>
+      {% endif %}
+
+
+      <!-- Share & Link Copy Actions -->
+      <div class="border-t border-[#E8DCCF] dark:border-[#30251D] pt-6 flex items-center justify-between">
+        <span class="text-xs font-semibold text-[#30251D]/70 dark:text-[#F8F1E5]/60 uppercase tracking-wider">Share:</span>
+        <div class="flex items-center space-x-2">
+          <button type="button" 
+                  class="copy-link-btn touch-target px-3.5 py-1.5 rounded-lg border border-[#E8DCCF] dark:border-[#30251D] text-xs font-semibold text-[#080706] dark:text-[#F8F1E5] bg-white dark:bg-[#1C1612] hover:bg-[#F8F1E5] hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors"
+                  data-copy-url="{{ request.build_absolute_uri }}"
+                  aria-label="Copy product link">
+            <svg class="w-3.5 h-3.5 mr-1 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>Copy Link</span>
+          </button>
+          
+          <a href="https://api.whatsapp.com/send?text={{ product.name }}%20{{ request.build_absolute_uri }}" 
+             target="_blank" 
+             rel="noopener noreferrer" 
+             class="touch-target px-3.5 py-1.5 rounded-lg bg-emerald-500/10 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 text-xs font-semibold transition-colors border border-emerald-500/20">
+            Share on WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ===========================================================================
+     RELATED PAIRINGS
+     =========================================================================== -->
+{% if related_products %}
+  <section class="py-16 bg-[#F4EBE1]/40 dark:bg-[#080706] border-t border-[#E8DCCF] dark:border-[#30251D] transition-colors" aria-labelledby="pairings-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-bold text-[#641E2B] dark:text-[#D4AF37] block mb-1">Mithila Curations</span>
+          <h2 id="pairings-heading" class="font-serif text-2xl sm:text-3xl font-bold text-[#080706] dark:text-[#F8F1E5]">Complementary Pieces</h2>
+        </div>
+        {% if product.category %}
+          <a href="{{ product.category.get_absolute_url }}" class="text-xs font-bold text-[#641E2B] dark:text-[#F4D27A] hover:underline uppercase tracking-wider touch-target">
+            View All {{ product.category.name }} &rarr;
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        {% for rel_prod in related_products %}
+          {% include 'components/product_card.html' with product=rel_prod %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+
+<!-- ===========================================================================
+     STICKY MOBILE CONVERSION BAR (Triggers on Scroll for Mobile Users)
+     =========================================================================== -->
+<div id="sticky-mobile-bar" class="sticky-mobile-bar bg-[#F8F1E5]/95 dark:bg-[#080706]/95 backdrop-blur-md border-t border-[#E8DCCF] dark:border-[#30251D]" aria-label="Mobile Quick Inquiry Bar">
+  <div class="min-w-0 flex-1">
+    <p class="text-xs font-bold text-[#080706] dark:text-[#F8F1E5] truncate">{{ product.name }}</p>
+    <p class="text-xs font-bold text-[#641E2B] dark:text-[#F4D27A] font-sans nepali-rupee">
+      {{ nepal_market.currency_symbol|default:site_settings.currency_symbol }} {{ product.price|floatformat:2 }}
+    </p>
+  </div>
+  <a href="{{ whatsapp_inquiry_url }}" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     class="touch-target inline-flex items-center gap-1.5 bg-[#25D366] text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow-xs transition-colors flex-shrink-0 border border-emerald-400/30"
+     aria-label="Inquire about {{ product.name }} on WhatsApp">
+    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+    <span>Inquire (WhatsApp)</span>
+  </a>
+</div>
+{% endblock %}

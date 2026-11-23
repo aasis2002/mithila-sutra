@@ -1,0 +1,207 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load static %}
+
+{% block page_title %}Products Directory{% endblock %}
+
+{% block dashboard_content %}
+<div class="space-y-6">
+  
+  <!-- Action Bar & Filters -->
+  <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+    <form method="GET" action="{% url 'dashboard_product_list' %}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
+      
+      <!-- Search -->
+      <div class="lg:col-span-4">
+        <input type="text" 
+               name="q" 
+               value="{{ current_q }}" 
+               placeholder="Search product title, SKU, category..." 
+               class="w-full px-4 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900">
+      </div>
+
+      <!-- Category Filter -->
+      <div class="lg:col-span-3">
+        <select name="category" onchange="this.form.submit()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900 bg-white">
+          <option value="">All Categories</option>
+          {% for cat in categories %}
+            <option value="{{ cat.pk }}" {% if current_category == cat.pk|stringformat:"s" %}selected{% endif %}>
+              {{ cat.name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Stock Filter -->
+      <div class="lg:col-span-2">
+        <select name="stock" onchange="this.form.submit()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900 bg-white">
+          <option value="">All Stock</option>
+          <option value="in_stock" {% if current_stock == 'in_stock' %}selected{% endif %}>In Stock</option>
+          <option value="limited" {% if current_stock == 'limited' %}selected{% endif %}>Limited</option>
+          <option value="pre_order" {% if current_stock == 'pre_order' %}selected{% endif %}>Pre-Order</option>
+          <option value="made_to_order" {% if current_stock == 'made_to_order' %}selected{% endif %}>Bespoke</option>
+          <option value="out_of_stock" {% if current_stock == 'out_of_stock' %}selected{% endif %}>Sold Out</option>
+        </select>
+      </div>
+
+      <!-- Status Filter -->
+      <div class="lg:col-span-2">
+        <select name="status" onchange="this.form.submit()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900 bg-white">
+          <option value="">Status: All</option>
+          <option value="active" {% if current_status == 'active' %}selected{% endif %}>Active / Public</option>
+          <option value="inactive" {% if current_status == 'inactive' %}selected{% endif %}>Hidden / Draft</option>
+        </select>
+      </div>
+
+      <!-- Submit Filter -->
+      <div class="lg:col-span-1 flex items-center gap-2">
+        <button type="submit" class="w-full py-2 px-3 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors">
+          Filter
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Products Table -->
+  <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50 text-slate-400 text-[11px] uppercase tracking-wider border-b border-slate-100">
+          <tr>
+            <th class="px-5 py-3.5">Piece</th>
+            <th class="px-4 py-3.5">Category</th>
+            <th class="px-4 py-3.5">Price</th>
+            <th class="px-4 py-3.5">Availability</th>
+            <th class="px-4 py-3.5">Featured</th>
+            <th class="px-4 py-3.5">Status</th>
+            <th class="px-4 py-3.5 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for product in products %}
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              
+              <!-- Piece / Image / Title -->
+              <td class="px-5 py-4 flex items-center gap-3">
+                <div class="w-12 h-14 rounded-xl bg-slate-100 overflow-hidden flex-shrink-0 border border-slate-200">
+                  {% if product.primary_image %}
+                    <img src="{{ product.primary_image.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover">
+                  {% else %}
+                    <div class="w-full h-full flex items-center justify-center text-[10px] text-slate-400">No img</div>
+                  {% endif %}
+                </div>
+                <div class="min-w-0">
+                  <a href="{% url 'dashboard_product_edit' pk=product.pk %}" class="font-bold text-slate-900 hover:text-brand-gold transition-colors block truncate max-w-xs">
+                    {{ product.name }}
+                  </a>
+                  <div class="flex items-center gap-2 text-xs text-slate-400 mt-0.5">
+                    <span class="font-mono text-[11px]">#{{ product.sku|default:"N/A" }}</span>
+                    <span>•</span>
+                    <span>{{ product.images.count }} images</span>
+                  </div>
+                </div>
+              </td>
+
+              <!-- Category -->
+              <td class="px-4 py-4 text-xs text-slate-600 font-medium">
+                {{ product.category.name|default:"Uncategorized" }}
+              </td>
+
+              <!-- Price -->
+              <td class="px-4 py-4 text-xs font-bold text-slate-900 font-sans">
+                {% if product.price %}
+                  {{ site_settings.currency_symbol }}{{ product.price|floatformat:2 }}
+                  {% if product.original_price %}
+                    <span class="text-[10px] text-slate-400 line-through block font-normal">
+                      {{ site_settings.currency_symbol }}{{ product.original_price|floatformat:2 }}
+                    </span>
+                  {% endif %}
+                {% else %}
+                  <span class="text-slate-400">Inquire</span>
+                {% endif %}
+              </td>
+
+              <!-- Availability Status -->
+              <td class="px-4 py-4">
+                <span class="inline-flex px-2.5 py-1 rounded-full text-[10px] font-semibold {% if product.stock_status == 'in_stock' %}bg-emerald-50 text-emerald-700{% elif product.stock_status == 'limited' %}bg-amber-50 text-amber-700{% elif product.stock_status == 'out_of_stock' %}bg-rose-50 text-rose-700{% else %}bg-blue-50 text-blue-700{% endif %}">
+                  {{ product.get_stock_status_display }}
+                </span>
+              </td>
+
+              <!-- Featured -->
+              <td class="px-4 py-4">
+                {% if product.is_featured %}
+                  <span class="inline-flex px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-brand-gold">
+                    ★ Yes
+                  </span>
+                {% else %}
+                  <span class="text-slate-300 text-xs">—</span>
+                {% endif %}
+              </td>
+
+              <!-- Active Status -->
+              <td class="px-4 py-4">
+                {% if product.is_active %}
+                  <span class="inline-flex items-center gap-1 text-xs text-emerald-600 font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active
+                  </span>
+                {% else %}
+                  <span class="inline-flex items-center gap-1 text-xs text-slate-400 font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Hidden
+                  </span>
+                {% endif %}
+              </td>
+
+              <!-- Actions -->
+              <td class="px-4 py-4 text-right">
+                <div class="flex items-center justify-end space-x-2">
+                  <a href="{{ product.get_absolute_url }}" target="_blank" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg" title="View on storefront">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                  </a>
+                  <a href="{% url 'dashboard_product_edit' pk=product.pk %}" class="p-1.5 text-slate-600 hover:text-brand-gold rounded-lg" title="Edit product">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                  </a>
+                  <a href="{% url 'dashboard_product_delete' pk=product.pk %}" class="p-1.5 text-rose-500 hover:text-rose-700 rounded-lg" title="Delete product">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </a>
+                </div>
+              </td>
+
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="7" class="px-5 py-12 text-center text-slate-400 text-xs">
+                No products found matching filters. <a href="{% url 'dashboard_product_create' %}" class="text-brand-gold hover:underline font-semibold ml-1">Create one now</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+      <div class="p-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+        <div>
+          Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </div>
+        <div class="flex items-center space-x-2">
+          {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}{% if current_q %}&q={{ current_q }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_stock %}&stock={{ current_stock }}{% endif %}{% if current_status %}&status={{ current_status }}{% endif %}" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50">
+              Previous
+            </a>
+          {% endif %}
+          {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if current_q %}&q={{ current_q }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_stock %}&stock={{ current_stock }}{% endif %}{% if current_status %}&status={{ current_status }}{% endif %}" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50">
+              Next
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+
+</div>
+{% endblock %}
+

@@ -1,0 +1,205 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load static %}
+
+{% block page_title %}{% if is_new %}Register New Patron Stamp Card{% else %}Edit Patron: {{ card.customer_name }}{% endif %}{% endblock %}
+
+{% block dashboard_content %}
+<div class="max-w-5xl mx-auto space-y-8">
+
+  <!-- Breadcrumbs & Navigation -->
+  <div class="flex items-center justify-between">
+    <a href="{% url 'dashboard_stamp_cards' %}" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-[#080706] transition-colors">
+      &larr; Back to Patron Stamp Cards
+    </a>
+    {% if not is_new %}
+    <a href="{{ card.get_whatsapp_share_url }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-[#25D366] hover:bg-[#1fb355] text-white text-xs font-bold rounded-xl shadow-xs transition-colors inline-flex items-center gap-1.5">
+      <span>Send WhatsApp Update</span>
+      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+    </a>
+    {% endif %}
+  </div>
+
+  {% if not is_new and card %}
+  <!-- Live Digital Card Mini-Preview -->
+  <div class="relative rounded-3xl p-6 sm:p-8 bg-[#080706] text-white border-2 border-[#D4AF37] shadow-xl overflow-hidden">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-[#30251D] gap-4">
+      <div>
+        <span class="text-[10px] uppercase tracking-widest text-[#D4AF37] font-bold block">Live Digital Privilege Card</span>
+        <h2 class="font-serif font-black text-2xl text-white">{{ card.customer_name }}</h2>
+        <span class="text-xs font-mono text-[#BAA99B]">{{ card.card_number }} &bull; {{ card.phone_number }}</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="text-right">
+          <span class="text-xs font-bold text-[#F4D27A] block">{{ card.current_stamps }} of 10 Collected</span>
+          <span class="text-[10px] text-slate-400">Total Lifetime: {{ card.total_stamps_accumulated }}</span>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase {% if card.status == 'vip' %}bg-[#D4AF37] text-[#080706]{% else %}bg-emerald-500/20 text-emerald-400 border border-emerald-500/30{% endif %}">
+          {{ card.get_status_display }}
+        </span>
+      </div>
+    </div>
+
+    <!-- 10 Slots Progress Visualizer -->
+    <div class="pt-6">
+      <div class="grid grid-cols-5 sm:grid-cols-10 gap-2 text-center">
+        {% for i in "1234567890" %}
+          {% with idx=forloop.counter %}
+          <div class="p-2 rounded-xl border flex flex-col items-center justify-center {% if idx <= card.current_stamps %}bg-gradient-to-b from-[#641E2B]/50 to-[#1C1612] border-[#D4AF37] text-[#F4D27A] shadow-[0_0_8px_rgba(212,175,55,0.3)]{% else %}bg-[#1C1612]/60 border-[#30251D] text-slate-600{% endif %}">
+            <span class="text-base font-bold">{% if idx <= card.current_stamps %}★{% else %}☆{% endif %}</span>
+            <span class="text-[9px] font-mono mt-0.5">{{ idx }}</span>
+          </div>
+          {% endwith %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+
+  <!-- Card Profile Form -->
+  <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8DCCF] shadow-xs space-y-6">
+    <div class="border-b border-[#E8DCCF] pb-4">
+      <h3 class="font-serif font-bold text-lg text-[#080706]">
+        {% if is_new %}Patron Details{% else %}Edit Patron Profile{% endif %}
+      </h3>
+      <p class="text-xs text-[#6E5C50] mt-0.5">Manage customer phone verification, current stamps, and loyalty status.</p>
+    </div>
+
+    <form method="POST" class="space-y-6">
+      {% csrf_token %}
+
+      {% if form.errors %}
+      <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
+        Please resolve the errors highlighted below.
+      </div>
+      {% endif %}
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Customer Name *</label>
+          {{ form.customer_name }}
+          {% if form.customer_name.errors %}<span class="text-xs text-rose-600">{{ form.customer_name.errors.0 }}</span>{% endif %}
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Phone / WhatsApp Number *</label>
+          {{ form.phone_number }}
+          <p class="text-[11px] text-slate-500 mt-1">E.g. <span class="font-mono text-slate-700">9801234567</span> (used by customer for live online lookup)</p>
+          {% if form.phone_number.errors %}<span class="text-xs text-rose-600">{{ form.phone_number.errors.0 }}</span>{% endif %}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Email Address</label>
+          {{ form.email }}
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Current Stamps (0 - 10)</label>
+          {{ form.current_stamps }}
+          <p class="text-[11px] text-slate-500 mt-1">Stamps collected on active card.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Patron Status</label>
+          {{ form.status }}
+        </div>
+      </div>
+
+      <!-- Google Review Checkbox -->
+      <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 flex items-start gap-3">
+        {{ form.google_review_verified }}
+        <div>
+          <label for="{{ form.google_review_verified.id_for_label }}" class="text-xs font-bold text-slate-900 cursor-pointer block">
+            5-Star Google Review Verified
+          </label>
+          <span class="text-[11px] text-slate-600">
+            Check this once customer submits their Google Review screenshot to credit Stamp 1 + welcome bonus.
+          </span>
+        </div>
+      </div>
+
+      <!-- Internal Staff Notes -->
+      <div>
+        <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Internal Atelier Notes</label>
+        {{ form.notes }}
+        <p class="text-[11px] text-slate-500 mt-1">Order tracking numbers, preferred scents, or review timestamps.</p>
+      </div>
+
+      <div class="flex items-center justify-end space-x-3 pt-4 border-t border-[#E8DCCF]">
+        <a href="{% url 'dashboard_stamp_cards' %}" class="px-5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors">
+          Cancel
+        </a>
+        <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#080706] hover:bg-[#1C1612] text-[#F4D27A] border border-[#D4AF37]/50 text-xs font-bold uppercase tracking-wider transition-colors shadow-sm">
+          {% if is_new %}Create Stamp Card{% else %}Save Changes{% endif %}
+        </button>
+      </div>
+    </form>
+  </div>
+
+
+  <!-- Reward Redemptions History (Only on edit) -->
+  {% if not is_new and card %}
+  <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8DCCF] shadow-xs space-y-6">
+    <div class="border-b border-[#E8DCCF] pb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+      <div>
+        <h3 class="font-serif font-bold text-lg text-[#080706]">Reward Redemptions &amp; Claim Log</h3>
+        <p class="text-xs text-[#6E5C50] mt-0.5">Track candle tins, vouchers, and hampers dispatched to this patron.</p>
+      </div>
+    </div>
+
+    <!-- Log New Redemption Form -->
+    <form method="POST" class="p-4 rounded-2xl bg-[#F8F1E5]/50 border border-[#E8DCCF] space-y-4">
+      {% csrf_token %}
+      <input type="hidden" name="redeem_reward" value="1">
+      <span class="text-xs font-bold text-[#080706] uppercase tracking-wider block">Log Delivered Reward:</span>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Select Milestone Reward</label>
+          {{ redemption_form.reward }}
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Dispatch / Courier Note</label>
+          {{ redemption_form.notes }}
+        </div>
+        <div class="flex items-center gap-3 pt-6">
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-800">
+            {{ redemption_form.is_delivered }}
+            <span>Dispatched / Delivered</span>
+          </label>
+          <button type="submit" class="ml-auto px-4 py-2 bg-[#080706] text-[#F4D27A] text-xs font-bold rounded-xl border border-[#D4AF37]/40 hover:bg-[#1C1612] transition-colors">
+            Record Claim
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Past Redemptions Table -->
+    <div class="divide-y divide-[#E8DCCF]">
+      {% for item in redemptions %}
+      <div class="py-3 flex items-center justify-between text-xs">
+        <div class="flex items-center gap-3">
+          <span class="text-lg">{{ item.reward.icon }}</span>
+          <div>
+            <span class="font-bold text-[#080706] block">{{ item.reward.title }} (Stamp {{ item.reward.stamp_number }})</span>
+            <span class="text-[11px] text-slate-500">{{ item.notes|default:"Redemption claimed" }}</span>
+          </div>
+        </div>
+        <div class="text-right">
+          <span class="text-[11px] font-mono text-slate-500 block">{{ item.redeemed_at|date:"M d, Y" }}</span>
+          <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+            {% if item.is_delivered %}Delivered{% else %}Processing{% endif %}
+          </span>
+        </div>
+      </div>
+      {% empty %}
+      <p class="py-4 text-xs text-slate-400 italic">No rewards claimed yet for this patron.</p>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

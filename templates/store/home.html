@@ -1,0 +1,540 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ site_settings.site_name }} — Sarees &amp; Handcrafted Candles Nepal{% endblock %}
+{% block meta_description %}{{ site_settings.tagline }}. Handcrafted silk sarees, bespoke bridal draping, and artisanal hand-poured aroma candles in Biratnagar-01, Morang, Nepal.{% endblock %}
+
+{% block content %}
+<!-- ===========================================================================
+     HERO SECTION (Mithila Sutra Grand Showcase Banner)
+     =========================================================================== -->
+<section class="relative bg-gradient-to-b from-[#F4EBE1] via-[#F8F1E5] to-white dark:from-[#15100C] dark:via-[#080706] dark:to-[#080706] pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden border-b border-[#E8DCCF] dark:border-[#30251D] transition-colors" aria-labelledby="hero-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-4xl mx-auto text-center space-y-6">
+      
+      <!-- Location / Hero Pill Badge -->
+      {% if site_settings.hero_badge %}
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#1C1612] border border-[#E8DCCF] dark:border-[#443428] shadow-xs text-xs font-semibold tracking-wider uppercase text-[#641E2B] dark:text-[#F4D27A] animate-fade-in">
+        <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse"></span>
+        <span>{{ site_settings.hero_badge }}</span>
+      </div>
+      {% endif %}
+
+      <!-- Main Headline -->
+      <h1 id="hero-heading" class="font-serif font-bold tracking-tight text-[#080706] dark:text-[#F4D27A] text-3xl sm:text-5xl md:text-6xl leading-[1.12] animate-slide-up">
+        {{ site_settings.hero_title }}
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-sm sm:text-base md:text-lg text-[#30251D] dark:text-[#F8F1E5]/90 max-w-2xl mx-auto leading-relaxed font-light">
+        {{ site_settings.hero_subtitle }}
+      </p>
+
+      <!-- Primary Action CTAs -->
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="{% url 'product_list' %}" class="touch-target w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-[#641E2B] hover:bg-[#7E2637] text-[#F4D27A] font-bold text-xs uppercase tracking-widest shadow-lg shadow-[#641E2B]/25 hover:shadow-xl hover:shadow-[#641E2B]/35 transition-all transform hover:-translate-y-0.5 border border-[#D4AF37]/50">
+          <span>Explore Sarees &amp; Catalog</span>
+          <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+        <a href="{% url 'product_list' %}?category=artisanal-candles" class="touch-target w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-white dark:bg-[#1C1612] hover:bg-[#F8F1E5] dark:hover:bg-[#30251D] text-[#30251D] dark:text-[#F8F1E5] font-bold text-xs uppercase tracking-widest border border-[#E8DCCF] dark:border-[#443428] hover:border-[#D4AF37] transition-all">
+          <span>🕯️ Candle Sanctuary</span>
+        </a>
+        <a href="{% url 'stamp_card' %}" class="touch-target w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-[#F8F1E5] dark:bg-[#080706] text-[#641E2B] dark:text-[#F4D27A] font-bold text-xs uppercase tracking-widest border border-[#D4AF37] hover:border-[#641E2B] transition-all shadow-xs">
+          <span>🎫 VIP Stamp Card</span>
+        </a>
+        <a href="{{ whatsapp_general_url }}" target="_blank" rel="noopener noreferrer" class="touch-target w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1fb355] text-white font-bold text-xs uppercase tracking-widest shadow-md transition-all border border-emerald-400/30">
+          <span>WhatsApp Concierge</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mithila Sutra Panorama Banner Feature Frame -->
+    <div class="mt-12 sm:mt-16 max-w-5xl mx-auto">
+      <div class="mithila-banner-frame relative rounded-3xl overflow-hidden shadow-2xl group">
+        <img src="{% static 'images/mithila_sutra_banner.jpg' %}" 
+             alt="Mithila Sutra — Sarees and Candles Tradition in Elegance, Light in Every Moment" 
+             width="1024" 
+             height="381" 
+             loading="eager" 
+             decoding="async" 
+             class="w-full h-auto object-cover transform scale-100 group-hover:scale-[1.02] transition-transform duration-700 ease-out">
+        
+        <div class="absolute inset-0 pointer-events-none rounded-3xl border border-[#D4AF37]/40 group-hover:border-[#F4D27A]/80 transition-colors"></div>
+      </div>
+    </div>
+
+    <!-- Mithila Sutra 4 Brand Pillars -->
+    <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 pt-10 border-t border-[#E8DCCF] dark:border-[#30251D]">
+      
+      <!-- Premium Quality -->
+      <div class="flex flex-col items-center text-center p-5 rounded-2xl bg-white dark:bg-[#1C1612] border border-[#E8DCCF] dark:border-[#443428] shadow-xs hover:border-[#D4AF37]/60 transition-colors">
+        <div class="w-12 h-12 rounded-xl bg-[#641E2B]/10 dark:bg-[#30251D] text-[#641E2B] dark:text-[#F4D27A] border border-[#641E2B]/20 dark:border-[#D4AF37]/30 flex items-center justify-center font-bold mb-3 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 class="font-serif font-bold text-[#080706] dark:text-white text-sm sm:text-base">Premium Quality</h3>
+        <p class="text-[11px] sm:text-xs text-[#6E5C50] dark:text-[#BAA99B] mt-1 leading-snug">
+          Rich zari borders, heirloom silks &amp; pure cotton candle wicks.
+        </p>
+      </div>
+
+      <!-- Handcrafted with Love -->
+      <div class="flex flex-col items-center text-center p-5 rounded-2xl bg-white dark:bg-[#1C1612] border border-[#E8DCCF] dark:border-[#443428] shadow-xs hover:border-[#D4AF37]/60 transition-colors">
+        <div class="w-12 h-12 rounded-xl bg-[#641E2B]/10 dark:bg-[#30251D] text-[#641E2B] dark:text-[#F4D27A] border border-[#641E2B]/20 dark:border-[#D4AF37]/30 flex items-center justify-center font-bold mb-3 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <h3 class="font-serif font-bold text-[#080706] dark:text-white text-sm sm:text-base">Handcrafted with Love</h3>
+        <p class="text-[11px] sm:text-xs text-[#6E5C50] dark:text-[#BAA99B] mt-1 leading-snug">
+          Mithila artistry &amp; hand-poured aroma candle craft.
+        </p>
+      </div>
+
+      <!-- Eco-Friendly -->
+      <div class="flex flex-col items-center text-center p-5 rounded-2xl bg-white dark:bg-[#1C1612] border border-[#E8DCCF] dark:border-[#443428] shadow-xs hover:border-[#D4AF37]/60 transition-colors">
+        <div class="w-12 h-12 rounded-xl bg-[#641E2B]/10 dark:bg-[#30251D] text-[#641E2B] dark:text-[#F4D27A] border border-[#641E2B]/20 dark:border-[#D4AF37]/30 flex items-center justify-center font-bold mb-3 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+        </div>
+        <h3 class="font-serif font-bold text-[#080706] dark:text-white text-sm sm:text-base">Eco-Friendly</h3>
+        <p class="text-[11px] sm:text-xs text-[#6E5C50] dark:text-[#BAA99B] mt-1 leading-snug">
+          100% natural soy wax, botanical scents &amp; sustainable fibers.
+        </p>
+      </div>
+
+      <!-- Perfect for Every Occasion -->
+      <div class="flex flex-col items-center text-center p-5 rounded-2xl bg-white dark:bg-[#1C1612] border border-[#E8DCCF] dark:border-[#443428] shadow-xs hover:border-[#D4AF37]/60 transition-colors">
+        <div class="w-12 h-12 rounded-xl bg-[#641E2B]/10 dark:bg-[#30251D] text-[#641E2B] dark:text-[#F4D27A] border border-[#641E2B]/20 dark:border-[#D4AF37]/30 flex items-center justify-center font-bold mb-3 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+        </div>
+        <h3 class="font-serif font-bold text-[#080706] dark:text-white text-sm sm:text-base">Perfect for Every Occasion</h3>
+        <p class="text-[11px] sm:text-xs text-[#6E5C50] dark:text-[#BAA99B] mt-1 leading-snug">
+          Weddings, festivals, sacred rituals &amp; exquisite gift sets.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===========================================================================
+     SIGNATURE COLLECTIONS (CATEGORIES)
+     =========================================================================== -->
+<section class="py-16 md:py-24 bg-white dark:bg-[#080706] transition-colors" aria-labelledby="collections-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div>
+        <span class="text-xs uppercase tracking-widest font-bold text-[#641E2B] dark:text-[#F4D27A] block mb-2">Signature Collections</span>
+        <h2 id="collections-heading" class="font-serif text-3xl sm:text-4xl font-bold text-[#080706] dark:text-white">Shop by Collection</h2>
+      </div>
+      <a href="{% url 'category_list' %}" class="inline-flex items-center text-xs font-bold text-[#30251D] dark:text-[#F4D27A] hover:text-[#641E2B] dark:hover:text-[#D4AF37] transition-colors uppercase tracking-wider touch-target">
+        <span>View all collections</span>
+        <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+
+    <!-- Category Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for category in featured_categories %}
+        <a href="{{ category.get_absolute_url }}" class="group relative rounded-3xl overflow-hidden aspect-[4/3] bg-[#F8F1E5] dark:bg-[#1C1612] border border-[#E8DCCF] dark:border-[#443428] hover:border-[#D4AF37]/70 shadow-sm hover-lift block focus-visible:outline-2 focus-visible:outline-[#D4AF37]">
+          {% if category.image %}
+            <img src="{{ category.image.url }}" 
+                 alt="{{ category.name }}" 
+                 width="800" 
+                 height="600" 
+                 loading="lazy" 
+                 decoding="async" 
+                 class="w-full h-full object-cover img-zoom">
+          {% else %}
+            <div class="w-full h-full bg-[#080706] flex items-center justify-center p-6 text-center">
+              <span class="font-serif text-2xl text-[#F4D27A] font-bold">{{ category.name }}</span>
+            </div>
+          {% endif %}
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+          
+          <div class="absolute bottom-0 inset-x-0 p-6 flex flex-col justify-end text-white">
+            <span class="text-xs uppercase tracking-widest text-[#F4D27A] font-bold mb-1">
+              {{ category.product_count }} Pieces
+            </span>
+            <h3 class="font-serif text-2xl font-bold text-white group-hover:text-[#F4D27A] transition-colors">
+              {{ category.name }}
+            </h3>
+            {% if category.description %}
+              <p class="text-xs text-[#E8DCCF] mt-1 line-clamp-1 opacity-90">{{ category.description }}</p>
+            {% endif %}
+          </div>
+        </a>
+      {% empty %}
+        <div class="col-span-3 text-center py-12 text-[#6E5C50] dark:text-[#BAA99B]">
+          Collections currently updating.
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================================
+     THE CANDLE SANCTUARY — ARTISANAL ILLUMINATION & AROMATHERAPY (LIGHT & DARK ADAPTIVE)
+     =========================================================================== -->
+<section class="py-20 md:py-28 bg-[#F4EBE1] dark:bg-[#080706] text-[#080706] dark:text-[#F8F1E5] relative overflow-hidden border-t border-[#E8DCCF] dark:border-[#30251D] transition-colors" aria-labelledby="candles-heading">
+  
+  <!-- Ambient Candle Glow Effect -->
+  <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#D4AF37]/15 rounded-full blur-[140px] pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Candle Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#1C1612] border border-[#D4AF37]/50 shadow-xs text-xs font-semibold tracking-wider uppercase text-[#641E2B] dark:text-[#F4D27A]">
+        <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse"></span>
+        <span>🕯️ The Candle Sanctuary • Botanical Aromatherapy</span>
+      </div>
+
+      <h2 id="candles-heading" class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-[#080706] dark:text-white leading-tight">
+        Artisanal Hand-Poured Candles
+      </h2>
+      
+      <p class="text-sm sm:text-base text-[#6E5C50] dark:text-[#E8DCCF]/90 max-w-2xl mx-auto leading-relaxed font-light">
+        Hand-poured in small batches in Biratnagar using 100% natural soy wax, organic beeswax, and therapeutic botanical essences. Crafted to bring warmth, clarity, and sacred light to every moment.
+      </p>
+
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs text-[#641E2B] dark:text-[#D4AF37] font-semibold">
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
+          100% Natural Soy &amp; Beeswax
+        </span>
+        <span class="text-[#E8DCCF] dark:text-[#30251D]">•</span>
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          50–60 Hours Clean Burn
+        </span>
+        <span class="text-[#E8DCCF] dark:text-[#30251D]">•</span>
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          Phthalate &amp; Toxin Free
+        </span>
+      </div>
+    </div>
+
+    <!-- 4 Scent Symphony Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      
+      <!-- Candle 1: Jasmine & Lotus -->
+      <div class="group bg-white dark:bg-[#1C1612] rounded-3xl p-6 border border-[#E8DCCF] dark:border-[#30251D] hover:border-[#D4AF37] dark:hover:border-[#D4AF37]/70 shadow-md hover-lift flex flex-col justify-between transition-all duration-300 relative">
+        <div>
+          <div class="relative aspect-square rounded-2xl overflow-hidden bg-[#F8F1E5] dark:bg-[#080706] mb-5 border border-[#E8DCCF] dark:border-[#30251D] group-hover:border-[#D4AF37]/40">
+            <img src="{% static 'images/mithila_sutra_logo.jpg' %}" alt="Jasmine &amp; Lotus Soy Candle" class="w-full h-full object-cover img-zoom">
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[10px] font-bold bg-white/95 dark:bg-[#080706]/90 text-[#641E2B] dark:text-[#F4D27A] border border-[#E8DCCF] dark:border-[#D4AF37]/50 shadow-xs backdrop-blur-sm">
+              55 Hrs Burn
+            </span>
+          </div>
+          
+          <div class="space-y-2">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-[#641E2B] dark:text-[#D4AF37] block">Signature Floral</span>
+            <h3 class="font-serif text-xl font-bold text-[#080706] dark:text-[#F8F1E5] group-hover:text-[#641E2B] dark:group-hover:text-[#F4D27A] transition-colors">
+              Jasmine Sambac &amp; Night Lotus
+            </h3>
+            <p class="text-xs text-[#6E5C50] dark:text-[#BAA99B] leading-relaxed">
+              Exquisite night-blooming lotus blended with sweet wild jasmine for deep meditative tranquility.
+            </p>
+          </div>
+
+          <!-- Scent Notes Pill Box -->
+          <div class="mt-4 pt-3 border-t border-[#E8DCCF] dark:border-[#30251D] text-[11px] space-y-1 text-[#6E5C50] dark:text-[#BAA99B]">
+            <div><strong class="text-[#641E2B] dark:text-[#F4D27A]">Top:</strong> Star Jasmine, Neroli</div>
+            <div><strong class="text-[#641E2B] dark:text-[#F4D27A]">Heart:</strong> Sacred Night Lotus</div>
+            <div><strong class="text-[#641E2B] dark:text-[#F4D27A]">Base:</strong> Warm White Musk</div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-[#E8DCCF] dark:border-[#30251D] flex items-center justify-between">
+          <div class="text-lg font-bold text-[#641E2B] dark:text-[#F4D27A] font-sans">रू 1,850</div>
+          <a href="{{ whatsapp_general_url }}?text=Hello%20Mithila%20Sutra,%20I%20would%20like%20to%20inquire%20about%20the%20Jasmine%20Sambac%20%26%20Night%20Lotus%20Soy%20Candle." 
+             target="_blank" rel="noopener noreferrer" 
+             class="touch-target inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1fb355] text-white text-xs font-bold transition-colors shadow-xs">
+            <span>Inquire</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Candle 2: Cedarwood & Wild Amber -->
+      <div class="group bg-white dark:bg-[#1C1612] rounded-3xl p-6 border border-[#E8DCCF] dark:border-[#30251D] hover:border-[#D4AF37] dark:hover:border-[#D4AF37]/70 shadow-md hover-lift flex flex-col justify-between transition-all duration-300 relative">
+        <div>
+          <div class="relative aspect-square rounded-2xl overflow-hidden bg-[#F8F1E5] dark:bg-[#080706] mb-5 border border-[#E8DCCF] dark:border-[#30251D] group-hover:border-[#D4AF37]/40">
+            <img src="{% static 'images/mithila_sutra_banner.jpg' %}" alt="Himalayan Cedarwood &amp; Wild Amber Candle" class="w-full h-full object-cover img-zoom">
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[10px] font-bold bg-white/95 dark:bg-[#080706]/90 text-[#641E2B] dark:text-[#F4D27A] border border-[#E8DCCF] dark:border-[#D4AF37]/50 shadow-xs backdrop-blur-sm">
+              60 Hrs Burn
+            </span>
+          </div>
+          
+          <div class="space-y-2">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-[#641E2B] dark:text-[#D4AF37] block">Wood Wick • Fireside</span>
+            <h3 class="font-serif text-xl font-bold text-[#080706] dark:text-[#F8F1E5] group-hover:text-[#641E2B] dark:group-hover:text-[#F4D27A] transition-colors">
+              Himalayan Cedar &amp; Wild Amber
+            </h3>
+            <p class="text-xs text-[#6E5C50] dark:text-[#BAA99B] leading-relaxed">
+              Crackling wooden wick paired with deep forest cedarwood, warm golden amber resin, and rich vanilla.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-[#E8DCCF] dark:border-[#30251D] text-[11px] space-y-1 text-[#6E5C50] dark:text-[#BAA99B]">
+            <div><strong class="text-[#641E2B] dark:text-[#F4D27A]">Top:</strong> Mountain Pine, Bergamot</div>
+            <div><strong class="text-[#641E2B] dark:text-[#F4D27A]">Heart:</strong> Smoked Himalayan Cedar</div>
+            <div><strong class="text-[#641E2B] dark:text-[#F4D27A]">Base:</strong> Golden Amber &amp; Vanilla</div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-[#E8DCCF] dark:border-[#30251D] flex items-center justify-between">
+          <div class="text-lg font-bold text-[#641E2B] dark:text-[#F4D27A] font-sans">रू 2,200</div>
+          <a href="{{ whatsapp_general_url }}?text=Hello%20Mithila%20Sutra,%20I%20would%20like%20to%20inquire%20about%20the%20Himalayan%20Cedarwood%20%26%20Wild%20Amber%20Candle." 
+             target="_blank" rel="noopener noreferrer" 
+             class="touch-target inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1fb355] text-white text-xs font-bold transition-colors shadow-xs">
+            <span>Inquire</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Candle 3: Saffron & Wild Honey -->
+      <div class="group bg-white dark:bg-[#1C1612] rounded-3xl p-6 border border-[#E8DCCF] dark:border-[#30251D] hover:border-[#D4AF37] dark:hover:border-[#D4AF37]/70 shadow-md hover-lift flex flex-col justify-between transition-all duration-300 relative">
+        <div>
+          <div class="relative aspect-square rounded-2xl overflow-hidden bg-[#F8F1E5] dark:bg-[#080706] mb-5 border border-[#E8DCCF] dark:border-[#30251D] group-hover:border-[#D4AF37]/40">
+            <img src="{% static 'images/mithila_sutra_logo.jpg' %}" alt="Royal Saffron &amp; Wild Honey Candle" class="w-full h-full object-cover img-zoom">
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[10px] font-bold bg-white/95 dark:bg-[#080706]/90 text-[#641E2B] dark:text-[#F4D27A] border border-[#E8DCCF] dark:border-[#D4AF37]/50 shadow-xs backdrop-blur-sm">
+              50 Hrs Burn
+            </span>
+          </div>
+          
+          <div class="space-y-2">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-[#641E2B] dark:text-[#D4AF37] block">Royal Spiced Luxe</span>
+            <h3 class="font-serif text-xl font-bold text-[#080706] dark:text-[#F8F1E5] group-hover:text-[#641E2B] dark:group-hover:text-[#F4D27A] transition-colors">
+              Royal Saffron &amp; Cardamom Honey
+            </h3>
+            <p class="text-xs text-[#6E5C50] dark:text-[#BAA99B] leading-relaxed">
+              Warm Kashmiri saffron strands harmonized with freshly ground cardamom pods and wild forest honey.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-[#E8DCCF] dark:border-[#30251D] text-[11px] space-y-1 text-[#6E5C50] dark:text-[#BAA99B]">
+            <div><strong class="text-[#641E2B] dark:text-[#F4D27A]">Top:</strong> Kashmiri Saffron</div>
+            <div><strong class="text-[#641E2B] dark:text-[#F4D27A]">Heart:</strong> Green Cardamom &amp; Clove</div>
+            <div><strong class="text-[#641E2B] dark:text-[#F4D27A]">Base:</strong> Raw Forest Honey</div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-[#E8DCCF] dark:border-[#30251D] flex items-center justify-between">
+          <div class="text-lg font-bold text-[#641E2B] dark:text-[#F4D27A] font-sans">रू 2,450</div>
+          <a href="{{ whatsapp_general_url }}?text=Hello%20Mithila%20Sutra,%20I%20would%20like%20to%20inquire%20about%20the%20Royal%20Saffron%20%26%20Cardamom%20Honey%20Candle." 
+             target="_blank" rel="noopener noreferrer" 
+             class="touch-target inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1fb355] text-white text-xs font-bold transition-colors shadow-xs">
+            <span>Inquire</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Candle 4: Tulsi & Lavender -->
+      <div class="group bg-white dark:bg-[#1C1612] rounded-3xl p-6 border border-[#E8DCCF] dark:border-[#30251D] hover:border-[#D4AF37] dark:hover:border-[#D4AF37]/70 shadow-md hover-lift flex flex-col justify-between transition-all duration-300 relative">
+        <div>
+          <div class="relative aspect-square rounded-2xl overflow-hidden bg-[#F8F1E5] dark:bg-[#080706] mb-5 border border-[#E8DCCF] dark:border-[#30251D] group-hover:border-[#D4AF37]/40">
+            <img src="{% static 'images/mithila_sutra_banner.jpg' %}" alt="Sacred Tulsi &amp; Mountain Lavender Candle" class="w-full h-full object-cover img-zoom">
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[10px] font-bold bg-white/95 dark:bg-[#080706]/90 text-[#641E2B] dark:text-[#F4D27A] border border-[#E8DCCF] dark:border-[#D4AF37]/50 shadow-xs backdrop-blur-sm">
+              55 Hrs Burn
+            </span>
+          </div>
+          
+          <div class="space-y-2">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-[#641E2B] dark:text-[#D4AF37] block">Therapeutic Calm</span>
+            <h3 class="font-serif text-xl font-bold text-[#080706] dark:text-[#F8F1E5] group-hover:text-[#641E2B] dark:group-hover:text-[#F4D27A] transition-colors">
+              Sacred Tulsi &amp; Mountain Lavender
+            </h3>
+            <p class="text-xs text-[#6E5C50] dark:text-[#BAA99B] leading-relaxed">
+              Herbal holy basil leaves and French mountain lavender designed to restore mental clarity and unwind.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-[#E8DCCF] dark:border-[#30251D] text-[11px] space-y-1 text-[#6E5C50] dark:text-[#BAA99B]">
+            <div><strong class="text-[#641E2B] dark:text-[#F4D27A]">Top:</strong> Crisp Himalayan Air</div>
+            <div><strong class="text-[#641E2B] dark:text-[#F4D27A]">Heart:</strong> Wild French Lavender</div>
+            <div><strong class="text-[#641E2B] dark:text-[#F4D27A]">Base:</strong> Sacred Holy Basil (Tulsi)</div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-[#E8DCCF] dark:border-[#30251D] flex items-center justify-between">
+          <div class="text-lg font-bold text-[#641E2B] dark:text-[#F4D27A] font-sans">रू 1,950</div>
+          <a href="{{ whatsapp_general_url }}?text=Hello%20Mithila%20Sutra,%20I%20would%20like%20to%20inquire%20about%20the%20Sacred%20Tulsi%20%26%20Mountain%20Lavender%20Candle." 
+             target="_blank" rel="noopener noreferrer" 
+             class="touch-target inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1fb355] text-white text-xs font-bold transition-colors shadow-xs">
+            <span>Inquire</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Candle Ritual & Custom Curation Strip -->
+    <div class="mt-16 p-8 rounded-3xl bg-gradient-to-r from-white via-[#F8F1E5] to-white dark:from-[#1C1612] dark:via-[#30251D]/60 dark:to-[#1C1612] border border-[#D4AF37]/50 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl transition-colors">
+      <div class="space-y-1 text-center md:text-left">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#641E2B] dark:text-[#D4AF37]">Bespoke Gift Boxes &amp; Festive Hampers</span>
+        <h4 class="font-serif text-2xl font-bold text-[#080706] dark:text-white">Curating Wedding Favors or Festive Candle Gifts?</h4>
+        <p class="text-xs text-[#6E5C50] dark:text-[#E8DCCF]/80 max-w-xl">
+          Order custom-engraved wooden boxes, gold lotus wax seals, and personalized scent cards for bulk gifting or special ceremonies.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="{% url 'product_list' %}?category=artisanal-candles" class="touch-target px-5 py-3 rounded-xl border border-[#D4AF37] text-[#641E2B] dark:text-[#F4D27A] hover:bg-[#D4AF37] hover:text-[#080706] text-xs font-bold uppercase tracking-wider transition-all">
+          View All Candles
+        </a>
+        <a href="{{ whatsapp_general_url }}?text=Hello%20Mithila%20Sutra,%20I%20am%20interested%20in%20ordering%20a%20Bespoke%20Candle%20Gift%20Box%20Set." target="_blank" rel="noopener noreferrer" class="touch-target px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#1fb355] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-md border border-emerald-400/30">
+          WhatsApp Gift Box
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===========================================================================
+     FEATURED PRODUCTS (IN NPR / रू)
+     =========================================================================== -->
+<section class="py-16 md:py-24 bg-[#F8F1E5] dark:bg-[#080706] border-t border-[#E8DCCF] dark:border-[#30251D] transition-colors" aria-labelledby="featured-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-xs uppercase tracking-widest font-bold text-[#641E2B] dark:text-[#F4D27A] block mb-2">Curated Highlights</span>
+      <h2 id="featured-heading" class="font-serif text-3xl sm:text-4xl font-bold text-[#080706] dark:text-white mb-4">Masterpiece Pieces</h2>
+      <p class="text-sm text-[#30251D] dark:text-[#BAA99B] leading-relaxed font-light">
+        Handcrafted sarees with rich zari drapes and artisanal candle creations. Cash on Delivery (COD) across Nepal.
+      </p>
+    </div>
+
+    <!-- Responsive Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      {% for product in featured_products %}
+        {% include 'components/product_card.html' with product=product %}
+      {% empty %}
+        <div class="col-span-4 text-center py-16 bg-white dark:bg-[#1C1612] rounded-3xl border border-dashed border-[#E8DCCF] dark:border-[#443428]">
+          <p class="text-[#6E5C50] dark:text-[#BAA99B] text-sm">No featured pieces currently highlighted.</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="mt-14 text-center">
+      <a href="{% url 'product_list' %}" class="touch-target inline-flex items-center justify-center px-8 py-3.5 rounded-xl border border-[#E8DCCF] dark:border-[#443428] hover:border-[#D4AF37] bg-white dark:bg-[#1C1612] hover:bg-[#641E2B] dark:hover:bg-[#30251D] text-[#30251D] dark:text-[#F8F1E5] hover:text-[#F4D27A] dark:hover:text-[#F4D27A] text-xs font-bold uppercase tracking-wider transition-all shadow-xs">
+        <span>View Complete Catalog ({{ total_products }} Items)</span>
+        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================================
+     PRIVILEGE STAMP CARD & GOOGLE REVIEW SHOWCASE STRIP
+     =========================================================================== -->
+<section class="py-16 bg-white dark:bg-[#1C1612] border-t border-[#E8DCCF] dark:border-[#30251D] transition-colors" aria-labelledby="stamp-banner-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-gradient-to-br from-[#080706] via-[#1C1612] to-[#080706] text-white rounded-3xl p-8 sm:p-12 border-2 border-[#D4AF37] shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
+      
+      <!-- Shimmer decor -->
+      <div class="absolute -top-20 -right-20 w-56 h-56 bg-[#D4AF37]/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-2xl space-y-4 text-center lg:text-left relative z-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#641E2B]/40 text-[#F4D27A] text-xs font-bold tracking-wider uppercase border border-[#D4AF37]/50">
+          <span class="text-sm">⭐</span>
+          <span>Google Review &amp; Loyalty Rewards</span>
+        </div>
+        <h2 id="stamp-banner-heading" class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#F8F1E5]">
+          Mithila Sutra Digital Privilege Stamp Card
+        </h2>
+        <p class="text-xs sm:text-sm text-[#E8DCCF] leading-relaxed font-light">
+          Earn an instant bonus stamp and a रू 500 voucher simply by leaving a 5-Star Google Review. Collect 10 stamps across saree &amp; candle orders to unlock free 50-hour aroma candle tins and 15% lifetime VIP discounts.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-semibold text-[#F4D27A] pt-1">
+          <span class="inline-flex items-center gap-1.5">✓ Instant Google Review Bonus</span>
+          <span>•</span>
+          <span class="inline-flex items-center gap-1.5">✓ Free Botanical Candle Tin</span>
+          <span>•</span>
+          <span class="inline-flex items-center gap-1.5">✓ 15% VIP Lifetime Privilege</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-3 shrink-0 relative z-10 w-full sm:w-auto">
+        <a href="{% url 'stamp_card' %}" class="touch-target w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-[#D4AF37] hover:bg-[#F4D27A] text-[#080706] font-bold text-xs uppercase tracking-wider transition-all shadow-md transform hover:-translate-y-0.5">
+          <span>🎫 Open Stamp Card &rarr;</span>
+        </a>
+        <a href="{{ whatsapp_general_url }}?text=Hello%20Mithila%20Sutra,%20I%20would%20like%20to%20claim%20my%20Google%20Review%20Bonus%20Stamp!" target="_blank" rel="noopener noreferrer" class="touch-target w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1fb355] text-white font-bold text-xs uppercase tracking-wider transition-all border border-emerald-400/30">
+          <span>WhatsApp Claim</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================================
+     LATEST ARRIVALS
+     =========================================================================== -->
+<section class="py-16 md:py-24 bg-[#F8F1E5] dark:bg-[#080706] border-t border-[#E8DCCF] dark:border-[#30251D] transition-colors" aria-labelledby="latest-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div>
+        <span class="text-xs uppercase tracking-widest font-bold text-[#641E2B] dark:text-[#F4D27A] block mb-2">New Season</span>
+        <h2 id="latest-heading" class="font-serif text-3xl sm:text-4xl font-bold text-[#080706] dark:text-white">Fresh Arrivals in Nepal</h2>
+      </div>
+      <a href="{% url 'product_list' %}?sort=newest" class="inline-flex items-center text-xs font-bold text-[#30251D] dark:text-[#F4D27A] hover:text-[#641E2B] dark:hover:text-[#D4AF37] transition-colors uppercase tracking-wider touch-target">
+        <span>Browse newest arrivals</span>
+        <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      {% for product in latest_products %}
+        {% include 'components/product_card.html' with product=product %}
+      {% empty %}
+        <div class="col-span-4 text-center py-12 text-[#6E5C50] dark:text-[#BAA99B]">
+          No new arrivals at this time.
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================================
+     WHATSAPP DIRECT CONCIERGE BANNER (ROYAL BURGUNDY & GOLD ACCENT)
+     =========================================================================== -->
+<section class="py-16 bg-[#F4EBE1] dark:bg-[#080706] text-[#080706] dark:text-white relative overflow-hidden transition-colors" aria-labelledby="concierge-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="bg-gradient-to-r from-white via-[#F8F1E5] to-white dark:from-[#1C1612] dark:via-[#35151C] dark:to-[#1C1612] rounded-3xl p-8 sm:p-12 border border-[#D4AF37]/50 shadow-2xl shadow-[#641E2B]/10 dark:shadow-[#641E2B]/20 flex flex-col lg:flex-row items-center justify-between gap-8 transition-colors">
+      
+      <div class="max-w-2xl space-y-4 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#641E2B]/10 dark:bg-[#641E2B]/30 text-[#641E2B] dark:text-[#F4D27A] text-xs font-semibold tracking-wider uppercase border border-[#641E2B]/20 dark:border-[#D4AF37]/40">
+          <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse"></span>
+          <span>Biratnagar Atelier Saree &amp; Candle Concierge</span>
+        </div>
+        <h2 id="concierge-heading" class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#080706] dark:text-[#F8F1E5]">
+          Inquire Directly via WhatsApp Concierge
+        </h2>
+        <p class="text-xs sm:text-sm text-[#6E5C50] dark:text-[#E8DCCF] leading-relaxed font-light">
+          Seeking custom bridal draping advice, saree color matching, or artisanal candle gift box curation? Connect directly with our styling concierge in Biratnagar.
+        </p>
+      </div>
+
+      <div class="flex-shrink-0">
+        <a href="{{ whatsapp_general_url }}" target="_blank" rel="noopener noreferrer" class="touch-target inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1fb355] text-white text-sm sm:text-base font-bold py-4 px-8 rounded-2xl shadow-xl transition-all transform hover:-translate-y-0.5 border border-emerald-400/30">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          <span>Chat on WhatsApp</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 60" width="280" height="60" fill="none">
+  <!-- Monogram Icon -->
+  <rect x="2" y="6" width="48" height="48" rx="12" fill="#0F172A" />
+  <path d="M14 18L26 42L38 18" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M20 30L32 30" stroke="#C5A880" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="26" cy="42" r="2.5" fill="#C5A880" />
+  
+  <!-- Brand Typography -->
+  <text x="64" y="36" font-family="'Playfair Display', Georgia, serif" font-size="28" font-weight="700" fill="#0F172A" letter-spacing="1">WearWell</text>
+  <text x="66" y="49" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#64748B" letter-spacing="3">CURATED APPAREL</text>
+</svg>
+
