@@ -292,3 +292,54 @@ class StampCardStorefrontTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Number not registered yet")
 
+
+class ShowcaseAndHealthTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.settings = SiteSettings.load()
+        self.settings.site_name = "Mithila Sutra"
+        self.settings.whatsapp_number = "9779707419064"
+        self.settings.save()
+        self.saree_cat = Category.objects.create(name="Silk Sarees", slug="silk-sarees", is_featured=True)
+        self.candle_cat = Category.objects.create(name="Artisanal Candles", slug="artisanal-candles", is_featured=True)
+        self.new_saree = Product.objects.create(
+            name="Kanchipuram Lotus Saree",
+            category=self.saree_cat,
+            price=Decimal("12500.00"),
+            is_new_arrival=True,
+            display_order=1,
+            is_active=True
+        )
+        self.new_candle = Product.objects.create(
+            name="3D Sculpted Lotus Candle",
+            category=self.candle_cat,
+            price=Decimal("1850.00"),
+            is_new_arrival=True,
+            display_order=2,
+            is_active=True
+        )
+
+    def test_health_endpoint(self):
+        response = self.client.get(reverse('health_check'))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['status'], 'healthy')
+
+    def test_new_arrivals_page_and_ordering(self):
+        response = self.client.get(reverse('new_arrivals'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Kanchipuram Lotus Saree")
+        self.assertContains(response, "3D Sculpted Lotus Candle")
+        self.assertContains(response, "New Arrival")
+
+    def test_gallery_page(self):
+        response = self.client.get(reverse('gallery'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "The Atelier Gallery")
+
+    def test_home_no_ecommerce_cart_and_has_hero(self):
+        response = self.client.get(reverse('home'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Where Tradition Meets")
+        self.assertNotContains(response, "Add to Cart")
+        self.assertNotContains(response, "Checkout")
+

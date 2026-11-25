@@ -22,22 +22,15 @@ def site_settings(request):
         'valley_delivery_time': '1–2 Days (Biratnagar & Morang)',
         'local_delivery_time': '1–2 Days (Biratnagar, Morang, Sunsari)',
         'outside_valley_delivery_time': '2–4 Days (Nationwide Courier Across Nepal)',
-        'brand_motto': 'Tradition in Elegance, Light in Every Moment',
+        'brand_motto': 'Where Tradition Meets Timeless Elegance',
         'brand_pillars': [
-            {'title': 'Premium Quality', 'subtitle': 'Zari silks & pure cotton wicks', 'icon': 'diamond'},
-            {'title': 'Handcrafted with Love', 'subtitle': 'Artisanal Mithila craftsmanship', 'icon': 'heart'},
-            {'title': 'Eco-Friendly', 'subtitle': 'Pure soy wax & sustainable silks', 'icon': 'leaf'},
-            {'title': 'Perfect for Every Occasion', 'subtitle': 'Festivals, weddings & sacred rituals', 'icon': 'gift'},
-        ],
-        'payment_methods': [
-            {'name': 'Cash on Delivery (COD)', 'icon': 'cod', 'desc': 'Pay cash at doorstep'},
-            {'name': 'eSewa Mobile Wallet', 'icon': 'esewa', 'desc': 'Instant digital transfer'},
-            {'name': 'Khalti Digital Wallet', 'icon': 'khalti', 'desc': 'Fast QR / wallet payment'},
-            {'name': 'Fonepay / Mobile Banking', 'icon': 'fonepay', 'desc': 'Direct bank QR scan'},
+            {'title': 'Handcrafted Sarees', 'subtitle': 'Heirloom Mithila weaves & pure zari', 'icon': 'diamond'},
+            {'title': 'Sculpted 3D Candles', 'subtitle': 'Artisanal soy wax & botanical aromas', 'icon': 'heart'},
+            {'title': 'Eco-Conscious Craft', 'subtitle': 'Natural fibers & toxin-free wicks', 'icon': 'leaf'},
+            {'title': 'Personal Concierge', 'subtitle': 'Direct WhatsApp styling & enquiries', 'icon': 'gift'},
         ],
         'phone_prefix': '+977',
         'support_hours': '10:00 AM – 7:00 PM NPT',
-        'free_shipping_threshold': 5000,  # NPR 5,000
     }
     
     return {

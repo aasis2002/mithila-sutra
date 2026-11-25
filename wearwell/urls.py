@@ -19,6 +19,6 @@ if settings.DEBUG:
         urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS[0])
 
 # Custom admin site headers
-admin.site.site_header = "WearWell Administration"
-admin.site.site_title = "WearWell Management Portal"
-admin.site.index_title = "E-Commerce Catalog & Concierge Control"
+admin.site.site_header = "Mithila Sutra Administration"
+admin.site.site_title = "Mithila Sutra Atelier Portal"
+admin.site.index_title = "Brand Showcase, Collections & Concierge Control"

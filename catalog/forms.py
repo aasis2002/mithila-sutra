@@ -69,8 +69,8 @@ class ProductForm(forms.ModelForm):
         model = Product
         fields = [
             'name', 'slug', 'category', 'sku', 'price', 'original_price',
-            'stock_status', 'is_featured', 'is_active', 'short_description',
-            'description', 'specifications'
+            'stock_status', 'is_new_arrival', 'is_featured', 'display_order', 'is_active',
+            'short_description', 'description', 'specifications'
         ]
         widgets = {
             'name': forms.TextInput(attrs={
@@ -101,8 +101,15 @@ class ProductForm(forms.ModelForm):
             'stock_status': forms.Select(attrs={
                 'class': 'w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition-all text-sm bg-white'
             }),
+            'is_new_arrival': forms.CheckboxInput(attrs={
+                'class': 'h-4 w-4 text-slate-900 focus:ring-slate-900 border-slate-300 rounded'
+            }),
             'is_featured': forms.CheckboxInput(attrs={
                 'class': 'h-4 w-4 text-slate-900 focus:ring-slate-900 border-slate-300 rounded'
+            }),
+            'display_order': forms.NumberInput(attrs={
+                'class': 'w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition-all text-sm',
+                'min': 0
             }),
             'is_active': forms.CheckboxInput(attrs={
                 'class': 'h-4 w-4 text-slate-900 focus:ring-slate-900 border-slate-300 rounded'

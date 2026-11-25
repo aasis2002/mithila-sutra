@@ -51,24 +51,81 @@ class HomeView(TemplateView):
         # Featured products
         context['featured_products'] = Product.objects.filter(
             is_active=True, is_featured=True
-        ).select_related('category').prefetch_related('images')[:8]
+        ).select_related('category').prefetch_related('images').order_by('display_order', '-created_at')[:8]
 
-        # Dedicated Candle Sanctuary Products
+        # Handcrafted Sarees showcase
+        context['saree_category'] = Category.objects.filter(slug='silk-sarees').first()
+        context['saree_products'] = Product.objects.filter(
+            is_active=True, category__slug='silk-sarees'
+        ).select_related('category').prefetch_related('images').order_by('display_order', '-is_featured', '-created_at')[:4]
+
+        # Dedicated 3D Candle Sanctuary Products
+        context['candle_category'] = Category.objects.filter(slug='artisanal-candles').first()
         context['candle_products'] = Product.objects.filter(
             is_active=True, category__slug='artisanal-candles'
-        ).select_related('category').prefetch_related('images')[:4]
+        ).select_related('category').prefetch_related('images').order_by('display_order', '-is_featured', '-created_at')[:4]
         if not context['candle_products'].exists():
             context['candle_products'] = Product.objects.filter(
                 is_active=True, name__icontains='candle'
-            ).select_related('category').prefetch_related('images')[:4]
+            ).select_related('category').prefetch_related('images').order_by('display_order', '-created_at')[:4]
 
-        # Latest arrivals
-        context['latest_products'] = Product.objects.filter(
-            is_active=True
-        ).select_related('category').prefetch_related('images').order_by('-created_at')[:8]
+        # New Arrivals (dynamically fetched from DB: is_new_arrival=True first, fallback to newest)
+        new_arrivals = Product.objects.filter(
+            is_active=True, is_new_arrival=True
+        ).select_related('category').prefetch_related('images').order_by('display_order', '-created_at')[:8]
+        if not new_arrivals.exists():
+            new_arrivals = Product.objects.filter(
+                is_active=True
+            ).select_related('category').prefetch_related('images').order_by('display_order', '-created_at')[:8]
+        context['new_arrivals'] = new_arrivals
+        context['latest_products'] = new_arrivals
+
+        # Curated Gallery Images
+        context['gallery_images'] = ProductImage.objects.filter(
+            product__is_active=True
+        ).select_related('product', 'product__category').order_by('-is_primary', 'order', '-created_at')[:9]
 
         # Total counts
         context['total_products'] = Product.objects.filter(is_active=True).count()
+        return context
+
+
+class NewArrivalsView(ListView):
+    """Dedicated showcase page for New Arrivals ordered by display_order and created_at."""
+    model = Product
+    template_name = 'store/new_arrivals.html'
+    context_object_name = 'products'
+    paginate_by = 12
+
+    def get_queryset(self):
+        qs = Product.objects.filter(
+            is_active=True, is_new_arrival=True
+        ).select_related('category').prefetch_related('images').order_by('display_order', '-created_at')
+        if not qs.exists():
+            qs = Product.objects.filter(
+                is_active=True
+            ).select_related('category').prefetch_related('images').order_by('display_order', '-created_at')
+        return qs
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['categories'] = Category.objects.annotate(
+            active_count=Count('products', filter=Q(products__is_active=True))
+        ).order_by('order', 'name')
+        return context
+
+
+class GalleryView(TemplateView):
+    """Interactive Brand & Craftsmanship Gallery with Lightbox viewing."""
+    template_name = 'store/gallery.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        all_images = ProductImage.objects.filter(
+            product__is_active=True
+        ).select_related('product', 'product__category').order_by('-is_primary', 'order', '-created_at')
+        context['gallery_images'] = all_images
+        context['categories'] = Category.objects.all().order_by('order', 'name')
         return context
 
 
@@ -166,11 +223,11 @@ class ProductListView(ListView):
         elif sort == 'price_desc':
             queryset = queryset.order_by(F('price').desc(nulls_last=True))
         elif sort == 'newest':
-            queryset = queryset.order_by('-created_at')
+            queryset = queryset.order_by('-is_new_arrival', 'display_order', '-created_at')
         elif sort == 'name_asc':
             queryset = queryset.order_by('name')
         else:  # 'featured'
-            queryset = queryset.order_by('-is_featured', '-created_at')
+            queryset = queryset.order_by('display_order', '-is_featured', '-created_at')
 
         return queryset
 
@@ -364,6 +421,18 @@ class ContactView(View):
             })
         
         return render(request, self.template_name, {'form': form})
+
+
+def health_check(request):
+    """Real health check endpoint verifying database connectivity for Render."""
+    from django.db import connection
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+            cursor.fetchone()
+        return JsonResponse({"status": "healthy", "database": "connected"}, status=200)
+    except Exception as exc:
+        return JsonResponse({"status": "unhealthy", "error": str(exc)}, status=503)
 
 
 def search_suggestions_api(request):

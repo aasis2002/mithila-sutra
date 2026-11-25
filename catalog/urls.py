@@ -6,6 +6,8 @@ urlpatterns = [
     # Public Storefront
     # ---------------------------------------------------------
     path('', views.HomeView.as_view(), name='home'),
+    path('new-arrivals/', views.NewArrivalsView.as_view(), name='new_arrivals'),
+    path('gallery/', views.GalleryView.as_view(), name='gallery'),
     path('products/', views.ProductListView.as_view(), name='product_list'),
     path('products/<slug:slug>/', views.ProductDetailView.as_view(), name='product_detail'),
     path('categories/', views.CategoryListView.as_view(), name='category_list'),
@@ -13,6 +15,7 @@ urlpatterns = [
     path('about/', views.AboutView.as_view(), name='about'),
     path('stamp-card/', views.StampCardView.as_view(), name='stamp_card'),
     path('contact/', views.ContactView.as_view(), name='contact'),
+    path('health/', views.health_check, name='health_check'),
     path('api/search-suggestions/', views.search_suggestions_api, name='search_suggestions_api'),
 
     # ---------------------------------------------------------

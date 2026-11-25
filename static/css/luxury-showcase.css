@@ -1,0 +1,155 @@
+/* ==============================================================================
+   Mithila Sutra — Luxury 3D Brand Showcase Styles
+   Palette: Burgundy #651B32 | Champagne Gold #C6A15B | Warm Ivory #FFF9F0
+            Soft Beige #EADCCB | Charcoal #252020 | White #FFFFFF
+   ============================================================================== */
+
+/* Subtle Mithila Geometric Lotus Lattice Pattern */
+.mithila-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C6A15B' stroke-width='0.7' stroke-opacity='0.16'%3E%3Cpath d='M32 4 L40 24 L60 32 L40 40 L32 60 L24 40 L4 32 L24 24 Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+.dark .mithila-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C6A15B' stroke-width='0.7' stroke-opacity='0.10'%3E%3Cpath d='M32 4 L40 24 L60 32 L40 40 L32 60 L24 40 L4 32 L24 24 Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Sticky Transparent-to-Solid Luxury Navbar */
+.navbar-transparent {
+  background-color: rgba(37, 32, 32, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(198, 161, 91, 0.22);
+  color: #FFF9F0;
+}
+
+.navbar-transparent .nav-item-text {
+  color: #FFF9F0;
+}
+
+.navbar-transparent.is-scrolled,
+.navbar-solid {
+  background-color: rgba(255, 249, 240, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #EADCCB;
+  box-shadow: 0 10px 30px -10px rgba(37, 32, 32, 0.12);
+}
+
+.dark .navbar-transparent.is-scrolled,
+.dark .navbar-solid {
+  background-color: rgba(24, 19, 19, 0.95);
+  border-bottom: 1px solid rgba(198, 161, 91, 0.25);
+  box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.65);
+}
+
+.navbar-transparent.is-scrolled .nav-item-text {
+  color: #252020;
+}
+
+.dark .navbar-transparent.is-scrolled .nav-item-text {
+  color: #FFF9F0;
+}
+
+/* Nav link underline animation */
+.nav-link-luxury {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.nav-link-luxury::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 0%;
+  height: 1.5px;
+  background: linear-gradient(90deg, #C6A15B, #E5C88A);
+  transform: translateX(-50%);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-luxury:hover::after,
+.nav-link-luxury.active::after {
+  width: 72%;
+}
+
+/* 3D Perspective Product Cards */
+.card-3d-wrap {
+  perspective: 1100px;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.3s ease;
+  will-change: transform;
+}
+
+.card-3d:hover {
+  box-shadow: 0 24px 48px -14px rgba(101, 27, 50, 0.16), 0 8px 20px -6px rgba(198, 161, 91, 0.22);
+}
+
+.dark .card-3d:hover {
+  box-shadow: 0 24px 48px -14px rgba(0, 0, 0, 0.7), 0 8px 20px -6px rgba(198, 161, 91, 0.18);
+}
+
+/* Floating Decorative Elements */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1.5deg); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(10px) rotate(-1.5deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7.5s ease-in-out infinite;
+}
+
+/* Gold Shimmer Text */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #C6A15B 0%, #F0D9A3 50%, #C6A15B 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Image Zoom */
+.img-zoom {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .img-zoom {
+  transform: scale(1.06);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-pulse,
+  .animate-ping,
+  .pulse-whatsapp {
+    animation: none !important;
+  }
+  .card-3d,
+  .img-zoom,
+  .nav-link-luxury::after {
+    transition: none !important;
+    transform: none !important;
+  }
+  [data-reveal],
+  [data-hero-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

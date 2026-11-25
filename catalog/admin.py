@@ -39,20 +39,21 @@ class CategoryAdmin(admin.ModelAdmin):
 class ProductAdmin(admin.ModelAdmin):
     list_display = (
         'name', 'thumb_preview', 'category', 'price',
-        'stock_status', 'is_featured', 'is_active', 'views_count', 'created_at'
+        'stock_status', 'is_new_arrival', 'is_featured', 'display_order', 'is_active', 'views_count', 'created_at'
     )
-    list_editable = ('stock_status', 'is_featured', 'is_active')
-    list_filter = ('category', 'stock_status', 'is_featured', 'is_active', 'created_at')
+    list_editable = ('stock_status', 'is_new_arrival', 'is_featured', 'display_order', 'is_active')
+    list_filter = ('category', 'stock_status', 'is_new_arrival', 'is_featured', 'is_active', 'created_at')
     search_fields = ('name', 'sku', 'short_description', 'description')
     prepopulated_fields = {'slug': ('name',)}
     inlines = [ProductImageInline]
+    ordering = ('display_order', '-is_new_arrival', '-is_featured', '-created_at')
     
     fieldsets = (
         ("Basic Information", {
             'fields': ('name', 'slug', 'category', 'sku', 'short_description', 'description')
         }),
-        ("Pricing & Availability", {
-            'fields': ('price', 'original_price', 'stock_status', 'is_featured', 'is_active')
+        ("Pricing & Showcase Visibility", {
+            'fields': ('price', 'original_price', 'stock_status', 'is_new_arrival', 'is_featured', 'display_order', 'is_active')
         }),
         ("Specifications & Meta", {
             'fields': ('specifications', 'views_count')

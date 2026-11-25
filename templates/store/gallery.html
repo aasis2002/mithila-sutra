@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Atelier Gallery — {{ site_settings.site_name|default:"Mithila Sutra" }}{% endblock %}
+{% block meta_description %}Explore the visual craftsmanship of Mithila Sutra: handcrafted silk sarees, sculpted 3D candles, and artisan details.{% endblock %}
+
+{% block content %}
+<div class="bg-[#FFF9F0] dark:bg-[#181313] mithila-pattern border-b border-[#EADCCB] dark:border-[#322B2B] py-14 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#252020] border border-[#C6A15B]/50 text-[11px] font-bold uppercase tracking-[0.22em] text-[#651B32] dark:text-[#C6A15B]">
+      Visual Craftsmanship
+    </span>
+    <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-[#252020] dark:text-[#FFF9F0]">
+      The Atelier Gallery
+    </h1>
+    <p class="text-sm sm:text-base text-[#252020]/75 dark:text-[#EADCCB]/80 max-w-2xl mx-auto font-light">
+      Intricate saree weaves, close-up zari work, and sculpted 3D candle silhouettes. Click any photograph to inspect in full detail.
+    </p>
+
+    <!-- Category Filter Pills -->
+    <div class="pt-4 flex flex-wrap items-center justify-center gap-2.5" id="gallery-filters">
+      <button type="button" data-filter="all" class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#651B32] text-[#FFF9F0] border border-[#C6A15B]/60 transition-all">
+        All Works
+      </button>
+      {% for cat in categories %}
+        <button type="button" data-filter="{{ cat.slug }}" class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white dark:bg-[#252020] text-[#252020] dark:text-[#FFF9F0] border border-[#EADCCB] dark:border-[#3A3232] hover:border-[#C6A15B] transition-all">
+          {{ cat.name }}
+        </button>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+    <!-- Brand Feature Photos -->
+    <div class="gallery-item group relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#252020] border border-[#EADCCB] dark:border-[#3A3232] hover:border-[#C6A15B] shadow-sm" data-category="all">
+      <a href="{% static 'images/mithila_sutra_banner.jpg' %}" data-lightbox-src="{% static 'images/mithila_sutra_banner.jpg' %}" data-lightbox-title="Mithila Sutra — Sarees &amp; Sculpted 3D Candles" class="block w-full h-full cursor-zoom-in">
+        <img src="{% static 'images/mithila_sutra_banner.jpg' %}" alt="Mithila Sutra Showcase" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#252020]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-[#C6A15B] font-bold block">Brand Showcase</span>
+            <span class="font-serif text-base text-[#FFF9F0] font-semibold">Tradition in Elegance, Light in Every Moment</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="gallery-item group relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#252020] border border-[#EADCCB] dark:border-[#3A3232] hover:border-[#C6A15B] shadow-sm" data-category="all">
+      <a href="{% static 'images/mithila_sutra_logo.jpg' %}" data-lightbox-src="{% static 'images/mithila_sutra_logo.jpg' %}" data-lightbox-title="Mithila Sutra — Artisanal Heritage Emblem" class="block w-full h-full cursor-zoom-in">
+        <img src="{% static 'images/mithila_sutra_logo.jpg' %}" alt="Mithila Sutra Heritage" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#252020]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-[#C6A15B] font-bold block">Atelier Craft</span>
+            <span class="font-serif text-base text-[#FFF9F0] font-semibold">Handwoven Sarees &amp; Botanical Candles</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Dynamic Product Images from DB -->
+    {% for img in gallery_images %}
+      <div class="gallery-item group relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#FFF9F0] dark:bg-[#252020] border border-[#EADCCB] dark:border-[#3A3232] hover:border-[#C6A15B] shadow-sm" data-category="{{ img.product.category.slug|default:'other' }}">
+        <a href="{{ img.image.url }}"
+           data-lightbox-src="{{ img.image.url }}"
+           data-lightbox-title="{{ img.product.name }}{% if img.product.category %} — {{ img.product.category.name }}{% endif %}"
+           class="block w-full h-full cursor-zoom-in">
+          <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:img.product.name }}" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#252020]/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-5">
+            <div>
+              <span class="text-[10px] uppercase tracking-widest text-[#C6A15B] font-bold block">{{ img.product.category.name|default:"Atelier Piece" }}</span>
+              <span class="font-serif text-base text-[#FFF9F0] font-semibold">{{ img.product.name }}</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btns = document.querySelectorAll('.gallery-filter-btn');
+    const items = document.querySelectorAll('.gallery-item');
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        btns.forEach(b => {
+          b.classList.remove('bg-[#651B32]', 'text-[#FFF9F0]', 'border-[#C6A15B]/60');
+          b.classList.add('bg-white', 'dark:bg-[#252020]', 'text-[#252020]', 'dark:text-[#FFF9F0]');
+        });
+        btn.classList.add('bg-[#651B32]', 'text-[#FFF9F0]', 'border-[#C6A15B]/60');
+        btn.classList.remove('bg-white', 'dark:bg-[#252020]', 'text-[#252020]', 'dark:text-[#FFF9F0]');
+
+        items.forEach(item => {
+          const cat = item.dataset.category;
+          item.style.display = (filter === 'all' || cat === filter) ? '' : 'none';
+        });
+      });
+    });
+  });
+</script>
+{% endblock %}

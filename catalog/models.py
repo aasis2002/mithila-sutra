@@ -116,8 +116,11 @@ class SiteSettings(models.Model):
         return obj
 
     def clean_whatsapp_number(self):
-        """Sanitize phone number to keep only digits."""
-        return "".join(c for c in self.whatsapp_number if c.isdigit())
+        """Sanitize phone number to keep only digits, falling back to WHATSAPP_NUMBER env var if unconfigured."""
+        raw = self.whatsapp_number or ""
+        if (not raw or raw == "15550192834") and os.environ.get("WHATSAPP_NUMBER"):
+            raw = os.environ.get("WHATSAPP_NUMBER", "")
+        return "".join(c for c in raw if c.isdigit())
 
 
 class Category(models.Model):
@@ -194,6 +197,8 @@ class Product(models.Model):
         default='in_stock'
     )
     is_featured = models.BooleanField(default=False, help_text="Highlight on homepage showcase")
+    is_new_arrival = models.BooleanField(default=False, help_text="Highlight in New Arrivals showcase")
+    display_order = models.PositiveIntegerField(default=0, help_text="Controls display order (lower numbers appear first)")
     is_active = models.BooleanField(default=True, help_text="Control public visibility")
     
     # Specifications stored as JSON dictionary (e.g. Material, Origin, Fit, Care)
@@ -209,7 +214,7 @@ class Product(models.Model):
     class Meta:
         verbose_name = "Product"
         verbose_name_plural = "Products"
-        ordering = ['-is_featured', '-created_at']
+        ordering = ['display_order', '-is_featured', '-created_at']
 
     def __str__(self):
         return self.name
@@ -261,14 +266,10 @@ class Product(models.Model):
         sku_info = f" [SKU: {self.sku}]" if self.sku else ""
 
         message = (
-            f"Hello {settings.site_name},\n\n"
-            f"I would like to inquire about purchasing the following item:\n\n"
-            f"• Product: {self.name}{sku_info}\n"
-            f"• Category: {category_name}\n"
-            f"• Price: {price_str}\n"
-            f"• Availability: {self.get_stock_status_display()}\n\n"
-            f"View details: {product_url}\n\n"
-            f"Please let me know about available sizes, shipping, and order processing. Thank you!"
+            f"Hello {settings.site_name}! I am interested in {self.name}{sku_info} ({price_str}). "
+            f"Please share more details, availability and pricing.\n\n"
+            f"Category: {category_name}\n"
+            f"View piece: {product_url}"
         )
         
         encoded_message = urllib.parse.quote(message)

@@ -5,7 +5,7 @@
 <head>
   <meta charset="UTF-8">
   <script>
-    /* Theme Initialization: runs immediately to prevent Flash of Light Content */
+    /* Theme Initialization: prevents flash of unstyled content */
     (function () {
       try {
         var saved = localStorage.getItem('wearwell-theme');
@@ -23,53 +23,52 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>{% block title %}{{ site_settings.site_name }} — Luxury Apparel & Tailoring Nepal{% endblock %}</title>
+  <title>{% block title %}{{ site_settings.site_name|default:"Mithila Sutra" }} — Handcrafted Sarees &amp; Artistic 3D Candles{% endblock %}</title>
 
   <!-- SEO & Meta Tags -->
   <meta name="description"
-    content="{% block meta_description %}{{ site_settings.tagline }}. Bespoke tailoring, handcrafted cashmere, and curated luxury fashion in Nepal. Fast delivery in Biratnagar, Morang, and nationwide with Cash on Delivery (COD), eSewa, and Khalti.{% endblock %}">
+    content="{% block meta_description %}{{ site_settings.tagline }}. Discover the art of Mithila through exquisite handcrafted sarees and beautifully sculpted 3D candles. Enquire directly via WhatsApp.{% endblock %}">
   <meta name="keywords"
-    content="clothing brand Nepal, footwear Biratnagar, luxury tailoring Nepal, cashmere sweater Nepal, wearwell, eSewa COD clothing">
-  <meta name="author" content="{{ site_settings.site_name }}">
+    content="Mithila Sutra, handcrafted sarees Nepal, 3D sculpted candles, Mithila heritage, luxury silk sarees, artisanal candles">
+  <meta name="author" content="{{ site_settings.site_name|default:'Mithila Sutra' }}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{{ request.build_absolute_uri }}">
 
-  <!-- Open Graph / Facebook & WhatsApp Preview -->
+  <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_NP">
-  <meta property="og:site_name" content="{{ site_settings.site_name }}">
+  <meta property="og:site_name" content="{{ site_settings.site_name|default:'Mithila Sutra' }}">
   <meta property="og:title"
-    content="{% block og_title %}{{ site_settings.site_name }} — Luxury Apparel Nepal{% endblock %}">
-  <meta property="og:description" content="{% block og_description %}{{ site_settings.hero_subtitle }}{% endblock %}">
+    content="{% block og_title %}{{ site_settings.site_name|default:'Mithila Sutra' }} — Luxury Brand Showcase{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Where Tradition Meets Timeless Elegance. Handcrafted sarees &amp; sculpted 3D candles.{% endblock %}">
   <meta property="og:url" content="{{ request.build_absolute_uri }}">
   <meta property="og:image"
-    content="{% block og_image %}{% if site_settings.logo %}{{ request.scheme }}://{{ request.get_host }}{{ site_settings.logo.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.svg' %}{% endif %}{% endblock %}">
+    content="{% block og_image %}{% if site_settings.logo %}{{ request.scheme }}://{{ request.get_host }}{{ site_settings.logo.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/mithila_sutra_banner.jpg' %}{% endif %}{% endblock %}">
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{% block twitter_title %}{{ site_settings.site_name }}{% endblock %}">
+  <meta name="twitter:title" content="{% block twitter_title %}{{ site_settings.site_name|default:'Mithila Sutra' }}{% endblock %}">
   <meta name="twitter:description"
-    content="{% block twitter_description %}{{ site_settings.hero_subtitle }}{% endblock %}">
+    content="{% block twitter_description %}Where Tradition Meets Timeless Elegance.{% endblock %}">
   <meta name="twitter:image"
-    content="{% block twitter_image %}{% if site_settings.logo %}{{ request.scheme }}://{{ request.get_host }}{{ site_settings.logo.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.svg' %}{% endif %}{% endblock %}">
+    content="{% block twitter_image %}{% if site_settings.logo %}{{ request.scheme }}://{{ request.get_host }}{{ site_settings.logo.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/mithila_sutra_banner.jpg' %}{% endif %}{% endblock %}">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml"
     href="{% if site_settings.favicon %}{{ site_settings.favicon.url }}{% else %}{% static 'images/favicon.svg' %}{% endif %}">
 
-  <!-- Resource Preloads for Core Web Vitals (LCP < 2.5s) -->
+  <!-- Resource Preloads for Core Web Vitals -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500..900;1,500..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500..900;1,500..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
 
-  <!-- Design Tokens & Main Stylesheet -->
+  <!-- Design Tokens & Luxury Stylesheets -->
   <link rel="stylesheet" href="{% static 'css/design-tokens.css' %}">
   <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <link rel="stylesheet" href="{% static 'css/luxury-showcase.css' %}">
 
-  <!-- Tailwind CSS Utility Engine with Mithila Sutra Brand Colors -->
+  <!-- Tailwind CSS Utility Engine with Mithila Sutra Luxury Brand Colors -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -78,29 +77,15 @@
         extend: {
           colors: {
             brand: {
-              midnight: '#080706',
-              espresso: '#30251D',
-              espressoDark: '#1C1612',
-              ivory: '#F8F1E5',
-              ivoryLight: '#FDFBF7',
-              burgundy: '#641E2B',
-              burgundyHover: '#7E2637',
-              gold: '#D4AF37',
-              goldChampagne: '#F4D27A',
-              goldDark: '#8F6E20',
-              goldMuted: '#A6853B',
-              black: '#080706',
-              blackRich: '#080706',
-              obsidian: '#1C1612',
-              surface: '#30251D',
-              borderDark: '#443428',
-              sand: '#F8F1E5',
-              crimson: '#641E2B',
-              crimsonHover: '#7E2637',
-              saffron: '#D4AF37',
-              esewa: '#60BB46',
-              khalti: '#5C2D91',
-              cod: '#059669',
+              burgundy: '#651B32',
+              burgundyHover: '#7D2340',
+              gold: '#C6A15B',
+              goldLight: '#E5C88A',
+              ivory: '#FFF9F0',
+              beige: '#EADCCB',
+              charcoal: '#252020',
+              obsidian: '#181313',
+              white: '#FFFFFF',
             }
           },
           fontFamily: {
@@ -112,7 +97,7 @@
     }
   </script>
 
-  <!-- JSON-LD Structured Data: Organization & WebSite with SearchAction -->
+  <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -120,9 +105,9 @@
       {
         "@type": "Organization",
         "@id": "{{ request.scheme }}://{{ request.get_host }}/#organization",
-        "name": "{{ site_settings.site_name }} Nepal",
+        "name": "{{ site_settings.site_name|default:'Mithila Sutra' }}",
         "url": "{{ request.scheme }}://{{ request.get_host }}/",
-        "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.svg' %}",
+        "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/mithila_sutra_logo.jpg' %}",
         "description": "{{ site_settings.tagline }}",
         "address": {
           "@type": "PostalAddress",
@@ -144,7 +129,7 @@
         "@type": "WebSite",
         "@id": "{{ request.scheme }}://{{ request.get_host }}/#website",
         "url": "{{ request.scheme }}://{{ request.get_host }}/",
-        "name": "{{ site_settings.site_name }}",
+        "name": "{{ site_settings.site_name|default:'Mithila Sutra' }}",
         "potentialAction": {
           "@type": "SearchAction",
           "target": "{{ request.scheme }}://{{ request.get_host }}{% url 'product_list' %}?q={search_term_string}",
@@ -158,220 +143,148 @@
   {% block extra_head %}{% endblock %}
 </head>
 
-<body class="bg-[#F8F1E5] dark:bg-[#080706] text-[#080706] dark:text-[#F8F1E5] antialiased min-h-screen flex flex-col selection:bg-[#D4AF37] selection:text-[#080706] transition-colors duration-200">
+<body class="bg-[#FFF9F0] dark:bg-[#181313] text-[#252020] dark:text-[#FFF9F0] antialiased min-h-screen flex flex-col selection:bg-[#C6A15B] selection:text-[#252020] transition-colors duration-200">
 
-  <!-- Accessibility Skip Link (WCAG 2.2 AA) -->
+  <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Top Announcement Bar: Mithila Sutra Brand Badges -->
-  <aside class="bg-[#080706] text-[#F8F1E5] text-xs py-2 px-4 border-b border-[#D4AF37]/20 relative overflow-hidden transition-colors"
-    aria-label="Store Delivery & Payment Announcement">
-    <!-- Subtle Golden Atmosphere Glow -->
-    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#D4AF37]/5 to-transparent pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2 relative z-10">
-      <div class="flex items-center space-x-3 text-[11px] sm:text-xs">
-        <span class="inline-flex items-center gap-1.5 font-medium text-[#F4D27A]">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#D4AF37]"></span>
-          </span>
-          <span class="font-semibold tracking-wide">🇳🇵 Biratnagar Atelier &bull; Free Delivery Across Nepal</span>
-        </span>
-        <span class="text-[#5C4738] hidden md:inline">|</span>
-        <span class="hidden md:inline text-[#E8DCCF] font-serif tracking-wider">
-          ✦ Handcrafted Silk Sarees &bull; Botanical Soy Candles ✦
-        </span>
-      </div>
-
-      <div class="flex items-center space-x-4 ml-auto text-[11px]">
-        <span class="hidden sm:inline-flex items-center gap-1.5 text-[#BAA99B]">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Cash On Delivery Available
-        </span>
-        <span class="text-[#5C4738] hidden sm:inline">|</span>
-        <a href="tel:{{ site_settings.phone }}"
-          class="hover:text-[#F4D27A] text-[#F8F1E5] transition-colors flex items-center gap-1.5 font-mono tracking-wide touch-target">
-          <svg class="w-3.5 h-3.5 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-          </svg>
-          <span class="font-medium">{{ site_settings.phone }}</span>
-        </a>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Sticky Navbar Header with Mithila Sutra Brand Aesthetics -->
+  <!-- Sticky Responsive Navigation Bar (Transparent over Hero, Solid on Scroll) -->
   <header id="main-header"
-    class="sticky top-0 z-40 transition-all duration-300 shadow-xs">
-    
-    <!-- Top hairline gold accent -->
-    <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-[#D4AF37]/50 to-transparent"></div>
+    data-hero-transparent="{% if request.resolver_match.url_name == 'home' %}true{% else %}false{% endif %}"
+    class="{% if request.resolver_match.url_name == 'home' %}fixed inset-x-0 top-0 navbar-transparent{% else %}sticky top-0 navbar-solid{% endif %} z-40 transition-all duration-300">
 
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-      <div id="navbar-container" class="flex items-center justify-between py-2 sm:py-2.5 transition-all duration-300 min-h-[64px] sm:min-h-[72px] gap-2 lg:gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="navbar-container" class="flex items-center justify-between py-2.5 sm:py-3 min-h-[68px] sm:min-h-[76px] gap-3">
 
-        <!-- Brand Logo & Bespoke Wordmark -->
+        <!-- Brand Logo & Wordmark -->
         <a href="{% url 'home' %}"
-          class="flex items-center gap-2 sm:gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-xl shrink-0"
+          class="flex items-center gap-2.5 sm:gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B] rounded-xl shrink-0"
           aria-label="{{ site_settings.site_name|default:'Mithila Sutra' }} Home">
-          
-          <!-- Double Gold-Halo Medallion -->
-          <div class="relative p-[1.5px] rounded-full bg-gradient-to-tr from-[#D4AF37] via-[#F4D27A] to-[#641E2B] shadow-[0_0_12px_rgba(212,175,55,0.35)] ring-1 ring-[#D4AF37]/50 shrink-0 transition-transform duration-300 group-hover:scale-105">
-            <div class="w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full overflow-hidden bg-[#080706]">
-              <img src="{% if site_settings.logo %}{{ site_settings.logo.url }}{% else %}{% static 'images/mithila_sutra_logo.jpg' %}{% endif %}" 
-                   alt="{{ site_settings.site_name|default:'Mithila Sutra' }}" 
-                   class="w-full h-full object-cover transform scale-110" 
-                   width="48" height="48">
+
+          <div class="relative p-[1.5px] rounded-full bg-gradient-to-tr from-[#C6A15B] via-[#E5C88A] to-[#651B32] shadow-[0_0_14px_rgba(198,161,91,0.35)] ring-1 ring-[#C6A15B]/50 shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-[#252020]">
+              <img src="{% if site_settings.logo %}{{ site_settings.logo.url }}{% else %}{% static 'images/mithila_sutra_logo.jpg' %}{% endif %}"
+                   alt="{{ site_settings.site_name|default:'Mithila Sutra' }}"
+                   class="w-full h-full object-cover transform scale-110"
+                   width="44" height="44">
             </div>
           </div>
 
           <div class="flex flex-col justify-center min-w-0">
-            <span
-              class="font-serif font-black text-base min-[380px]:text-lg md:text-xl lg:text-2xl tracking-tight text-[#080706] dark:text-[#F8F1E5] group-hover:text-[#641E2B] dark:group-hover:text-[#F4D27A] transition-colors leading-tight whitespace-nowrap">
+            <span class="nav-item-text font-serif font-bold text-lg sm:text-xl lg:text-2xl tracking-tight text-[#252020] dark:text-[#FFF9F0] group-hover:text-[#C6A15B] transition-colors leading-tight whitespace-nowrap">
               {{ site_settings.site_name|default:"Mithila Sutra" }}
             </span>
-            <div class="flex items-center gap-1 sm:gap-1.5 mt-0.5">
-              <span class="w-1 h-1 rounded-full bg-[#D4AF37] shrink-0"></span>
-              <span class="text-[7px] min-[380px]:text-[8px] sm:text-[8.5px] tracking-[0.16em] min-[380px]:tracking-[0.22em] uppercase font-bold text-[#641E2B] dark:text-[#D4AF37] whitespace-nowrap">
-                Sarees &bull; Candles &bull; Nepal
-              </span>
-            </div>
+            <span class="text-[8px] sm:text-[9px] tracking-[0.22em] uppercase font-semibold text-[#C6A15B] whitespace-nowrap">
+              Sarees &bull; 3D Candles
+            </span>
           </div>
         </a>
 
         <!-- Desktop Navigation Menu -->
-        <nav class="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5 2xl:space-x-2 text-[11px] xl:text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap"
+        <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2 text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap"
           aria-label="Main Navigation">
-          
-          <!-- Home -->
+
           <a href="{% url 'home' %}"
-            class="nav-link-luxury px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg {% if request.resolver_match.url_name == 'home' %}active font-bold bg-[#641E2B]/10 dark:bg-[#D4AF37]/15 border border-[#641E2B]/20 dark:border-[#D4AF37]/30{% endif %}">
+            class="nav-item-text nav-link-luxury px-2.5 xl:px-3 py-2 rounded-lg hover:text-[#C6A15B] {% if request.resolver_match.url_name == 'home' %}active text-[#C6A15B] font-bold{% endif %}">
             Home
           </a>
 
-          <!-- Saree Catalog -->
-          <a href="{% url 'product_list' %}"
-            class="nav-link-luxury px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg {% if request.resolver_match.url_name == 'product_list' and not request.GET.category %}active font-bold bg-[#641E2B]/10 dark:bg-[#D4AF37]/15 border border-[#641E2B]/20 dark:border-[#D4AF37]/30{% endif %}">
-            Silk Sarees
-          </a>
-
-          <!-- Artisanal Candles -->
-          <a href="{% url 'product_list' %}?category=artisanal-candles"
-            class="nav-link-luxury px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg flex items-center gap-1 {% if request.GET.category == 'artisanal-candles' %}active font-bold bg-[#641E2B]/10 dark:bg-[#D4AF37]/15 border border-[#641E2B]/20 dark:border-[#D4AF37]/30{% endif %}">
-            <span>🕯️</span>
-            <span>Candles</span>
-          </a>
-
-          <!-- Collections Dropdown Menu -->
+          <!-- Collections Dropdown -->
           <div class="relative group">
             <a href="{% url 'category_list' %}"
-              class="nav-link-luxury px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg flex items-center gap-1 {% if request.resolver_match.url_name == 'category_list' %}active font-bold bg-[#641E2B]/10 dark:bg-[#D4AF37]/15 border border-[#641E2B]/20 dark:border-[#D4AF37]/30{% endif %}"
+              class="nav-item-text nav-link-luxury px-2.5 xl:px-3 py-2 rounded-lg flex items-center gap-1 hover:text-[#C6A15B] {% if request.resolver_match.url_name == 'category_list' or request.resolver_match.url_name == 'category_detail' %}active text-[#C6A15B] font-bold{% endif %}"
               aria-haspopup="true">
               <span>Collections</span>
-              <svg class="w-3 h-3 text-stone-400 group-hover:text-[#641E2B] dark:group-hover:text-[#F4D27A] transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-3.5 h-3.5 opacity-75 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </a>
 
-            <!-- Luxury Flyout Panel -->
-            <div
-              class="luxury-dropdown-panel absolute left-0 mt-1.5 w-64 rounded-2xl py-2.5 hidden group-hover:block transition-all z-50 animate-fade-in">
-              <div
-                class="px-4 pb-2 mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#641E2B] dark:text-[#F4D27A] border-b border-[#E8DCCF]/70 dark:border-[#30251D] flex items-center justify-between">
+            <div class="luxury-dropdown-panel absolute left-0 mt-1.5 w-64 rounded-2xl py-2.5 hidden group-hover:block transition-all z-50 bg-white dark:bg-[#252020] border border-[#EADCCB] dark:border-[#C6A15B]/30 shadow-2xl">
+              <div class="px-4 pb-2 mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#651B32] dark:text-[#C6A15B] border-b border-[#EADCCB] dark:border-[#3A3232] flex items-center justify-between">
                 <span>Curated Collections</span>
-                <span class="text-[#D4AF37]">✦</span>
+                <span class="text-[#C6A15B]">✦</span>
               </div>
               {% for cat in nav_categories %}
               <a href="{{ cat.get_absolute_url }}"
-                class="flex items-center justify-between px-4 py-2 text-xs font-semibold text-[#30251D] dark:text-[#F8F1E5] hover:bg-[#641E2B]/10 dark:hover:bg-[#30251D] hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors group/item">
-                <div class="flex items-center gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF37]/50 group-hover/item:bg-[#D4AF37] transition-colors"></span>
-                  <span>{{ cat.name }}</span>
-                </div>
-                <span class="text-[10px] bg-[#E8DCCF]/60 dark:bg-[#30251D] text-[#641E2B] dark:text-[#F4D27A] border border-[#E8DCCF] dark:border-[#443428] rounded-full px-2 py-0.5 font-bold">{{ cat.product_count }}</span>
+                class="flex items-center justify-between px-4 py-2 text-xs font-semibold text-[#252020] dark:text-[#FFF9F0] hover:bg-[#FFF9F0] dark:hover:bg-[#322B2B] hover:text-[#651B32] dark:hover:text-[#C6A15B] transition-colors">
+                <span>{{ cat.name }}</span>
+                <span class="text-[10px] bg-[#EADCCB]/50 dark:bg-[#181313] text-[#651B32] dark:text-[#C6A15B] rounded-full px-2 py-0.5 font-bold">{{ cat.product_count }}</span>
               </a>
-              {% empty %}
-              <div class="px-4 py-2 text-xs text-stone-400">No collections active</div>
               {% endfor %}
-              <div class="pt-2 mt-1 border-t border-[#E8DCCF]/70 dark:border-[#30251D] px-4">
-                <a href="{% url 'category_list' %}" class="block text-[11px] font-bold text-[#641E2B] dark:text-[#F4D27A] hover:underline">
-                  View All Collections &rarr;
+              <div class="pt-2 mt-1 border-t border-[#EADCCB] dark:border-[#3A3232] px-4">
+                <a href="{% url 'product_list' %}" class="block text-[11px] font-bold text-[#651B32] dark:text-[#C6A15B] hover:underline">
+                  Explore Full Catalog &rarr;
                 </a>
               </div>
             </div>
           </div>
 
-          <!-- Digital Stamp Card Link (VIP) -->
-          <a href="{% url 'stamp_card' %}"
-            class="nav-link-luxury px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg flex items-center gap-1.5 {% if request.resolver_match.url_name == 'stamp_card' %}active font-bold bg-[#641E2B]/10 dark:bg-[#D4AF37]/15 border border-[#641E2B]/20 dark:border-[#D4AF37]/30{% endif %}">
-            <span>🎫 Stamp Card</span>
-            <span class="text-[8px] font-extrabold bg-gradient-to-r from-[#D4AF37] to-[#F4D27A] text-[#080706] px-1.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">VIP</span>
+          <a href="{% url 'new_arrivals' %}"
+            class="nav-item-text nav-link-luxury px-2.5 xl:px-3 py-2 rounded-lg hover:text-[#C6A15B] {% if request.resolver_match.url_name == 'new_arrivals' %}active text-[#C6A15B] font-bold{% endif %}">
+            New Arrivals
           </a>
 
-          <!-- Our Story -->
           <a href="{% url 'about' %}"
-            class="nav-link-luxury px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg {% if request.resolver_match.url_name == 'about' %}active font-bold bg-[#641E2B]/10 dark:bg-[#D4AF37]/15 border border-[#641E2B]/20 dark:border-[#D4AF37]/30{% endif %}">
+            class="nav-item-text nav-link-luxury px-2.5 xl:px-3 py-2 rounded-lg hover:text-[#C6A15B] {% if request.resolver_match.url_name == 'about' %}active text-[#C6A15B] font-bold{% endif %}">
             Our Story
           </a>
 
-          <!-- Contact -->
+          <a href="{% url 'gallery' %}"
+            class="nav-item-text nav-link-luxury px-2.5 xl:px-3 py-2 rounded-lg hover:text-[#C6A15B] {% if request.resolver_match.url_name == 'gallery' %}active text-[#C6A15B] font-bold{% endif %}">
+            Gallery
+          </a>
+
           <a href="{% url 'contact' %}"
-            class="nav-link-luxury px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg {% if request.resolver_match.url_name == 'contact' %}active font-bold bg-[#641E2B]/10 dark:bg-[#D4AF37]/15 border border-[#641E2B]/20 dark:border-[#D4AF37]/30{% endif %}">
+            class="nav-item-text nav-link-luxury px-2.5 xl:px-3 py-2 rounded-lg hover:text-[#C6A15B] {% if request.resolver_match.url_name == 'contact' %}active text-[#C6A15B] font-bold{% endif %}">
             Contact
           </a>
         </nav>
 
-        <!-- Right Utility Actions -->
-        <div class="flex items-center space-x-1 sm:space-x-1.5 md:space-x-2 shrink-0">
+        <!-- Right Utility Actions (Search, Theme Toggle, WhatsApp CTA, Mobile Menu) -->
+        <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
 
-          <!-- Command Search Button Trigger -->
+          <!-- Search Trigger -->
           <button type="button"
-            class="open-search-modal w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-all touch-target"
-            aria-label="Search catalog (Ctrl+K)"
-            title="Search catalog (Ctrl+K)">
-            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            class="open-search-modal nav-item-text w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#C6A15B]/15 transition-all touch-target"
+            aria-label="Search showcase (Ctrl+K)"
+            title="Search showcase (Ctrl+K)">
+            <svg class="w-4 h-4 text-[#C6A15B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </button>
 
-          <!-- Luxury Brass/Gold Coin Theme Toggle -->
+          <!-- Theme Toggle -->
           <button type="button"
-            class="theme-toggle-btn w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-all touch-target focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+            class="theme-toggle-btn nav-item-text w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#C6A15B]/15 transition-all touch-target focus-visible:ring-2 focus-visible:ring-[#C6A15B]"
             aria-label="Toggle dark mode"
             title="Toggle light/dark mode">
-            <!-- Sun icon (shown in dark mode) -->
-            <svg class="sun-icon w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F4D27A] hover:text-[#D4AF37] transition-transform duration-300 hover:rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="sun-icon w-4 h-4 text-[#E5C88A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <!-- Moon icon (shown in light mode) -->
-            <svg class="moon-icon w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#30251D] hover:text-[#641E2B] transition-transform duration-300 hover:-rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="moon-icon w-4 h-4 text-[#C6A15B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
           </button>
 
-          <!-- VIP WhatsApp Concierge Live Button (hidden on mobile, visible on md+) -->
+          <!-- Prominent WhatsApp Contact Button -->
           <a href="{{ whatsapp_general_url }}" target="_blank" rel="noopener noreferrer"
-            class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 lg:px-3.5 lg:py-2 rounded-full bg-gradient-to-r from-[#128C7E] to-[#25D366] hover:from-[#0f7a6e] hover:to-[#1fb355] text-white text-[10px] lg:text-[11px] font-bold uppercase tracking-wider shadow-[0_2px_10px_rgba(37,211,102,0.3)] hover:shadow-[0_4px_16px_rgba(37,211,102,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all border border-emerald-300/40 touch-target shrink-0"
-            aria-label="Chat with Concierge on WhatsApp">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
-            </span>
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+            class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#651B32] hover:bg-[#7D2340] text-[#FFF9F0] text-[11px] font-bold uppercase tracking-wider shadow-md hover:shadow-lg transition-all border border-[#C6A15B]/60 touch-target shrink-0"
+            aria-label="WhatsApp Contact">
+            <svg class="w-3.5 h-3.5 fill-current text-[#25D366]" viewBox="0 0 24 24">
               <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
             </svg>
-            <span>Inquire</span>
+            <span>WhatsApp</span>
           </a>
 
-          <!-- Mobile Hamburger Trigger Button -->
+          <!-- Mobile Hamburger Menu Trigger -->
           <button id="mobile-menu-toggle" type="button"
-            class="lg:hidden w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-all touch-target"
+            class="lg:hidden nav-item-text w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#C6A15B]/15 transition-all touch-target"
             aria-label="Open mobile menu" aria-expanded="false" aria-controls="mobile-menu-drawer">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
@@ -379,36 +292,29 @@
 
       </div>
     </div>
-
-    <!-- Bottom Hairline Shimmer -->
-    <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-[#D4AF37]/30 to-transparent"></div>
   </header>
 
-  <!-- Mobile Navigation Drawer with Focus Trap -->
-  <div id="mobile-menu-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden transition-opacity"
-    tabindex="-1"></div>
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden transition-opacity" tabindex="-1"></div>
   <aside id="mobile-menu-drawer"
-    class="fixed top-0 right-0 w-84 max-w-[88vw] h-full bg-[#F8F1E5] dark:bg-[#080706] z-50 shadow-2xl border-l border-[#D4AF37]/30 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-6 overflow-y-auto"
+    class="fixed top-0 right-0 w-80 max-w-[88vw] h-full bg-[#FFF9F0] dark:bg-[#181313] z-50 shadow-2xl border-l border-[#EADCCB] dark:border-[#C6A15B]/30 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-6 overflow-y-auto"
     aria-label="Mobile Navigation" role="dialog" aria-modal="true">
     <div>
-      
       <!-- Drawer Brand Header -->
-      <div class="flex items-center justify-between pb-5 border-b border-[#E8DCCF] dark:border-[#30251D]">
+      <div class="flex items-center justify-between pb-5 border-b border-[#EADCCB] dark:border-[#322B2B]">
         <div class="flex items-center gap-3">
-          <div class="relative p-[1.5px] rounded-full bg-gradient-to-tr from-[#D4AF37] via-[#F4D27A] to-[#641E2B] shadow-[0_0_14px_rgba(212,175,55,0.4)] ring-1 ring-[#D4AF37]/40 shrink-0">
-            <div class="w-12 h-12 rounded-full overflow-hidden bg-[#080706]">
-              <img src="{% if site_settings.logo %}{{ site_settings.logo.url }}{% else %}{% static 'images/mithila_sutra_logo.jpg' %}{% endif %}" 
-                   alt="{{ site_settings.site_name|default:'Mithila Sutra' }}" 
-                   class="w-full h-full object-cover">
-            </div>
+          <div class="w-11 h-11 rounded-full overflow-hidden border-2 border-[#C6A15B] bg-[#252020] shrink-0">
+            <img src="{% if site_settings.logo %}{{ site_settings.logo.url }}{% else %}{% static 'images/mithila_sutra_logo.jpg' %}{% endif %}"
+                 alt="{{ site_settings.site_name|default:'Mithila Sutra' }}"
+                 class="w-full h-full object-cover">
           </div>
-          <div class="flex flex-col justify-center">
-            <span class="font-serif font-black text-lg text-[#080706] dark:text-[#F8F1E5] leading-none">{{ site_settings.site_name|default:"Mithila Sutra" }}</span>
-            <span class="text-[9px] tracking-[0.24em] uppercase font-bold text-[#641E2B] dark:text-[#D4AF37] mt-1 block">Atelier &bull; Biratnagar</span>
+          <div>
+            <span class="font-serif font-bold text-lg text-[#252020] dark:text-[#FFF9F0] block leading-none">{{ site_settings.site_name|default:"Mithila Sutra" }}</span>
+            <span class="text-[9px] tracking-[0.22em] uppercase font-bold text-[#651B32] dark:text-[#C6A15B] mt-1 block">Sarees &bull; 3D Candles</span>
           </div>
         </div>
         <button id="mobile-menu-close" type="button"
-          class="touch-target p-2 text-stone-400 hover:text-[#641E2B] dark:hover:text-[#F4D27A] rounded-full hover:bg-stone-100 dark:hover:bg-[#1C1612] transition-colors"
+          class="touch-target p-2 text-[#252020]/60 dark:text-[#FFF9F0]/60 hover:text-[#651B32] dark:hover:text-[#C6A15B] rounded-full transition-colors"
           aria-label="Close navigation">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -416,105 +322,52 @@
         </button>
       </div>
 
-      <!-- Quick Search Trigger in Drawer -->
+      <!-- Quick Search Trigger -->
       <button type="button"
-        class="open-search-modal w-full flex items-center justify-between p-3.5 rounded-2xl bg-[#E8DCCF]/50 dark:bg-[#1C1612] border border-[#D4AF37]/30 text-xs text-[#6E5C50] dark:text-[#BAA99B] hover:text-[#080706] dark:hover:text-[#F4D27A] mt-4 transition-colors">
+        class="open-search-modal w-full flex items-center justify-between p-3.5 rounded-2xl bg-[#EADCCB]/40 dark:bg-[#252020] border border-[#EADCCB] dark:border-[#C6A15B]/25 text-xs text-[#252020]/70 dark:text-[#FFF9F0]/75 mt-4 transition-colors">
         <span class="flex items-center gap-2.5 font-medium">
-          <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-[#C6A15B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-          Search sarees, candles...
+          Search sarees &amp; 3D candles...
         </span>
-        <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-md bg-[#D4AF37]/20 text-[#641E2B] dark:text-[#F4D27A] border border-[#D4AF37]/30">⌘K</span>
+        <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-md bg-[#C6A15B]/20 text-[#651B32] dark:text-[#C6A15B]">⌘K</span>
       </button>
 
-      <!-- Theme Switcher Row in Mobile Drawer -->
-      <div class="flex items-center justify-between p-3 rounded-2xl bg-[#E8DCCF]/40 dark:bg-[#1C1612] border border-[#E8DCCF] dark:border-[#30251D] mt-3">
-        <span class="text-xs font-semibold text-[#30251D] dark:text-[#F8F1E5] flex items-center gap-2">
-          <svg class="w-4 h-4 text-[#D4AF37]" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" />
-          </svg>
-          Theme Mode
-        </span>
-        <button type="button" class="theme-toggle-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-[#D4AF37]/40 shadow-xs transition-colors" aria-label="Toggle dark mode">
-          <span class="theme-toggle-label-light">Switch to Dark 🌙</span>
-          <span class="theme-toggle-label-dark">Switch to Light ☀️</span>
-        </button>
-      </div>
-
-      <!-- Navigation Links -->
-      <nav class="mt-4 space-y-1" aria-label="Mobile Links">
-        <a href="{% url 'home' %}"
-          class="flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-[#30251D] dark:text-[#F8F1E5] hover:bg-[#E8DCCF]/60 dark:hover:bg-[#1C1612] hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors {% if request.resolver_match.url_name == 'home' %}bg-[#641E2B]/10 dark:bg-[#D4AF37]/15 text-[#641E2B] dark:text-[#F4D27A] font-bold border border-[#641E2B]/20 dark:border-[#D4AF37]/30{% endif %}">
-          <span>Home Showcase</span>
-          <span class="text-stone-400">&rsaquo;</span>
+      <!-- Mobile Links -->
+      <nav class="mt-5 space-y-1.5" aria-label="Mobile Links">
+        <a href="{% url 'home' %}" class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-[#252020] dark:text-[#FFF9F0] hover:bg-[#EADCCB]/50 dark:hover:bg-[#252020] {% if request.resolver_match.url_name == 'home' %}bg-[#651B32]/10 dark:bg-[#C6A15B]/15 text-[#651B32] dark:text-[#C6A15B] font-bold{% endif %}">
+          <span>Home</span><span>&rsaquo;</span>
         </a>
-        <a href="{% url 'product_list' %}"
-          class="flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-[#30251D] dark:text-[#F8F1E5] hover:bg-[#E8DCCF]/60 dark:hover:bg-[#1C1612] hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors {% if request.resolver_match.url_name == 'product_list' and not request.GET.category %}bg-[#641E2B]/10 dark:bg-[#D4AF37]/15 text-[#641E2B] dark:text-[#F4D27A] font-bold border border-[#641E2B]/20 dark:border-[#D4AF37]/30{% endif %}">
-          <span>Silk Sarees &amp; Catalog</span>
-          <span class="text-stone-400">&rsaquo;</span>
+        <a href="{% url 'category_list' %}" class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-[#252020] dark:text-[#FFF9F0] hover:bg-[#EADCCB]/50 dark:hover:bg-[#252020] {% if request.resolver_match.url_name == 'category_list' %}bg-[#651B32]/10 dark:bg-[#C6A15B]/15 text-[#651B32] dark:text-[#C6A15B] font-bold{% endif %}">
+          <span>Collections</span><span>&rsaquo;</span>
         </a>
-        <a href="{% url 'product_list' %}?category=artisanal-candles"
-          class="flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-[#30251D] dark:text-[#F8F1E5] hover:bg-[#E8DCCF]/60 dark:hover:bg-[#1C1612] hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors {% if request.GET.category == 'artisanal-candles' %}bg-[#641E2B]/10 dark:bg-[#D4AF37]/15 text-[#641E2B] dark:text-[#F4D27A] font-bold border border-[#641E2B]/20 dark:border-[#D4AF37]/30{% endif %}">
-          <span class="flex items-center gap-2"><span>🕯️</span><span>Artisanal Candles</span></span>
-          <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#D4AF37]/20 text-[#641E2B] dark:text-[#F4D27A] font-bold border border-[#D4AF37]/30">Soy Wax</span>
+        <a href="{% url 'new_arrivals' %}" class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-[#252020] dark:text-[#FFF9F0] hover:bg-[#EADCCB]/50 dark:hover:bg-[#252020] {% if request.resolver_match.url_name == 'new_arrivals' %}bg-[#651B32]/10 dark:bg-[#C6A15B]/15 text-[#651B32] dark:text-[#C6A15B] font-bold{% endif %}">
+          <span>New Arrivals</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C6A15B] text-[#252020]">New</span>
         </a>
-        <a href="{% url 'category_list' %}"
-          class="flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-[#30251D] dark:text-[#F8F1E5] hover:bg-[#E8DCCF]/60 dark:hover:bg-[#1C1612] hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors {% if request.resolver_match.url_name == 'category_list' %}bg-[#641E2B]/10 dark:bg-[#D4AF37]/15 text-[#641E2B] dark:text-[#F4D27A] font-bold border border-[#641E2B]/20 dark:border-[#D4AF37]/30{% endif %}">
-          <span>Curated Collections</span>
-          <span class="text-stone-400">&rsaquo;</span>
+        <a href="{% url 'about' %}" class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-[#252020] dark:text-[#FFF9F0] hover:bg-[#EADCCB]/50 dark:hover:bg-[#252020] {% if request.resolver_match.url_name == 'about' %}bg-[#651B32]/10 dark:bg-[#C6A15B]/15 text-[#651B32] dark:text-[#C6A15B] font-bold{% endif %}">
+          <span>Our Story</span><span>&rsaquo;</span>
         </a>
-        <a href="{% url 'stamp_card' %}"
-          class="flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-[#30251D] dark:text-[#F8F1E5] hover:bg-[#E8DCCF]/60 dark:hover:bg-[#1C1612] hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors {% if request.resolver_match.url_name == 'stamp_card' %}bg-[#641E2B]/10 dark:bg-[#D4AF37]/15 text-[#641E2B] dark:text-[#F4D27A] font-bold border border-[#641E2B]/20 dark:border-[#D4AF37]/30{% endif %}">
-          <span class="flex items-center gap-2"><span>🎫</span><span>Privilege Stamp Card</span></span>
-          <span class="text-[9px] font-extrabold bg-gradient-to-r from-[#D4AF37] to-[#F4D27A] text-[#080706] px-2 py-0.5 rounded-full uppercase tracking-wider">VIP 10★</span>
+        <a href="{% url 'gallery' %}" class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-[#252020] dark:text-[#FFF9F0] hover:bg-[#EADCCB]/50 dark:hover:bg-[#252020] {% if request.resolver_match.url_name == 'gallery' %}bg-[#651B32]/10 dark:bg-[#C6A15B]/15 text-[#651B32] dark:text-[#C6A15B] font-bold{% endif %}">
+          <span>Gallery</span><span>&rsaquo;</span>
         </a>
-        <a href="{% url 'about' %}"
-          class="flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-[#30251D] dark:text-[#F8F1E5] hover:bg-[#E8DCCF]/60 dark:hover:bg-[#1C1612] hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors {% if request.resolver_match.url_name == 'about' %}bg-[#641E2B]/10 dark:bg-[#D4AF37]/15 text-[#641E2B] dark:text-[#F4D27A] font-bold border border-[#641E2B]/20 dark:border-[#D4AF37]/30{% endif %}">
-          <span>Our Story &amp; Heritage</span>
-          <span class="text-stone-400">&rsaquo;</span>
-        </a>
-        <a href="{% url 'contact' %}"
-          class="flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-[#30251D] dark:text-[#F8F1E5] hover:bg-[#E8DCCF]/60 dark:hover:bg-[#1C1612] hover:text-[#641E2B] dark:hover:text-[#F4D27A] transition-colors {% if request.resolver_match.url_name == 'contact' %}bg-[#641E2B]/10 dark:bg-[#D4AF37]/15 text-[#641E2B] dark:text-[#F4D27A] font-bold border border-[#641E2B]/20 dark:border-[#D4AF37]/30{% endif %}">
-          <span>Contact &amp; Concierge</span>
-          <span class="text-stone-400">&rsaquo;</span>
+        <a href="{% url 'contact' %}" class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-[#252020] dark:text-[#FFF9F0] hover:bg-[#EADCCB]/50 dark:hover:bg-[#252020] {% if request.resolver_match.url_name == 'contact' %}bg-[#651B32]/10 dark:bg-[#C6A15B]/15 text-[#651B32] dark:text-[#C6A15B] font-bold{% endif %}">
+          <span>Contact</span><span>&rsaquo;</span>
         </a>
       </nav>
-
-      <!-- Atelier Guarantee Card in Drawer -->
-      <div
-        class="mt-5 p-4 rounded-2xl bg-[#641E2B]/10 dark:bg-[#1C1612] border border-[#641E2B]/20 dark:border-[#D4AF37]/30 text-xs space-y-1">
-        <span class="font-bold text-[#641E2B] dark:text-[#F4D27A] flex items-center gap-1.5">
-          <span>🇳🇵</span> Biratnagar-01 Studio Guarantee
-        </span>
-        <p class="text-[#30251D]/80 dark:text-[#F8F1E5]/80 text-[11px] leading-relaxed">
-          Authentic Mithila silk weaves and hand-poured botanical candles, dispatched insured nationwide across Nepal.
-        </p>
-      </div>
     </div>
 
-    <!-- Mobile Drawer Footer Hotlines -->
-    <div class="pt-5 border-t border-[#E8DCCF] dark:border-[#30251D] space-y-2.5">
+    <!-- Drawer Footer WhatsApp CTA -->
+    <div class="pt-5 border-t border-[#EADCCB] dark:border-[#322B2B] space-y-3">
       <a href="{{ whatsapp_general_url }}" target="_blank" rel="noopener noreferrer"
-        class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#128C7E] to-[#25D366] hover:from-[#0f7a6e] hover:to-[#1fb355] text-white font-bold py-3 px-4 rounded-2xl shadow-sm transition-all touch-target text-xs uppercase tracking-wider">
-        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-          <path
-            d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-        </svg>
-        <span>Live WhatsApp Concierge</span>
-      </a>
-      <a href="tel:{{ site_settings.phone }}"
-        class="w-full flex items-center justify-center gap-2 bg-[#E8DCCF]/60 dark:bg-[#1C1612] hover:bg-[#E8DCCF] dark:hover:bg-[#30251D] text-[#080706] dark:text-[#F8F1E5] font-semibold py-2.5 px-4 rounded-2xl border border-[#D4AF37]/30 transition-colors text-xs">
-        <svg class="w-3.5 h-3.5 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-        </svg>
-        <span>Call: {{ site_settings.phone }}</span>
+        class="w-full flex items-center justify-center gap-2 bg-[#651B32] hover:bg-[#7D2340] text-[#FFF9F0] font-bold py-3.5 px-4 rounded-2xl shadow-md transition-all touch-target text-xs uppercase tracking-wider border border-[#C6A15B]/60">
+        <span>Chat With Us on WhatsApp</span>
       </a>
     </div>
   </aside>
 
-  <!-- Live Announcements & Alerts Region (WCAG 2.2 AA live region) -->
+  <!-- Live Announcements & Alerts Region -->
   <div aria-live="polite" aria-atomic="true" class="relative z-50">
     {% include 'components/messages.html' %}
   </div>
@@ -524,129 +377,110 @@
     {% block content %}{% endblock %}
   </main>
 
-  <!-- Storefront Footer with Mithila Sutra Brand Craft -->
-  <footer class="bg-[#080706] text-[#F8F1E5] pt-16 pb-12 border-t border-[#30251D] transition-colors" role="contentinfo">
+  <!-- Luxury Showcase Footer -->
+  <footer class="bg-[#252020] text-[#FFF9F0] pt-16 pb-12 border-t border-[#C6A15B]/25" role="contentinfo">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Trust Indicators Grid inspired by Brand Pillars -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 pb-12 border-b border-[#30251D]">
+      <!-- Brand Craft Pillars -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 pb-12 border-b border-[#3A3232]">
+        {% for pillar in nepal_market.brand_pillars %}
         <div class="flex items-center gap-3">
-          <div
-            class="w-11 h-11 rounded-xl bg-[#1C1612] border border-[#443428] text-[#D4AF37] flex items-center justify-center font-bold flex-shrink-0 shadow-sm">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div class="w-11 h-11 rounded-xl bg-[#181313] border border-[#C6A15B]/40 text-[#C6A15B] flex items-center justify-center flex-shrink-0">
+            <span class="text-base">✦</span>
           </div>
           <div>
-            <span class="font-bold text-white text-xs block">Cash on Delivery</span>
-            <span class="text-[11px] text-[#BAA99B]">Available all over Nepal</span>
+            <span class="font-serif font-bold text-white text-xs sm:text-sm block">{{ pillar.title }}</span>
+            <span class="text-[11px] text-[#EADCCB]/75">{{ pillar.subtitle }}</span>
           </div>
         </div>
-
-        <div class="flex items-center gap-3">
-          <div
-            class="w-11 h-11 rounded-xl bg-[#1C1612] border border-[#443428] text-[#60BB46] flex items-center justify-center font-bold flex-shrink-0 shadow-sm">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-          </div>
-          <div>
-            <span class="font-bold text-white text-xs block">eSewa &amp; Khalti</span>
-            <span class="text-[11px] text-[#BAA99B]">Instant digital transfer</span>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <div
-            class="w-11 h-11 rounded-xl bg-[#1C1612] border border-[#443428] text-[#F4D27A] flex items-center justify-center font-bold flex-shrink-0 shadow-sm">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          </div>
-          <div>
-            <span class="font-bold text-white text-xs block">Biratnagar Dispatch</span>
-            <span class="text-[11px] text-[#BAA99B]">Insured express shipping</span>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <div
-            class="w-11 h-11 rounded-xl bg-[#1C1612] border border-[#443428] text-[#25D366] flex items-center justify-center font-bold flex-shrink-0 shadow-sm">
-            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-            </svg>
-          </div>
-          <div>
-            <span class="font-bold text-white text-xs block">WhatsApp Concierge</span>
-            <span class="text-[11px] text-[#BAA99B]">Personal drape &amp; aroma consultation</span>
-          </div>
-        </div>
+        {% endfor %}
       </div>
 
-      <!-- Links Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 py-12 border-b border-[#30251D] text-xs">
+      <!-- Footer Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 py-12 border-b border-[#3A3232] text-xs">
         <div class="space-y-3">
           <div class="flex items-center gap-3">
-            <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-[#D4AF37] shadow-[0_0_16px_rgba(212,175,55,0.35)] shrink-0 bg-[#080706]">
+            <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-[#C6A15B] shrink-0 bg-[#181313]">
               <img src="{% if site_settings.logo %}{{ site_settings.logo.url }}{% else %}{% static 'images/mithila_sutra_logo.jpg' %}{% endif %}" alt="{{ site_settings.site_name|default:'Mithila Sutra' }}" class="w-full h-full object-cover">
             </div>
-            <div class="flex flex-col justify-center">
-              <span class="font-serif font-bold text-xl text-white leading-none">
+            <div>
+              <span class="font-serif font-bold text-xl text-white block leading-none">
                 {{ site_settings.site_name|default:"Mithila Sutra" }}
               </span>
-              <span class="text-[9px] tracking-[0.22em] uppercase font-bold text-[#F4D27A] mt-1 block">
-                Sarees &bull; Candles
+              <span class="text-[9px] tracking-[0.22em] uppercase font-bold text-[#C6A15B] mt-1 block">
+                Handcrafted Luxury
               </span>
             </div>
           </div>
-          <p class="text-[#BAA99B] leading-relaxed max-w-xs">{{ site_settings.about_story|truncatewords:20 }}</p>
+          <p class="text-[#EADCCB]/80 leading-relaxed max-w-xs">{{ site_settings.about_story|truncatewords:22 }}</p>
         </div>
 
         <div>
-          <span class="font-serif font-bold text-sm text-[#F4D27A] block mb-3">Quick Navigation</span>
-          <ul class="space-y-2 text-[#F8F1E5]/80">
-            <li><a href="{% url 'home' %}" class="hover:text-[#F4D27A] transition-colors">Home Showcase</a></li>
-            <li><a href="{% url 'product_list' %}" class="hover:text-[#F4D27A] transition-colors">Complete Catalog</a></li>
-            <li><a href="{% url 'category_list' %}" class="hover:text-[#F4D27A] transition-colors">Collections</a></li>
-            <li><a href="{% url 'stamp_card' %}" class="hover:text-[#F4D27A] transition-colors flex items-center gap-1.5"><span>🎫 Privilege Stamp Card</span></a></li>
-            <li><a href="{% url 'about' %}" class="hover:text-[#F4D27A] transition-colors">Our Story</a></li>
-            <li><a href="{% url 'contact' %}" class="hover:text-[#F4D27A] transition-colors">Contact Concierge</a></li>
+          <span class="font-serif font-bold text-sm text-[#C6A15B] block mb-3">Explore</span>
+          <ul class="space-y-2 text-[#FFF9F0]/80">
+            <li><a href="{% url 'home' %}" class="hover:text-[#C6A15B] transition-colors">Home</a></li>
+            <li><a href="{% url 'category_list' %}" class="hover:text-[#C6A15B] transition-colors">Collections</a></li>
+            <li><a href="{% url 'new_arrivals' %}" class="hover:text-[#C6A15B] transition-colors">New Arrivals</a></li>
+            <li><a href="{% url 'about' %}" class="hover:text-[#C6A15B] transition-colors">Our Story</a></li>
+            <li><a href="{% url 'gallery' %}" class="hover:text-[#C6A15B] transition-colors">Gallery</a></li>
+            <li><a href="{% url 'contact' %}" class="hover:text-[#C6A15B] transition-colors">Contact</a></li>
           </ul>
         </div>
 
         <div>
-          <span class="font-serif font-bold text-sm text-[#F4D27A] block mb-3">Artisanal Collections</span>
-          <ul class="space-y-2 text-[#F8F1E5]/80">
+          <span class="font-serif font-bold text-sm text-[#C6A15B] block mb-3">Signature Collections</span>
+          <ul class="space-y-2 text-[#FFF9F0]/80">
             {% for cat in nav_categories|slice:":5" %}
-            <li><a href="{{ cat.get_absolute_url }}" class="hover:text-[#F4D27A] transition-colors">{{ cat.name }}</a></li>
+            <li><a href="{{ cat.get_absolute_url }}" class="hover:text-[#C6A15B] transition-colors">{{ cat.name }}</a></li>
             {% empty %}
-            <li class="text-stone-500">Mithila Silk Sarees</li>
+            <li>Handcrafted Sarees</li>
+            <li>Artistic 3D Candles</li>
             {% endfor %}
           </ul>
         </div>
 
         <div>
-          <span class="font-serif font-bold text-sm text-[#F4D27A] block mb-3">Atelier Nepal</span>
-          <ul class="space-y-2.5 text-[#BAA99B]">
-            <li class="flex items-start gap-2">
-              <svg class="w-4 h-4 text-[#25D366] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-              </svg>
+          <span class="font-serif font-bold text-sm text-[#C6A15B] block mb-3">Direct Concierge</span>
+          <ul class="space-y-2.5 text-[#EADCCB]/85">
+            <li>
               <a href="{{ whatsapp_general_url }}" target="_blank" rel="noopener noreferrer"
-                class="hover:text-[#F4D27A] font-mono">+{{ site_settings.whatsapp_number }}</a>
+                class="inline-flex items-center gap-2 text-[#25D366] hover:text-[#E5C88A] font-semibold transition-colors">
+                <span>Chat on WhatsApp (+{{ site_settings.clean_whatsapp_number }})</span>
+              </a>
             </li>
             <li>{{ site_settings.address }}</li>
             <li>{{ site_settings.email }}</li>
-            <li>{{ nepal_market.support_hours }}</li>
+            <li>{{ site_settings.business_hours }}</li>
           </ul>
         </div>
       </div>
 
-      <div class="pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-[#BAA99B] gap-4">
-        <p>&copy; {% now "Y" %} {{ site_settings.site_name }} Nepal. All rights reserved.</p>
+      <div class="pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-[#EADCCB]/70 gap-4">
+        <p>&copy; {% now "Y" %} {{ site_settings.site_name|default:"Mithila Sutra" }}. All rights reserved.</p>
         <div class="flex items-center space-x-4">
-          <span class="text-[#F4D27A]">🇳🇵 Handcrafted in Biratnagar-01, Nepal</span>
-          <span>• Prices in Nepalese Rupee (NPR, रू)</span>
+          <span class="text-[#C6A15B]">Where Tradition Meets Timeless Elegance</span>
         </div>
       </div>
 
     </div>
   </footer>
+
+  <!-- Interactive Lightbox Modal (Gallery & Product Details) -->
+  <div id="luxury-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#181313]/95 backdrop-blur-md p-4" role="dialog" aria-modal="true" aria-label="Image Lightbox">
+    <button id="lightbox-close" type="button" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-[#C6A15B] text-white hover:text-[#252020] flex items-center justify-center transition-colors" aria-label="Close lightbox">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <button id="lightbox-prev" type="button" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/10 hover:bg-[#C6A15B] text-white hover:text-[#252020] flex items-center justify-center transition-colors" aria-label="Previous image">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <div class="max-w-4xl max-h-[85vh] flex flex-col items-center gap-3">
+      <img id="lightbox-image" src="" alt="" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl border border-[#C6A15B]/40 object-contain">
+      <p id="lightbox-caption" class="font-serif text-sm sm:text-base text-[#FFF9F0] text-center"></p>
+    </div>
+    <button id="lightbox-next" type="button" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-[#C6A15B] text-white hover:text-[#252020] flex items-center justify-center transition-colors" aria-label="Next image">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
 
   <!-- Floating WhatsApp Quick Concierge Trigger -->
   {% include 'components/whatsapp_float.html' %}
@@ -654,8 +488,12 @@
   <!-- Live Quick Search Modal -->
   {% include 'components/search_modal.html' %}
 
-  <!-- Client Interactive JavaScript (Deferred) -->
+  <!-- Lightweight 3D & Animation Libraries (Deferred for Core Web Vitals) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="{% static 'js/main.js' %}" defer></script>
+  <script src="{% static 'js/showcase3d.js' %}" defer></script>
   {% block extra_scripts %}{% endblock %}
 </body>
 

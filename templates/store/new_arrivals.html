@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}New Arrivals — {{ site_settings.site_name|default:"Mithila Sutra" }}{% endblock %}
+{% block meta_description %}Discover the newest handcrafted Mithila sarees and sculpted 3D candles from {{ site_settings.site_name|default:"Mithila Sutra" }}. Enquire directly via WhatsApp.{% endblock %}
+
+{% block content %}
+<div class="bg-[#FFF9F0] dark:bg-[#181313] mithila-pattern border-b border-[#EADCCB] dark:border-[#322B2B] py-14 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#252020] border border-[#C6A15B]/50 text-[11px] font-bold uppercase tracking-[0.22em] text-[#651B32] dark:text-[#C6A15B]">
+      <span class="w-2 h-2 rounded-full bg-[#C6A15B] animate-pulse"></span>
+      <span>Fresh From Our Atelier</span>
+    </span>
+    <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-[#252020] dark:text-[#FFF9F0]">
+      New Arrivals
+    </h1>
+    <p class="text-sm sm:text-base text-[#252020]/75 dark:text-[#EADCCB]/80 max-w-2xl mx-auto font-light">
+      Our latest handcrafted silk sarees and sculpted 3D botanical candles, curated in small batches. Click any piece to view details or enquire directly on WhatsApp.
+    </p>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+  {% if products %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      {% for product in products %}
+        <div data-reveal>
+          {% include 'components/product_card.html' with product=product %}
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+      <nav class="mt-12 flex items-center justify-center space-x-2" aria-label="New Arrivals Pagination">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}" class="touch-target px-4 py-2 rounded-xl border border-[#EADCCB] dark:border-[#3A3232] bg-white dark:bg-[#252020] text-xs font-semibold text-[#252020] dark:text-[#FFF9F0] hover:border-[#C6A15B]">&larr; Previous</a>
+        {% endif %}
+        <span class="px-4 py-2 text-xs font-bold text-[#651B32] dark:text-[#C6A15B]">Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}" class="touch-target px-4 py-2 rounded-xl border border-[#EADCCB] dark:border-[#3A3232] bg-white dark:bg-[#252020] text-xs font-semibold text-[#252020] dark:text-[#FFF9F0] hover:border-[#C6A15B]">Next &rarr;</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="text-center py-20 rounded-3xl bg-white dark:bg-[#252020] border border-[#EADCCB] dark:border-[#3A3232] max-w-lg mx-auto p-8">
+      <h2 class="font-serif text-2xl font-bold text-[#252020] dark:text-[#FFF9F0] mb-3">New Creations Coming Soon</h2>
+      <p class="text-xs text-[#252020]/70 dark:text-[#EADCCB]/75 mb-6">Speak with our atelier directly on WhatsApp for an exclusive preview of upcoming sarees and 3D candles.</p>
+      <a href="{{ whatsapp_general_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#651B32] text-[#FFF9F0] text-xs font-bold uppercase tracking-wider border border-[#C6A15B]/60">
+        Chat With Us on WhatsApp
+      </a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
