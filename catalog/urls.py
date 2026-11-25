@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from . import analytics_views
 
 urlpatterns = [
     # ---------------------------------------------------------
@@ -17,13 +18,20 @@ urlpatterns = [
     path('contact/', views.ContactView.as_view(), name='contact'),
     path('health/', views.health_check, name='health_check'),
     path('api/search-suggestions/', views.search_suggestions_api, name='search_suggestions_api'),
+    path('api/track-whatsapp/', analytics_views.track_whatsapp_click, name='track_whatsapp_click'),
 
     # ---------------------------------------------------------
-    # Staff Dashboard
+    # Staff & Business Intelligence Dashboard
     # ---------------------------------------------------------
     path('dashboard/login/', views.DashboardLoginView.as_view(), name='dashboard_login'),
     path('dashboard/logout/', views.dashboard_logout_view, name='dashboard_logout'),
-    path('dashboard/', views.dashboard_home, name='dashboard_home'),
+    path('dashboard/', analytics_views.dashboard_overview_bi, name='dashboard_home'),
+    path('dashboard/analytics/traffic/', analytics_views.dashboard_analytics_traffic, name='dashboard_analytics_traffic'),
+    path('dashboard/analytics/products/', analytics_views.dashboard_analytics_products, name='dashboard_analytics_products'),
+    path('dashboard/whatsapp-enquiries/', analytics_views.dashboard_whatsapp_enquiries, name='dashboard_whatsapp_enquiries'),
+    path('dashboard/rewards/', analytics_views.dashboard_rewards, name='dashboard_rewards'),
+    path('dashboard/analytics/loyalty/', analytics_views.dashboard_analytics_loyalty, name='dashboard_analytics_loyalty'),
+    path('dashboard/reports/', analytics_views.dashboard_reports, name='dashboard_reports'),
     
     # Dashboard Categories
     path('dashboard/categories/', views.dashboard_category_list, name='dashboard_category_list'),
@@ -48,6 +56,7 @@ urlpatterns = [
     # Dashboard Stamp Cards & Milestones
     path('dashboard/stamp-cards/', views.dashboard_stamp_cards, name='dashboard_stamp_cards'),
     path('dashboard/stamp-cards/create/', views.dashboard_stamp_card_create, name='dashboard_stamp_card_create'),
+    path('dashboard/stamp-cards/<int:pk>/', analytics_views.dashboard_stamp_card_detail, name='dashboard_stamp_card_detail'),
     path('dashboard/stamp-cards/<int:pk>/edit/', views.dashboard_stamp_card_edit, name='dashboard_stamp_card_edit'),
     path('dashboard/stamp-cards/<int:pk>/adjust/', views.dashboard_stamp_card_adjust, name='dashboard_stamp_card_adjust'),
     path('dashboard/stamp-cards/<int:pk>/delete/', views.dashboard_stamp_card_delete, name='dashboard_stamp_card_delete'),

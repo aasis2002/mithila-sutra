@@ -76,24 +76,34 @@ class SiteSettings(models.Model):
     )
 
     # Stamp Program Marketing Settings
+    stamp_program_active = models.BooleanField(
+        default=True,
+        help_text="Activate or deactivate the Privilege Stamp Card program"
+    )
     stamp_program_title = models.CharField(
         max_length=150,
-        default="Mithila Sutra Privilege Stamp Card",
+        default="MITHILA SUTRA PRIVILEGE STAMP CARD",
         help_text="Headline for the digital stamp card program"
     )
     stamp_program_subtitle = models.TextField(
-        default="Tradition rewarded. Collect digital stamps on every saree curation, artisanal candle order, and Google Review to unlock complimentary aroma candle tins, festive hampers, and lifetime VIP privileges.",
-        help_text="Program narrative on the stamp card page"
+        default="Every Purchase Brings You Closer to Something Special.",
+        help_text="Program tagline on the stamp card page"
+    )
+    stamp_qualifying_rules = models.TextField(
+        default="Collect 1 stamp per qualifying handcrafted saree or 3D candle purchase. Complete all 5 stamps to unlock your exclusive physical reward.",
+        blank=True,
+        help_text="Configurable qualifying purchase or activity rules"
     )
     stamp_instant_bonus_text = models.CharField(
         max_length=255,
-        default="Leave a 5-Star Google Review today & unlock your 1st stamp + रू 500 voucher!",
-        help_text="Highlight badge text for the Google review bonus"
+        default="Every Purchase Brings You Closer to Something Special.",
+        blank=True,
+        help_text="Optional secondary program highlight text"
     )
     stamp_google_review_url = models.URLField(
         blank=True,
         default="",
-        help_text="Direct link for customers to post a Google Review"
+        help_text="Optional voluntary feedback / Google Review invitation link (not tied to rewards)"
     )
 
     class Meta:
@@ -253,25 +263,22 @@ class Product(models.Model):
         """
         settings = SiteSettings.load()
         phone = settings.clean_whatsapp_number()
-        
-        # Absolute URL
+
         if request:
             product_url = request.build_absolute_uri(self.get_absolute_url())
         else:
             product_url = self.get_absolute_url()
-            
+
         currency = settings.currency_symbol
         price_str = f"{currency}{self.price:,.2f}" if self.price is not None else "Price on Request"
-        category_name = self.category.name if self.category else "Collection"
         sku_info = f" [SKU: {self.sku}]" if self.sku else ""
 
         message = (
             f"Hello {settings.site_name}! I am interested in {self.name}{sku_info} ({price_str}). "
             f"Please share more details, availability and pricing.\n\n"
-            f"Category: {category_name}\n"
             f"View piece: {product_url}"
         )
-        
+
         encoded_message = urllib.parse.quote(message)
         return f"https://wa.me/{phone}?text={encoded_message}"
 
@@ -402,7 +409,11 @@ class StampReward(models.Model):
     reward_value_npr = models.CharField(
         max_length=60,
         blank=True,
-        help_text="Gift value in NPR (e.g. 'रू 1,850 Gift' or '15% Lifetime VIP')"
+        help_text="Physical reward value (e.g. 'Handcrafted 3D Candle Gift Set')"
+    )
+    expiry_days = models.PositiveSmallIntegerField(
+        default=0,
+        help_text="Days after Stamp 5 unlock before reward expires (0 = no expiry)"
     )
     order = models.PositiveSmallIntegerField(default=0)
     is_active = models.BooleanField(default=True)
@@ -418,12 +429,13 @@ class StampReward(models.Model):
 
 class CustomerStampCard(models.Model):
     """
-    Individual digital stamp card for a customer, tracked by registered phone/WhatsApp number.
-    Admin can search customers, add/remove stamps, verify Google reviews, and manage reward claims.
+    Individual 5-Stamp Privilege Card for a Mithila Sutra patron.
+    Tracked by registered phone/WhatsApp number and unique Member ID.
     """
     STATUS_CHOICES = [
         ('active', 'Active Patron'),
-        ('completed', 'Completed 10-Stamp Cycle'),
+        ('completed', 'Grand Reward Unlocked (5/5)'),
+        ('redeemed', 'Reward Redeemed'),
         ('vip', 'Lifetime VIP Patron'),
         ('paused', 'Paused / Inactive'),
     ]
@@ -443,7 +455,7 @@ class CustomerStampCard(models.Model):
     email = models.EmailField(blank=True, null=True)
     current_stamps = models.PositiveSmallIntegerField(
         default=1,
-        help_text="Stamps collected on current card (0 to 10)"
+        help_text="Stamps collected on current 5-stamp card (0 to 5)"
     )
     total_stamps_accumulated = models.PositiveIntegerField(
         default=1,
@@ -451,18 +463,18 @@ class CustomerStampCard(models.Model):
     )
     cards_completed = models.PositiveSmallIntegerField(
         default=0,
-        help_text="Number of completed 10-stamp cycles"
+        help_text="Number of completed 5-stamp cycles"
     )
     google_review_verified = models.BooleanField(
         default=False,
-        help_text="Check if 5-Star Google Review was verified by staff"
+        help_text="Optional voluntary Google Review noted"
     )
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='active')
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='active', db_index=True)
     notes = models.TextField(
         blank=True,
-        help_text="Staff notes (e.g. Google review date, favorite saree or candle scents)"
+        help_text="Staff notes (e.g. preferred sarees or 3D candle scents)"
     )
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -471,7 +483,7 @@ class CustomerStampCard(models.Model):
         ordering = ['-updated_at']
 
     def __str__(self):
-        return f"{self.customer_name} ({self.phone_number}) — {self.current_stamps}/10 Stamps"
+        return f"{self.customer_name} ({self.phone_number}) — {self.current_stamps}/5 Stamps"
 
     def clean_phone(self):
         """Clean phone number of spaces, hyphens, and non-digits."""
@@ -480,18 +492,36 @@ class CustomerStampCard(models.Model):
     def save(self, *args, **kwargs):
         if not self.card_number:
             digits = self.clean_phone()
-            self.card_number = f"MS-{digits[-10:] if len(digits) >= 10 else digits or 'VIP'}"
-        # Auto-update status if 10 stamps reached
-        if self.current_stamps >= 10 and self.status == 'active':
-            self.status = 'vip'
+            base = f"MS-{digits[-10:] if len(digits) >= 10 else digits or 'VIP'}"
+            candidate = base
+            counter = 1
+            while CustomerStampCard.objects.filter(card_number=candidate).exclude(pk=self.pk).exists():
+                candidate = f"{base}-{counter}"
+                counter += 1
+            self.card_number = candidate
+        if self.current_stamps >= 5 and self.status == 'active':
+            self.status = 'completed'
         super().save(*args, **kwargs)
 
+    @property
+    def remaining_stamps(self):
+        return max(0, 5 - min(self.current_stamps, 5))
+
+    @property
+    def is_reward_unlocked(self):
+        return self.current_stamps >= 5
+
+    @property
+    def is_reward_redeemed(self):
+        return self.status == 'redeemed' or self.redemptions.filter(status='redeemed', cycle_number=max(1, self.cards_completed)).exists()
+
     def add_stamp(self, count=1, staff_note=None):
-        """Increment stamp count, update lifetime total, and handle cycle completion."""
-        self.current_stamps += count
+        """Increment stamp count up to 5 per cycle, update lifetime total, and handle completion."""
+        was_below_5 = self.current_stamps < 5
+        self.current_stamps = min(5, self.current_stamps + count)
         self.total_stamps_accumulated += count
-        if self.current_stamps >= 10:
-            self.status = 'vip'
+        if was_below_5 and self.current_stamps >= 5:
+            self.status = 'completed'
             self.cards_completed += 1
         if staff_note:
             self.notes = f"{staff_note}\n{self.notes}".strip()
@@ -503,25 +533,26 @@ class CustomerStampCard(models.Model):
             self.current_stamps -= count
             if self.total_stamps_accumulated >= count:
                 self.total_stamps_accumulated -= count
-            if self.current_stamps < 10 and self.status == 'vip':
+            if self.current_stamps < 5 and self.status in ('completed', 'vip'):
                 self.status = 'active'
             self.save()
 
     def get_progress_percent(self):
-        """Percentage progress toward 10 stamps (max 100%)."""
-        return min(int((self.current_stamps / 10) * 100), 100)
+        """Percentage progress toward 5 stamps (max 100%)."""
+        return min(int((self.current_stamps / 5) * 100), 100)
 
     def get_unlocked_rewards(self):
-        """List of StampReward milestones that this customer has unlocked."""
-        return StampReward.objects.filter(is_active=True, stamp_number__lte=self.current_stamps).order_by('stamp_number')
+        """Only Stamp 5 unlocks the physical reward."""
+        if self.current_stamps < 5:
+            return StampReward.objects.none()
+        return StampReward.objects.filter(is_active=True, stamp_number=5)
 
     def get_next_reward(self):
-        """The upcoming reward milestone."""
-        return StampReward.objects.filter(is_active=True, stamp_number__gt=self.current_stamps, is_milestone_reward=True).order_by('stamp_number').first()
+        """The upcoming milestone."""
+        return StampReward.objects.filter(is_active=True, stamp_number__gt=self.current_stamps).order_by('stamp_number').first()
 
     def get_whatsapp_share_url(self, request=None):
         """Generate a WhatsApp message link to notify customer of their live card status."""
-        settings = SiteSettings.load()
         clean_num = self.clean_phone()
         if not clean_num:
             return "#"
@@ -529,41 +560,220 @@ class CustomerStampCard(models.Model):
             f"Namaste {self.customer_name}! ✦\n"
             f"Your Mithila Sutra Privilege Stamp Card has been updated:\n\n"
             f"🎫 Member ID: {self.card_number}\n"
-            f"⭐ Active Stamps: {self.current_stamps}/10 Stamps\n"
+            f"⭐ Active Stamps: {self.current_stamps}/5 Stamps\n"
             f"🏆 Status: {self.get_status_display()}\n"
         )
         if self.current_stamps >= 5:
-            msg += "🎁 Unlocked: Complimentary Botanical Candle Tin!\n"
-        if self.current_stamps >= 10:
-            msg += "👑 Unlocked: 15% Lifetime VIP Atelier Discount + Bridal Hamper!\n"
-        
+            msg += "👑 Congratulations! You have completed all 5 stamps and unlocked your Grand Reward!\n"
+        else:
+            msg += f"✨ You're {self.remaining_stamps} out of 5 stamps away from completing your journey.\n"
+
         lookup_url = f"{request.build_absolute_uri(reverse('stamp_card')) if request else '/stamp-card/'}?phone={self.phone_number}"
         msg += f"\nView your live card online anytime:\n{lookup_url}\n\n"
-        msg += f"Mithila Sutra Atelier — Biratnagar-01, Morang"
+        msg += "Mithila Sutra Atelier"
         return f"https://wa.me/{clean_num}?text={urllib.parse.quote(msg)}"
 
 
 class StampRedemption(models.Model):
     """
-    Log of reward redemptions by a customer.
+    Log of Stamp 5 reward redemptions with unique reference & duplicate prevention.
     """
+    REDEMPTION_STATUS_CHOICES = [
+        ('unlocked', 'Available for Redemption'),
+        ('redeemed', 'Redeemed'),
+        ('expired', 'Expired'),
+    ]
+
     card = models.ForeignKey(CustomerStampCard, on_delete=models.CASCADE, related_name='redemptions')
     reward = models.ForeignKey(StampReward, on_delete=models.CASCADE, related_name='redemptions')
+    redemption_code = models.CharField(max_length=40, unique=True, blank=True)
+    cycle_number = models.PositiveSmallIntegerField(default=1)
+    status = models.CharField(max_length=20, choices=REDEMPTION_STATUS_CHOICES, default='redeemed', db_index=True)
+    redeemed_by = models.ForeignKey(
+        'auth.User',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='processed_redemptions'
+    )
     redeemed_at = models.DateTimeField(auto_now_add=True)
     is_delivered = models.BooleanField(
         default=True,
-        help_text="Check if the reward item/voucher has been handed over or dispatched with parcel"
+        help_text="Check if the physical reward item has been handed over or dispatched"
     )
     notes = models.CharField(
         max_length=255,
         blank=True,
-        help_text="Dispatch tracking, courier note, or invoice reference"
+        help_text="Dispatch tracking, courier note, or handover reference"
     )
 
     class Meta:
         verbose_name = "Stamp Reward Redemption"
         verbose_name_plural = "Stamp Reward Redemptions"
         ordering = ['-redeemed_at']
+        unique_together = [('card', 'reward', 'cycle_number')]
+
+    def save(self, *args, **kwargs):
+        if not self.redemption_code:
+            import uuid
+            self.redemption_code = f"MS-RWD-{uuid.uuid4().hex[:8].upper()}"
+        super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.card.customer_name} redeemed {self.reward.title} on {self.redeemed_at.strftime('%Y-%m-%d')}"
+        return f"{self.redemption_code}: {self.card.customer_name} — {self.reward.title}"
+
+
+class StampAuditLog(models.Model):
+    """
+    Immutable audit log for every stamp issuance, correction, or redemption.
+    Prevents duplicate issuance for the same qualifying transaction reference.
+    """
+    ACTION_CHOICES = [
+        ('create', 'Member Enrolled'),
+        ('issue', 'Stamp Issued'),
+        ('correct', 'Authorized Correction'),
+        ('redeem', 'Reward Redeemed'),
+    ]
+
+    card = models.ForeignKey(CustomerStampCard, on_delete=models.CASCADE, related_name='audit_logs')
+    action = models.CharField(max_length=20, choices=ACTION_CHOICES, db_index=True)
+    stamps_delta = models.SmallIntegerField(default=0)
+    stamps_after = models.PositiveSmallIntegerField(default=0)
+    reason = models.CharField(max_length=255)
+    transaction_ref = models.CharField(
+        max_length=80,
+        blank=True,
+        db_index=True,
+        help_text="Optional invoice/order reference to prevent duplicate stamp issuance"
+    )
+    staff_user = models.ForeignKey(
+        'auth.User',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='stamp_audit_logs'
+    )
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        verbose_name = "Stamp Audit Log"
+        verbose_name_plural = "Stamp Audit Logs"
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.card.card_number} | {self.get_action_display()} ({self.stamps_delta:+d}) by {self.staff_user}"
+
+
+# ==============================================================================
+# BUSINESS INTELLIGENCE & ANALYTICS MODELS
+# ==============================================================================
+
+class PageViewEvent(models.Model):
+    """
+    Privacy-conscious website traffic and product view analytics.
+    Uses anonymous session/cookie visitor_id without storing raw IP addresses.
+    """
+    DEVICE_CHOICES = [
+        ('mobile', 'Mobile'),
+        ('tablet', 'Tablet'),
+        ('desktop', 'Desktop'),
+    ]
+
+    visitor_id = models.CharField(max_length=64, db_index=True)
+    is_returning = models.BooleanField(default=False, db_index=True)
+    path = models.CharField(max_length=255, db_index=True)
+    page_title = models.CharField(max_length=120, blank=True)
+    referrer = models.CharField(max_length=255, blank=True)
+    traffic_source = models.CharField(max_length=50, default='Direct', db_index=True)
+    utm_campaign = models.CharField(max_length=100, blank=True, db_index=True)
+    device_type = models.CharField(max_length=20, choices=DEVICE_CHOICES, default='desktop', db_index=True)
+    country = models.CharField(max_length=64, default='Nepal', db_index=True)
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='view_events'
+    )
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        verbose_name = "Page View Event"
+        verbose_name_plural = "Page View Events"
+        ordering = ['-created_at']
+        indexes = [
+            models.Index(fields=['created_at', 'traffic_source']),
+            models.Index(fields=['created_at', 'device_type']),
+            models.Index(fields=['product', 'created_at']),
+        ]
+
+    def __str__(self):
+        return f"{self.path} ({self.device_type}) at {self.created_at:%Y-%m-%d %H:%M}"
+
+
+class WhatsAppEnquiry(models.Model):
+    """
+    Tracks WhatsApp enquiry clicks (with unique event_uid deduplication)
+    and lets the business owner manage enquiry status, notes, and follow-ups.
+    """
+    STATUS_CHOICES = [
+        ('new', 'New Enquiry'),
+        ('contacted', 'Contacted'),
+        ('interested', 'Interested'),
+        ('follow_up', 'Follow-up Required'),
+        ('confirmed', 'Confirmed Order'),
+        ('completed', 'Completed'),
+        ('cancelled', 'Cancelled'),
+    ]
+
+    SOURCE_CHOICES = [
+        ('hero', 'Homepage Hero'),
+        ('product_card', 'Product Card'),
+        ('product_detail', 'Product Detail'),
+        ('collections', 'Collections'),
+        ('contact', 'Contact Page'),
+        ('floating_button', 'Floating Button'),
+        ('stamp_card', 'Stamp Card'),
+        ('navbar', 'Navigation Bar'),
+        ('manual', 'Manual Entry'),
+    ]
+
+    reference = models.CharField(max_length=32, unique=True, blank=True)
+    event_uid = models.CharField(max_length=64, unique=True, null=True, blank=True)
+    visitor_id = models.CharField(max_length=64, blank=True, db_index=True)
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='whatsapp_enquiries'
+    )
+    source = models.CharField(max_length=30, choices=SOURCE_CHOICES, default='product_card', db_index=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='new', db_index=True)
+    customer_name = models.CharField(max_length=120, blank=True, help_text="Optional: only if voluntarily provided")
+    customer_phone = models.CharField(max_length=30, blank=True, help_text="Optional: only if voluntarily provided")
+    notes = models.TextField(blank=True)
+    follow_up_date = models.DateField(null=True, blank=True, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "WhatsApp Enquiry"
+        verbose_name_plural = "WhatsApp Enquiries"
+        ordering = ['-created_at']
+        indexes = [
+            models.Index(fields=['status', 'created_at']),
+            models.Index(fields=['source', 'created_at']),
+        ]
+
+    def save(self, *args, **kwargs):
+        if not self.reference:
+            import uuid
+            from django.utils import timezone
+            date_part = timezone.now().strftime('%y%m%d')
+            self.reference = f"WA-{date_part}-{uuid.uuid4().hex[:5].upper()}"
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        prod = self.product.name if self.product else self.get_source_display()
+        return f"{self.reference} — {prod} ({self.get_status_display()})"

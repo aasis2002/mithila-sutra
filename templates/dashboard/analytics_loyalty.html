@@ -1,0 +1,60 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Loyalty Analytics — Mithila Sutra{% endblock %}
+{% block page_title %}Privilege Stamp Card Loyalty Analytics{% endblock %}
+
+{% block dashboard_content %}
+<div class="space-y-8">
+
+  <!-- 10 Loyalty KPIs -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">Enrolled Members</span><div class="text-2xl font-serif font-bold mt-1">{{ total_members }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">Active Members</span><div class="text-2xl font-serif font-bold mt-1">{{ active_members }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">Completed 5 Stamps</span><div class="text-2xl font-serif font-bold text-[#C6A15B] mt-1">{{ completed_5 }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">Rewards Available</span><div class="text-2xl font-serif font-bold text-amber-600 mt-1">{{ rewards_available }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">Rewards Redeemed</span><div class="text-2xl font-serif font-bold text-emerald-700 mt-1">{{ rewards_redeemed }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">1 Stamp</span><div class="text-2xl font-serif font-bold mt-1">{{ stamp_counts.1 }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">2 Stamps</span><div class="text-2xl font-serif font-bold mt-1">{{ stamp_counts.2 }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">3 Stamps</span><div class="text-2xl font-serif font-bold mt-1">{{ stamp_counts.3 }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">4 Stamps</span><div class="text-2xl font-serif font-bold mt-1">{{ stamp_counts.4 }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">Completion Rate</span><div class="text-2xl font-serif font-bold text-[#651B32] mt-1">{{ completion_rate }}%</div></div>
+  </div>
+
+  <!-- Charts -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white p-6 rounded-3xl border border-[#EADCCB]">
+      <h3 class="font-serif text-lg font-bold mb-4">Stamp Progression (1 to 5 Stamps)</h3>
+      <div class="h-64"><canvas id="stampProgressChart"></canvas></div>
+    </div>
+    <div class="bg-white p-6 rounded-3xl border border-[#EADCCB]">
+      <h3 class="font-serif text-lg font-bold mb-4">Membership Growth &amp; Redemption</h3>
+      <div class="h-64"><canvas id="memberGrowthChart"></canvas></div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof Chart === 'undefined') return;
+  new Chart(document.getElementById('stampProgressChart'), {
+    type: 'bar',
+    data: {
+      labels: ['1 Stamp', '2 Stamps', '3 Stamps', '4 Stamps', '5 Stamps'],
+      datasets: [{ label: 'Members', data: {{ stamp_dist_json|safe }}, backgroundColor: ['#EADCCB', '#D7B673', '#C6A15B', '#7D2340', '#651B32'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+  new Chart(document.getElementById('memberGrowthChart'), {
+    type: 'line',
+    data: {
+      labels: {{ growth_labels_json|safe }},
+      datasets: [{ label: 'New Members Enrolled', data: {{ growth_counts_json|safe }}, borderColor: '#651B32', backgroundColor: 'rgba(101,27,50,0.1)', fill: true, tension: 0.35 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+});
+</script>
+{% endblock %}

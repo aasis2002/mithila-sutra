@@ -4,13 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}Mithila Sutra — Executive Atelier Control{% endblock %}</title>
+  <title>{% block title %}Mithila Sutra — Business Intelligence &amp; Loyalty Portal{% endblock %}</title>
 
-  <!-- Google Fonts & Tailwind CSS CDN -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -18,16 +17,13 @@
         extend: {
           colors: {
             brand: {
-              midnight: '#080706',
-              obsidian: '#1C1612',
-              espresso: '#30251D',
-              surface: '#241B15',
-              borderDark: '#443428',
-              gold: '#D4AF37',
-              goldHover: '#F4D27A',
-              goldDark: '#8F6E20',
-              ivory: '#F8F1E5',
-              burgundy: '#641E2B',
+              burgundy: '#651B32',
+              burgundyDark: '#4A1224',
+              gold: '#C6A15B',
+              goldLight: '#E5C88A',
+              ivory: '#FFF9F0',
+              beige: '#EADCCB',
+              charcoal: '#252020',
             }
           },
           fontFamily: {
@@ -38,162 +34,159 @@
       }
     }
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="{% static 'css/styles.css' %}">
   {% block extra_head %}{% endblock %}
 </head>
-<body class="bg-[#F8F1E5]/40 text-slate-900 font-sans antialiased flex min-h-screen">
+<body class="bg-[#FFF9F0] text-[#252020] font-sans antialiased flex min-h-screen">
 
   <!-- Mobile Sidebar Backdrop -->
   <div id="dash-sidebar-backdrop" class="fixed inset-0 bg-black/70 z-30 hidden md:hidden"></div>
 
-  <!-- Left Sidebar Navigation (Obsidian & Royal Gold Theme) -->
-  <aside id="dash-sidebar" class="w-68 bg-[#080706] text-[#F8F1E5] flex flex-col justify-between fixed md:static inset-y-0 left-0 z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-in-out border-r border-[#30251D]">
+  <!-- Left Sidebar Navigation (Luxury Burgundy & Champagne Gold) -->
+  <aside id="dash-sidebar" class="w-72 bg-[#651B32] text-[#FFF9F0] flex flex-col justify-between fixed md:static inset-y-0 left-0 z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-in-out border-r border-[#C6A15B]/30 shrink-0">
     <div>
-      <!-- Brand Logo in Sidebar -->
-      <div class="h-24 flex items-center px-6 border-b border-[#30251D] bg-[#080706]">
-        <a href="{% url 'dashboard_home' %}" class="flex items-center gap-3.5 group">
-          <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-[#D4AF37] shadow-[0_0_14px_rgba(212,175,55,0.4)] shrink-0 bg-[#080706]">
+      <!-- Brand Logo -->
+      <div class="h-20 flex items-center px-6 border-b border-[#C6A15B]/25 bg-[#4A1224]">
+        <a href="{% url 'dashboard_home' %}" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-full overflow-hidden border-2 border-[#C6A15B] shrink-0 bg-[#252020]">
             <img src="{% static 'images/mithila_sutra_logo.jpg' %}" alt="Mithila Sutra" class="w-full h-full object-cover">
           </div>
           <div>
-            <span class="font-serif font-extrabold text-lg text-white tracking-tight group-hover:text-[#F4D27A] transition-colors leading-none block">Mithila Sutra</span>
-            <span class="text-[9px] uppercase tracking-[0.24em] text-[#D4AF37] font-bold block mt-1">Executive Atelier</span>
+            <span class="font-serif font-bold text-lg text-[#FFF9F0] group-hover:text-[#E5C88A] transition-colors leading-none block">Mithila Sutra</span>
+            <span class="text-[9px] uppercase tracking-[0.22em] text-[#C6A15B] font-bold block mt-1">BI &amp; Loyalty Suite</span>
           </div>
         </a>
       </div>
 
-      <!-- Navigation Links -->
-      <nav class="p-4 space-y-1.5 text-sm font-medium">
-        <a href="{% url 'dashboard_home' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'overview' %}bg-[#1C1612] text-[#F4D27A] font-semibold shadow-xs border border-[#D4AF37]/40{% else %}text-[#BAA99B] hover:text-white hover:bg-[#1C1612]/60{% endif %}">
-          <svg class="w-5 h-5 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-          <span>Overview</span>
+      <!-- 11-Section Unified Navigation -->
+      <nav class="p-3.5 space-y-1 text-xs font-medium overflow-y-auto max-h-[calc(100vh-170px)]">
+        <a href="{% url 'dashboard_home' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'overview' %}bg-[#4A1224] text-[#E5C88A] font-bold border border-[#C6A15B]/50{% else %}text-[#EADCCB] hover:text-white hover:bg-[#4A1224]/60{% endif %}">
+          <span>1. Overview</span>
         </a>
 
-        <a href="{% url 'dashboard_product_list' %}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'products' %}bg-[#1C1612] text-[#F4D27A] font-semibold shadow-xs border border-[#D4AF37]/40{% else %}text-[#BAA99B] hover:text-white hover:bg-[#1C1612]/60{% endif %}">
-          <div class="flex items-center gap-3">
-            <svg class="w-5 h-5 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-            <span>Products</span>
-          </div>
-          <span class="text-[10px] bg-[#30251D] text-[#F4D27A] font-bold px-2 py-0.5 rounded-md border border-[#D4AF37]/30">Manage</span>
+        <a href="{% url 'dashboard_analytics_traffic' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'traffic' %}bg-[#4A1224] text-[#E5C88A] font-bold border border-[#C6A15B]/50{% else %}text-[#EADCCB] hover:text-white hover:bg-[#4A1224]/60{% endif %}">
+          <span>2. Website Analytics</span>
         </a>
 
-        <a href="{% url 'dashboard_category_list' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'categories' %}bg-[#1C1612] text-[#F4D27A] font-semibold shadow-xs border border-[#D4AF37]/40{% else %}text-[#BAA99B] hover:text-white hover:bg-[#1C1612]/60{% endif %}">
-          <svg class="w-5 h-5 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        <a href="{% url 'dashboard_analytics_products' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'product_analytics' %}bg-[#4A1224] text-[#E5C88A] font-bold border border-[#C6A15B]/50{% else %}text-[#EADCCB] hover:text-white hover:bg-[#4A1224]/60{% endif %}">
+          <span>3. Product Performance</span>
+        </a>
+
+        <a href="{% url 'dashboard_whatsapp_enquiries' %}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'whatsapp_enquiries' %}bg-[#4A1224] text-[#E5C88A] font-bold border border-[#C6A15B]/50{% else %}text-[#EADCCB] hover:text-white hover:bg-[#4A1224]/60{% endif %}">
+          <span>4. WhatsApp Enquiries</span>
+        </a>
+
+        <div class="pt-2 pb-1 px-3.5 text-[10px] uppercase tracking-[0.2em] text-[#C6A15B]/80 font-bold">Loyalty &amp; CRM</div>
+
+        <a href="{% url 'dashboard_stamp_cards' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'stamp_cards' %}bg-[#4A1224] text-[#E5C88A] font-bold border border-[#C6A15B]/50{% else %}text-[#EADCCB] hover:text-white hover:bg-[#4A1224]/60{% endif %}">
+          <span>5. Customer Management</span>
+        </a>
+
+        <a href="{% url 'dashboard_stamp_cards' %}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'stamp_privilege' %}bg-[#4A1224] text-[#E5C88A] font-bold border border-[#C6A15B]/50{% else %}text-[#EADCCB] hover:text-white hover:bg-[#4A1224]/60{% endif %}">
+          <span>6. Privilege Stamp Card</span>
+          <span class="text-[9px] bg-[#C6A15B] text-[#252020] font-bold px-1.5 py-0.5 rounded">5★</span>
+        </a>
+
+        <a href="{% url 'dashboard_stamp_rewards' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'stamp_rewards' %}bg-[#4A1224] text-[#E5C88A] font-bold border border-[#C6A15B]/50{% else %}text-[#EADCCB] hover:text-white hover:bg-[#4A1224]/60{% endif %}">
+          <span>7. Stamp Milestones</span>
+        </a>
+
+        <a href="{% url 'dashboard_rewards' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'rewards' %}bg-[#4A1224] text-[#E5C88A] font-bold border border-[#C6A15B]/50{% else %}text-[#EADCCB] hover:text-white hover:bg-[#4A1224]/60{% endif %}">
+          <span>8. Reward Management</span>
+        </a>
+
+        <a href="{% url 'dashboard_analytics_loyalty' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'loyalty_analytics' %}bg-[#4A1224] text-[#E5C88A] font-bold border border-[#C6A15B]/50{% else %}text-[#EADCCB] hover:text-white hover:bg-[#4A1224]/60{% endif %}">
+          <span>9. Loyalty Analytics</span>
+        </a>
+
+        <div class="pt-2 pb-1 px-3.5 text-[10px] uppercase tracking-[0.2em] text-[#C6A15B]/80 font-bold">Operations</div>
+
+        <a href="{% url 'dashboard_reports' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'reports' %}bg-[#4A1224] text-[#E5C88A] font-bold border border-[#C6A15B]/50{% else %}text-[#EADCCB] hover:text-white hover:bg-[#4A1224]/60{% endif %}">
+          <span>10. Reports</span>
+        </a>
+
+        <a href="{% url 'dashboard_settings' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'settings' %}bg-[#4A1224] text-[#E5C88A] font-bold border border-[#C6A15B]/50{% else %}text-[#EADCCB] hover:text-white hover:bg-[#4A1224]/60{% endif %}">
+          <span>11. Settings</span>
+        </a>
+
+        <div class="pt-2 pb-1 px-3.5 text-[10px] uppercase tracking-[0.2em] text-[#C6A15B]/80 font-bold">Catalog Admin</div>
+        <a href="{% url 'dashboard_product_list' %}" class="flex items-center justify-between px-3.5 py-2 rounded-xl transition-colors {% if active_tab == 'products' %}bg-[#4A1224] text-[#E5C88A] font-bold{% else %}text-[#EADCCB]/85 hover:text-white hover:bg-[#4A1224]/60{% endif %}">
+          <span>Products &amp; New Arrivals</span>
+        </a>
+        <a href="{% url 'dashboard_category_list' %}" class="flex items-center justify-between px-3.5 py-2 rounded-xl transition-colors {% if active_tab == 'categories' %}bg-[#4A1224] text-[#E5C88A] font-bold{% else %}text-[#EADCCB]/85 hover:text-white hover:bg-[#4A1224]/60{% endif %}">
           <span>Collections</span>
         </a>
-
-        <!-- Stamp Cards Navigation -->
-        <a href="{% url 'dashboard_stamp_cards' %}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'stamp_cards' %}bg-[#1C1612] text-[#F4D27A] font-semibold shadow-xs border border-[#D4AF37]/40{% else %}text-[#BAA99B] hover:text-white hover:bg-[#1C1612]/60{% endif %}">
-          <div class="flex items-center gap-3">
-            <svg class="w-5 h-5 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
-            <span>Patron Stamp Cards</span>
-          </div>
-          <span class="text-[9px] bg-[#D4AF37]/20 text-[#F4D27A] font-bold px-1.5 py-0.5 rounded-md border border-[#D4AF37]/30">VIP</span>
-        </a>
-
-        <!-- Milestone Rewards Management -->
-        <a href="{% url 'dashboard_stamp_rewards' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'stamp_rewards' %}bg-[#1C1612] text-[#F4D27A] font-semibold shadow-xs border border-[#D4AF37]/40{% else %}text-[#BAA99B] hover:text-white hover:bg-[#1C1612]/60{% endif %}">
-          <svg class="w-5 h-5 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
-          <span>Rewards &amp; Milestones</span>
-        </a>
-
-        <a href="{% url 'dashboard_inquiries_list' %}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'inquiries' %}bg-[#1C1612] text-[#F4D27A] font-semibold shadow-xs border border-[#D4AF37]/40{% else %}text-[#BAA99B] hover:text-white hover:bg-[#1C1612]/60{% endif %}">
-          <div class="flex items-center gap-3">
-            <svg class="w-5 h-5 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-            <span>Inquiries</span>
-          </div>
+        <a href="{% url 'dashboard_inquiries_list' %}" class="flex items-center justify-between px-3.5 py-2 rounded-xl transition-colors {% if active_tab == 'inquiries' %}bg-[#4A1224] text-[#E5C88A] font-bold{% else %}text-[#EADCCB]/85 hover:text-white hover:bg-[#4A1224]/60{% endif %}">
+          <span>Contact Form Messages</span>
           {% if unread_inquiries %}
-            <span class="text-xs bg-[#D4AF37] text-[#080706] font-bold px-2 py-0.5 rounded-full">{{ unread_inquiries }}</span>
+            <span class="text-[10px] bg-[#C6A15B] text-[#252020] font-bold px-2 py-0.5 rounded-full">{{ unread_inquiries }}</span>
           {% endif %}
-        </a>
-
-        <a href="{% url 'dashboard_settings' %}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {% if active_tab == 'settings' %}bg-[#1C1612] text-[#F4D27A] font-semibold shadow-xs border border-[#D4AF37]/40{% else %}text-[#BAA99B] hover:text-white hover:bg-[#1C1612]/60{% endif %}">
-          <svg class="w-5 h-5 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg>
-          <span>Brand &amp; Site Settings</span>
         </a>
       </nav>
     </div>
 
     <!-- Sidebar Footer Actions -->
-    <div class="p-4 border-t border-[#30251D] space-y-2 bg-[#080706]">
-      <a href="{% url 'home' %}" target="_blank" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[#F8F1E5] bg-[#1C1612] hover:bg-[#30251D] hover:text-[#F4D27A] transition-colors border border-[#443428] hover:border-[#D4AF37]/50 shadow-xs">
-        <span class="flex items-center gap-2">
-          <span>🌐</span>
-          <span>View Live Storefront</span>
-        </span>
-        <svg class="w-3.5 h-3.5 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+    <div class="p-4 border-t border-[#C6A15B]/25 space-y-2 bg-[#4A1224]">
+      <a href="{% url 'home' %}" target="_blank" class="flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-semibold text-[#FFF9F0] bg-[#651B32] hover:bg-[#7D2340] border border-[#C6A15B]/40 transition-colors">
+        <span>View Live Showcase</span>
+        <span>&nearr;</span>
       </a>
-
-      <a href="{% url 'dashboard_logout' %}" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:text-rose-300 hover:bg-[#1C1612] transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-        <span>Sign Out</span>
+      <a href="{% url 'dashboard_logout' %}" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#EADCCB] hover:text-white transition-colors">
+        <span>Sign Out ({{ user.username }})</span>
       </a>
     </div>
   </aside>
 
   <!-- Main Dashboard Content Column -->
   <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
-    
-    <!-- Topbar -->
-    <header class="h-24 bg-white border-b border-[#E8DCCF] px-4 sm:px-8 flex items-center justify-between sticky top-0 z-20 shadow-xs">
+    <header class="h-20 bg-white border-b border-[#EADCCB] px-4 sm:px-8 flex items-center justify-between sticky top-0 z-20 shadow-xs">
       <div class="flex items-center gap-4">
-        <!-- Mobile Sidebar Toggle -->
-        <button id="dash-sidebar-toggle" type="button" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+        <button id="dash-sidebar-toggle" type="button" class="md:hidden p-2 rounded-lg text-[#651B32] hover:bg-[#FFF9F0]">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <div>
-          <h1 class="font-serif text-xl sm:text-2xl font-bold text-[#080706] truncate">
-            {% block page_title %}Atelier Dashboard Overview{% endblock %}
+          <h1 class="font-serif text-xl sm:text-2xl font-bold text-[#252020] truncate">
+            {% block page_title %}Executive Overview{% endblock %}
           </h1>
-          <span class="text-[11px] text-[#6E5C50] hidden sm:block">Biratnagar-01 Atelier Management System</span>
+          <span class="text-[11px] text-[#252020]/60 hidden sm:block">Mithila Sutra Business Intelligence &amp; Privilege Loyalty</span>
         </div>
       </div>
 
       <div class="flex items-center gap-3">
-        <a href="{% url 'dashboard_product_create' %}" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#080706] hover:bg-[#1C1612] text-[#F4D27A] border border-[#D4AF37]/50 text-xs font-bold tracking-wide transition-colors shadow-xs">
-          <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-          <span class="hidden sm:inline">Add Product / Candle</span>
+        <a href="{% url 'dashboard_stamp_card_create' %}" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFF9F0] hover:bg-[#EADCCB]/60 text-[#651B32] border border-[#C6A15B]/50 text-xs font-bold transition-colors">
+          <span>+ Enroll Member</span>
         </a>
-
-        <!-- User Badge -->
-        <div class="flex items-center gap-2.5 pl-3 border-l border-[#E8DCCF] text-xs">
-          <div class="w-9 h-9 rounded-full bg-[#080706] text-[#F4D27A] border border-[#D4AF37]/60 flex items-center justify-center font-bold">
-            {{ user.username|slice:":1"|upper }}
-          </div>
-          <div class="hidden sm:flex flex-col">
-            <span class="font-bold text-[#080706] leading-none">{{ user.username }}</span>
-            <span class="text-[10px] text-[#D4AF37] font-semibold mt-0.5">Admin &bull; Staff</span>
-          </div>
-        </div>
+        <a href="{% url 'dashboard_product_create' %}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#651B32] hover:bg-[#7D2340] text-[#FFF9F0] border border-[#C6A15B]/60 text-xs font-bold transition-colors">
+          <span>+ Add Piece</span>
+        </a>
       </div>
     </header>
 
-    <!-- Flash Messages -->
     {% include 'components/messages.html' %}
 
-    <!-- Body Content Area -->
     <main class="p-4 sm:p-8 flex-1">
       {% block dashboard_content %}{% endblock %}
     </main>
   </div>
 
-  <!-- Mobile Drawer Toggle Script -->
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var toggle = document.getElementById('dash-sidebar-toggle');
-      var sidebar = document.getElementById('dash-sidebar');
-      var backdrop = document.getElementById('dash-sidebar-backdrop');
-      if (toggle && sidebar && backdrop) {
-        toggle.addEventListener('click', function () {
-          sidebar.classList.toggle('-translate-x-full');
-          backdrop.classList.toggle('hidden');
-        });
-        backdrop.addEventListener('click', function () {
+    const sidebar = document.getElementById('dash-sidebar');
+    const backdrop = document.getElementById('dash-sidebar-backdrop');
+    const toggleBtn = document.getElementById('dash-sidebar-toggle');
+    if (toggleBtn && sidebar) {
+      toggleBtn.addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        if (backdrop) backdrop.classList.remove('hidden');
+      });
+      if (backdrop) {
+        backdrop.addEventListener('click', () => {
           sidebar.classList.add('-translate-x-full');
           backdrop.classList.add('hidden');
         });
       }
-    });
+    }
   </script>
+  {% block extra_scripts %}{% endblock %}
 </body>
 </html>

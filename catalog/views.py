@@ -14,7 +14,7 @@ from django.views.generic import TemplateView, ListView, DetailView
 
 from .models import (
     Category, Product, ProductImage, SiteSettings, ContactInquiry,
-    StampReward, CustomerStampCard, StampRedemption
+    StampReward, CustomerStampCard, StampRedemption, StampAuditLog
 )
 from .forms import (
     CategoryForm, ProductForm, SiteSettingsForm, ContactInquiryForm,
@@ -347,16 +347,16 @@ class StampCardView(TemplateView):
         import urllib.parse
         encoded_addr = urllib.parse.quote(settings.address)
         context['settings_obj'] = settings
-        
-        # All active rewards in database, ordered by stamp_number
-        rewards = StampReward.objects.filter(is_active=True).order_by('stamp_number', 'order')
+
+        # Five-Stamp Journey milestones (1 to 5)
+        rewards = StampReward.objects.filter(is_active=True, stamp_number__lte=5).order_by('stamp_number', 'order')
         context['rewards'] = rewards
-        
-        # Links
-        context['google_maps_search_url'] = f"https://www.google.com/maps/search/?api=1&query={encoded_addr}"
+        context['final_reward'] = rewards.filter(stamp_number=5).first()
+
+        # Voluntary feedback invitation (never tied to rewards)
         context['google_review_url'] = settings.stamp_google_review_url or f"https://www.google.com/maps/search/?api=1&query={encoded_addr}+Mithila+Sutra"
-        
-        # Customer Live Card Lookup
+
+        # Customer Live Card Lookup by Membership ID or Phone
         phone_query = self.request.GET.get('phone', '').strip()
         context['lookup_form'] = CustomerLookupForm(initial={'phone': phone_query} if phone_query else None)
         context['searched_phone'] = phone_query
@@ -364,27 +364,30 @@ class StampCardView(TemplateView):
         customer_card = None
         if phone_query:
             digits = "".join(c for c in phone_query if c.isdigit())
+            lookup_q = Q(card_number__iexact=phone_query)
             if digits:
-                customer_card = CustomerStampCard.objects.filter(
-                    Q(phone_number__icontains=digits) | Q(card_number__icontains=digits)
+                lookup_q |= Q(phone_number__icontains=digits) | Q(card_number__icontains=digits)
+            customer_card = CustomerStampCard.objects.filter(lookup_q).first()
+            if customer_card:
+                context['customer_card'] = customer_card
+                context['card_found'] = True
+                context['next_milestone'] = customer_card.get_next_reward()
+                context['latest_redemption'] = customer_card.redemptions.filter(
+                    cycle_number=max(1, customer_card.cards_completed)
                 ).first()
-                if customer_card:
-                    context['customer_card'] = customer_card
-                    context['card_found'] = True
-                    wa_claim_text = (
-                        f"Hello {settings.site_name} Concierge! ✦\n"
-                        f"I am checking my Privilege Stamp Card.\n"
-                        f"Name: {customer_card.customer_name}\n"
-                        f"Member ID: {customer_card.card_number}\n"
-                        f"Current Stamps: {customer_card.current_stamps}/10 Stamps\n"
-                        f"I would like to verify my review/order and claim my reward!"
-                    )
-                    context['stamp_claim_whatsapp_url'] = f"https://wa.me/{clean_num}?text={urllib.parse.quote(wa_claim_text)}"
-                else:
-                    context['card_not_found'] = True
-        
+                wa_claim_text = (
+                    f"Hello {settings.site_name} Concierge! ✦\n"
+                    f"I am checking my Privilege Stamp Card.\n"
+                    f"Name: {customer_card.customer_name}\n"
+                    f"Member ID: {customer_card.card_number}\n"
+                    f"Progress: {min(customer_card.current_stamps, 5)}/5 Stamps"
+                )
+                context['stamp_claim_whatsapp_url'] = f"https://wa.me/{clean_num}?text={urllib.parse.quote(wa_claim_text)}"
+            else:
+                context['card_not_found'] = True
+
         if not customer_card:
-            default_wa_text = f"Hello {settings.site_name} Concierge, I submitted a 5-Star Google Review / purchase! Here is my screenshot/receipt to claim my Digital Stamp Card reward."
+            default_wa_text = f"Hello {settings.site_name}! I would like to register for the Mithila Sutra Privilege Stamp Card."
             context['stamp_claim_whatsapp_url'] = f"https://wa.me/{clean_num}?text={urllib.parse.quote(default_wa_text)}"
 
         return context
@@ -985,11 +988,31 @@ def dashboard_stamp_card_adjust(request, pk):
     note = request.POST.get('note', '').strip()
 
     if action == 'increment':
-        card.add_stamp(1, staff_note=note or "Added +1 stamp via dashboard action.")
-        messages.success(request, f"★ Added 1 stamp to {card.customer_name}! Current total: {card.current_stamps}/10.")
+        from django.db import transaction
+        with transaction.atomic():
+            card.add_stamp(1, staff_note=note or f"Added +1 stamp by {request.user.username}.")
+            StampAuditLog.objects.create(
+                card=card,
+                action='issue',
+                stamps_delta=1,
+                stamps_after=card.current_stamps,
+                reason=note or "Quick stamp issuance from Customer Management",
+                staff_user=request.user,
+            )
+        messages.success(request, f"★ Added 1 stamp to {card.customer_name}! Current total: {card.current_stamps}/5.")
     elif action == 'decrement':
-        card.remove_stamp(1)
-        messages.info(request, f"Subtracted 1 stamp from {card.customer_name}. Current total: {card.current_stamps}/10.")
+        from django.db import transaction
+        with transaction.atomic():
+            card.remove_stamp(1)
+            StampAuditLog.objects.create(
+                card=card,
+                action='correct',
+                stamps_delta=-1,
+                stamps_after=card.current_stamps,
+                reason=note or "Quick stamp correction from Customer Management",
+                staff_user=request.user,
+            )
+        messages.info(request, f"Subtracted 1 stamp from {card.customer_name}. Current total: {card.current_stamps}/5.")
 
     # Redirect back to referring page or cards list
     next_url = request.POST.get('next') or request.META.get('HTTP_REFERER') or reverse('dashboard_stamp_cards')

@@ -1,0 +1,124 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Website Analytics — Mithila Sutra{% endblock %}
+{% block page_title %}Website Traffic Analytics{% endblock %}
+
+{% block dashboard_content %}
+<div class="space-y-8">
+
+  <!-- Date Filter -->
+  <form method="GET" class="bg-white p-4 rounded-2xl border border-[#EADCCB] flex flex-wrap items-center justify-between gap-3 shadow-xs">
+    <div class="flex flex-wrap items-center gap-2">
+      <a href="?period=daily" class="px-3.5 py-1.5 rounded-xl text-xs font-bold {% if dr.period == 'daily' %}bg-[#651B32] text-[#FFF9F0]{% else %}bg-[#FFF9F0] border border-[#EADCCB]{% endif %}">Today</a>
+      <a href="?period=weekly" class="px-3.5 py-1.5 rounded-xl text-xs font-bold {% if dr.period == 'weekly' %}bg-[#651B32] text-[#FFF9F0]{% else %}bg-[#FFF9F0] border border-[#EADCCB]{% endif %}">7 Days</a>
+      <a href="?period=monthly" class="px-3.5 py-1.5 rounded-xl text-xs font-bold {% if dr.period == 'monthly' %}bg-[#651B32] text-[#FFF9F0]{% else %}bg-[#FFF9F0] border border-[#EADCCB]{% endif %}">30 Days</a>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <input type="hidden" name="period" value="custom">
+      <input type="date" name="start_date" value="{{ dr.start_date }}" class="px-3 py-1.5 rounded-xl border border-[#EADCCB] bg-[#FFF9F0]">
+      <span>to</span>
+      <input type="date" name="end_date" value="{{ dr.end_date }}" class="px-3 py-1.5 rounded-xl border border-[#EADCCB] bg-[#FFF9F0]">
+      <button type="submit" class="px-4 py-1.5 rounded-xl bg-[#252020] text-[#C6A15B] font-bold">Apply</button>
+    </div>
+  </form>
+
+  <!-- Summary KPIs -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">Total Page Views</span><div class="text-2xl font-serif font-bold mt-1">{{ total_views }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">Unique Visitors</span><div class="text-2xl font-serif font-bold mt-1">{{ unique_visitors }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">New Visitors</span><div class="text-2xl font-serif font-bold mt-1">{{ new_visitors }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">Returning Visitors</span><div class="text-2xl font-serif font-bold text-[#C6A15B] mt-1">{{ returning_visitors }}</div></div>
+  </div>
+
+  <!-- Charts Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white p-6 rounded-3xl border border-[#EADCCB]">
+      <h3 class="font-serif text-lg font-bold mb-4">Visitors &amp; Page Views Over Time</h3>
+      <div class="h-64"><canvas id="trafficTimelineChart"></canvas></div>
+    </div>
+    <div class="bg-white p-6 rounded-3xl border border-[#EADCCB]">
+      <h3 class="font-serif text-lg font-bold mb-4">New vs Returning Visitors</h3>
+      <div class="h-64"><canvas id="newVsReturningChart"></canvas></div>
+    </div>
+    <div class="bg-white p-6 rounded-3xl border border-[#EADCCB]">
+      <h3 class="font-serif text-lg font-bold mb-4">Traffic Source Distribution</h3>
+      <div class="h-64"><canvas id="trafficSourceChart"></canvas></div>
+    </div>
+    <div class="bg-white p-6 rounded-3xl border border-[#EADCCB]">
+      <h3 class="font-serif text-lg font-bold mb-4">Device Distribution (Mobile vs Desktop)</h3>
+      <div class="h-64"><canvas id="deviceChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Tables: Most Visited Pages, Referrers, Geographic Stats -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="bg-white p-6 rounded-3xl border border-[#EADCCB]">
+      <h3 class="font-serif text-lg font-bold mb-3">Most Visited Pages</h3>
+      <div class="divide-y divide-[#EADCCB]/60 text-xs">
+        {% for p in top_pages %}
+          <div class="py-2.5 flex justify-between"><span class="font-mono truncate max-w-[200px]">{{ p.path }}</span><strong>{{ p.views }}</strong></div>
+        {% empty %}<p class="py-4 text-xs opacity-60">No page views yet.</p>{% endfor %}
+      </div>
+    </div>
+    <div class="bg-white p-6 rounded-3xl border border-[#EADCCB]">
+      <h3 class="font-serif text-lg font-bold mb-3">Referral Websites</h3>
+      <div class="divide-y divide-[#EADCCB]/60 text-xs">
+        {% for r in top_referrers %}
+          <div class="py-2.5 flex justify-between"><span class="truncate max-w-[200px]">{{ r.referrer }}</span><strong>{{ r.count }}</strong></div>
+        {% empty %}<p class="py-4 text-xs opacity-60">No external referrers recorded.</p>{% endfor %}
+      </div>
+    </div>
+    <div class="bg-white p-6 rounded-3xl border border-[#EADCCB]">
+      <h3 class="font-serif text-lg font-bold mb-3">Geographic Regions</h3>
+      <div class="divide-y divide-[#EADCCB]/60 text-xs">
+        {% for c in countries %}
+          <div class="py-2.5 flex justify-between"><span>{{ c.country }}</span><strong>{{ c.count }}</strong></div>
+        {% empty %}<p class="py-4 text-xs opacity-60">No geographic data yet.</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof Chart === 'undefined') return;
+  new Chart(document.getElementById('trafficTimelineChart'), {
+    type: 'line',
+    data: {
+      labels: {{ chart_labels_json|safe }},
+      datasets: [
+        { label: 'Page Views', data: {{ chart_views_json|safe }}, borderColor: '#651B32', tension: 0.35 },
+        { label: 'Unique Visitors', data: {{ chart_visitors_json|safe }}, borderColor: '#C6A15B', tension: 0.35 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+  new Chart(document.getElementById('newVsReturningChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['New Visitors', 'Returning Visitors'],
+      datasets: [{ data: [{{ new_visitors }}, {{ returning_visitors }}], backgroundColor: ['#651B32', '#C6A15B'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+  new Chart(document.getElementById('trafficSourceChart'), {
+    type: 'bar',
+    data: {
+      labels: {{ source_labels_json|safe }},
+      datasets: [{ label: 'Visits', data: {{ source_counts_json|safe }}, backgroundColor: '#651B32' }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+  new Chart(document.getElementById('deviceChart'), {
+    type: 'pie',
+    data: {
+      labels: {{ device_labels_json|safe }},
+      datasets: [{ data: {{ device_counts_json|safe }}, backgroundColor: ['#651B32', '#C6A15B', '#252020'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+});
+</script>
+{% endblock %}

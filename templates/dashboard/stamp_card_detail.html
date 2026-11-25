@@ -1,0 +1,136 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Privilege Stamp Card: {{ card.card_number }} — Mithila Sutra{% endblock %}
+{% block page_title %}Privilege Stamp Card: {{ card.customer_name }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="space-y-8 max-w-5xl">
+
+  <!-- Visual 5-Stamp Card Summary -->
+  <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#252020] via-[#341520] to-[#252020] text-[#FFF9F0] border-2 border-[#C6A15B] shadow-xl space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#C6A15B]/25 pb-4">
+      <div>
+        <span class="text-[10px] uppercase tracking-[0.22em] text-[#C6A15B] font-bold">{{ card.card_number }}</span>
+        <h2 class="font-serif text-2xl font-bold">{{ card.customer_name }}</h2>
+        <p class="text-xs text-[#EADCCB]">{{ card.phone_number }} &bull; Status: <strong>{{ card.get_status_display }}</strong></p>
+      </div>
+      <div class="text-right">
+        <div class="text-3xl font-serif font-bold text-[#C6A15B]">{{ card.current_stamps }} / 5</div>
+        <div class="text-xs text-[#EADCCB]">{{ card.get_progress_percent }}% Complete</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+      {% for r in rewards %}
+        <div class="p-4 rounded-2xl text-center border {% if r.stamp_number <= card.current_stamps %}bg-[#651B32] border-[#C6A15B] text-[#FFF9F0]{% else %}bg-[#181313]/60 border-[#C6A15B]/30 text-[#EADCCB]/70{% endif %}">
+          <div class="text-2xl mb-1">{{ r.icon }}</div>
+          <div class="text-xs font-bold">Stamp {{ r.stamp_number }}</div>
+          <div class="text-[11px] opacity-85">{{ r.title }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Secure Stamp Issuance & Reward Redemption Controls -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Issue Stamp -->
+    <div class="bg-white p-6 rounded-3xl border border-[#EADCCB] space-y-4">
+      <h3 class="font-serif text-lg font-bold text-[#252020]">Issue Stamp (With Audit Trail)</h3>
+      <form method="POST" class="space-y-3 text-xs">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="issue_stamp">
+        <div>
+          <label class="block font-bold mb-1">Reason / Qualifying Purchase *</label>
+          <input type="text" name="reason" required placeholder="e.g. Handcrafted Banarasi Saree purchase" class="w-full px-3 py-2 rounded-xl border border-[#EADCCB] bg-[#FFF9F0]">
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Transaction / Invoice Ref (prevents duplicates)</label>
+          <input type="text" name="transaction_ref" placeholder="e.g. INV-2026-104" class="w-full px-3 py-2 rounded-xl border border-[#EADCCB] bg-[#FFF9F0]">
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#651B32] hover:bg-[#7D2340] text-[#FFF9F0] font-bold uppercase tracking-wider border border-[#C6A15B]/50">
+          + Issue 1 Stamp
+        </button>
+      </form>
+
+      <form method="POST" class="pt-3 border-t border-[#EADCCB] space-y-2 text-xs">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="correct_stamp">
+        <label class="block font-bold text-rose-700">Authorized Correction (-1 Stamp)</label>
+        <div class="flex gap-2">
+          <input type="text" name="reason" required placeholder="Correction reason..." class="flex-1 px-3 py-2 rounded-xl border border-[#EADCCB] bg-[#FFF9F0]">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-rose-100 text-rose-800 font-bold">Correct</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Stamp 5 Reward Redemption -->
+    <div class="bg-white p-6 rounded-3xl border border-[#EADCCB] space-y-4">
+      <h3 class="font-serif text-lg font-bold text-[#252020]">Stamp 5 Reward Redemption</h3>
+      {% if card.is_reward_redeemed %}
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+          <strong>Reward Already Redeemed</strong> — Duplicate redemption is blocked.
+        </div>
+      {% elif card.is_reward_unlocked %}
+        <div class="p-4 rounded-2xl bg-[#FFF9F0] border border-[#C6A15B] text-xs space-y-2">
+          <strong class="text-[#651B32] block">👑 Stamp 5 Unlocked: {{ final_reward.title|default:"Grand Reward" }}</strong>
+          <p>{{ final_reward.reward_description }}</p>
+        </div>
+        <form method="POST" class="space-y-3 text-xs">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="redeem_reward">
+          <input type="text" name="reason" placeholder="Handover / courier dispatch note..." class="w-full px-3 py-2 rounded-xl border border-[#EADCCB] bg-[#FFF9F0]">
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#C6A15B] hover:bg-[#D7B673] text-[#252020] font-bold uppercase tracking-wider">
+            Approve &amp; Mark Reward Redeemed
+          </button>
+        </form>
+      {% else %}
+        <p class="text-xs text-[#252020]/70">Customer needs <strong>{{ card.remaining_stamps }} more stamp(s)</strong> to unlock the Stamp 5 physical reward. No rewards are unlocked at Stamps 1–4.</p>
+      {% endif %}
+
+      <div class="pt-3 border-t border-[#EADCCB] text-xs">
+        <a href="{{ card.get_whatsapp_share_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-[#25D366] font-bold hover:underline">
+          Share Live Card via WhatsApp &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audit Log Table -->
+  <div class="bg-white rounded-3xl border border-[#EADCCB] overflow-hidden shadow-xs">
+    <div class="p-6 border-b border-[#EADCCB]">
+      <h3 class="font-serif text-lg font-bold">Stamp Audit Log</h3>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-[#FFF9F0] text-[#651B32] uppercase font-bold border-b border-[#EADCCB]">
+          <tr>
+            <th class="px-4 py-3">Date &amp; Time</th>
+            <th class="px-4 py-3">Action</th>
+            <th class="px-4 py-3">Delta</th>
+            <th class="px-4 py-3">Stamps After</th>
+            <th class="px-4 py-3">Reason</th>
+            <th class="px-4 py-3">Tx Ref</th>
+            <th class="px-4 py-3">Staff</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#EADCCB]/60">
+          {% for log in audit_logs %}
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">{{ log.created_at|date:"M d, Y H:i" }}</td>
+              <td class="px-4 py-3 font-semibold">{{ log.get_action_display }}</td>
+              <td class="px-4 py-3 font-mono font-bold">{{ log.stamps_delta|stringformat:"+d" }}</td>
+              <td class="px-4 py-3">{{ log.stamps_after }}/5</td>
+              <td class="px-4 py-3">{{ log.reason }}</td>
+              <td class="px-4 py-3 font-mono">{{ log.transaction_ref|default:"-" }}</td>
+              <td class="px-4 py-3">{{ log.staff_user.username|default:"system" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="px-4 py-6 text-center opacity-60">No audit entries recorded yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

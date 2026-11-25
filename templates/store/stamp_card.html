@@ -1,353 +1,239 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}VIP Privilege Stamp Card — {{ site_settings.site_name }} Nepal{% endblock %}
-{% block meta_description %}Unlock luxury rewards, free handcrafted aroma candles, and lifetime discounts with the Mithila Sutra Privilege Stamp Card. Earn instant stamps with a 5-Star Google Review and orders in Nepal.{% endblock %}
+{% block title %}Privilege Stamp Card — {{ site_settings.site_name|default:"Mithila Sutra" }}{% endblock %}
+{% block meta_description %}Mithila Sutra Privilege Stamp Card: Every Purchase Brings You Closer to Something Special. Collect 5 stamps to unlock your exclusive handcrafted reward.{% endblock %}
 
 {% block content %}
-<!-- Luxury Hero Banner with Mithila Sutra Contrast -->
-<div class="bg-gradient-to-b from-[#F4EBE1] via-[#F8F1E5] to-transparent dark:from-[#15100C] dark:via-[#080706] dark:to-transparent py-14 sm:py-20 border-b border-[#E8DCCF] dark:border-[#30251D] transition-colors">
+<!-- Hero Banner -->
+<section class="bg-[#FFF9F0] dark:bg-[#181313] mithila-pattern py-14 sm:py-20 border-b border-[#EADCCB] dark:border-[#322B2B]">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#1C1612] text-[#641E2B] dark:text-[#F4D27A] text-xs font-bold tracking-wider uppercase border border-[#E8DCCF] dark:border-[#443428] animate-fade-in shadow-xs">
-      <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse"></span>
-      <span>Patron Loyalty &amp; Rewards Program</span>
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#252020] text-[#651B32] dark:text-[#C6A15B] text-[11px] font-bold tracking-[0.22em] uppercase border border-[#C6A15B]/50 shadow-xs">
+      <span class="w-2 h-2 rounded-full bg-[#C6A15B] animate-pulse"></span>
+      <span>Exclusive Patron Membership</span>
     </div>
-    
-    <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-[#080706] dark:text-[#F4D27A] leading-[1.15] tracking-tight">
-      {{ settings_obj.stamp_program_title|default:"Mithila Sutra Privilege Stamp Card" }}
+
+    <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-[#252020] dark:text-[#FFF9F0] leading-[1.12] tracking-tight">
+      <span class="block text-sm sm:text-base uppercase tracking-[0.3em] text-[#651B32] dark:text-[#C6A15B] font-sans font-bold mb-2">MITHILA SUTRA</span>
+      PRIVILEGE STAMP CARD
     </h1>
-    
-    <p class="text-base sm:text-lg text-[#30251D] dark:text-[#F8F1E5]/90 font-light max-w-2xl mx-auto leading-relaxed">
-      {{ settings_obj.stamp_program_subtitle|default:"Tradition rewarded. Collect digital stamps on every saree curation, artisanal candle order, and Google Review to unlock complimentary aroma candle tins, festive hampers, and lifetime VIP privileges." }}
+
+    <p class="text-base sm:text-lg text-[#252020]/80 dark:text-[#EADCCB]/85 font-light max-w-2xl mx-auto italic font-serif">
+      "Every Purchase Brings You Closer to Something Special."
     </p>
-
-    <!-- Google Review Instant Stamp Callout Banner -->
-    <div class="pt-2">
-      <div class="inline-flex flex-col sm:flex-row items-center gap-3 p-3.5 sm:px-6 rounded-2xl bg-gradient-to-r from-amber-500/15 via-[#F4D27A]/25 to-amber-500/15 border-2 border-[#D4AF37] shadow-sm">
-        <div class="flex items-center gap-2">
-          <span class="text-xl">⭐</span>
-          <span class="text-xs sm:text-sm font-bold text-[#080706] dark:text-[#F4D27A]">
-            Instant Gold Bonus Stamp:
-          </span>
-        </div>
-        <span class="text-xs sm:text-sm text-[#30251D] dark:text-[#F8F1E5]/90">
-          {{ settings_obj.stamp_instant_bonus_text|default:"Leave a 5-Star Google Review today & unlock your 1st stamp + रू 500 voucher!" }}
-        </span>
-        <a href="{{ google_review_url }}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#641E2B] dark:text-[#F4D27A] underline hover:no-underline ml-1">
-          Review on Google &rarr;
-        </a>
-      </div>
-    </div>
   </div>
-</div>
+</section>
 
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
 
-<!-- Main Content Area -->
-<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-12">
+  {% if not settings_obj.stamp_program_active %}
+    <div class="p-8 rounded-3xl bg-white dark:bg-[#252020] border border-[#EADCCB] dark:border-[#3A3232] text-center space-y-3">
+      <h2 class="font-serif text-2xl font-bold text-[#252020] dark:text-[#FFF9F0]">Privilege Program Temporarily Paused</h2>
+      <p class="text-sm text-[#252020]/70 dark:text-[#EADCCB]/75">Please contact our atelier directly on WhatsApp for membership inquiries.</p>
+      <a href="{{ whatsapp_general_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#651B32] text-[#FFF9F0] text-xs font-bold uppercase tracking-wider">Chat on WhatsApp</a>
+    </div>
+  {% else %}
 
-  <!-- =======================================================================
-       PATRON LIVE CARD LOOKUP (CHECK MY STAMPS)
-       ======================================================================= -->
-  <div class="bg-white dark:bg-[#1C1612] p-6 sm:p-8 rounded-3xl border border-[#E8DCCF] dark:border-[#30251D] shadow-md space-y-4">
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-[#E8DCCF] dark:border-[#30251D] pb-3">
+  <!-- Patron Live Card Lookup -->
+  <div class="bg-white dark:bg-[#252020] p-6 sm:p-8 rounded-3xl border border-[#EADCCB] dark:border-[#3A3232] shadow-sm space-y-4">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-[#EADCCB] dark:border-[#3A3232] pb-3">
       <div>
-        <h2 class="font-serif font-bold text-lg text-[#080706] dark:text-white flex items-center gap-2">
-          <span>🔍</span> Check Your Live Digital Card
-        </h2>
-        <p class="text-xs text-[#6E5C50] dark:text-[#BAA99B]">Enter your registered phone or WhatsApp number to view your stamps and unlocked gifts.</p>
+        <h2 class="font-serif font-bold text-lg text-[#252020] dark:text-[#FFF9F0]">Check Your Live Digital Card</h2>
+        <p class="text-xs text-[#252020]/70 dark:text-[#EADCCB]/75">Enter your registered Membership ID (e.g. MS-980...) or phone number.</p>
       </div>
       {% if customer_card %}
-      <a href="{% url 'stamp_card' %}" class="text-xs font-bold text-[#641E2B] dark:text-[#F4D27A] hover:underline">
-        Reset Lookup &times;
-      </a>
+        <a href="{% url 'stamp_card' %}" class="text-xs font-bold text-[#651B32] dark:text-[#C6A15B] hover:underline">Reset Lookup &times;</a>
       {% endif %}
     </div>
 
-    <!-- Search Form -->
     <form method="GET" action="{% url 'stamp_card' %}" class="flex flex-col sm:flex-row gap-3">
       <div class="flex-1">
         {{ lookup_form.phone }}
       </div>
-      <button type="submit" class="px-6 py-3.5 bg-[#080706] hover:bg-[#1C1612] dark:bg-[#D4AF37] dark:hover:bg-[#F4D27A] text-[#F4D27A] dark:text-[#080706] font-bold text-xs uppercase tracking-wider rounded-2xl transition-all shadow-sm shrink-0">
-        Check My Stamps
+      <button type="submit" class="px-7 py-3.5 bg-[#651B32] hover:bg-[#7D2340] text-[#FFF9F0] border border-[#C6A15B]/60 font-bold text-xs uppercase tracking-widest rounded-2xl transition-all shadow-sm shrink-0">
+        Check My Card
       </button>
     </form>
 
-    <!-- Lookup Result Notification -->
     {% if customer_card %}
-    <div class="p-5 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-amber-500/10 to-emerald-500/10 border-2 border-emerald-500/40 text-xs text-[#080706] dark:text-[#F8F1E5] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-fade-in">
-      <div class="space-y-1">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span class="font-serif font-extrabold text-base text-emerald-800 dark:text-emerald-400">
-            Namaste, {{ customer_card.customer_name }}!
-          </span>
-          <span class="text-[10px] font-mono bg-[#080706] text-[#F4D27A] px-2 py-0.5 rounded-full font-bold">
-            {{ customer_card.card_number }}
-          </span>
+      <div class="p-5 rounded-2xl bg-[#FFF9F0] dark:bg-[#181313] border border-[#C6A15B]/60 text-xs text-[#252020] dark:text-[#FFF9F0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-serif font-bold text-lg text-[#651B32] dark:text-[#C6A15B]">{{ customer_card.customer_name }}</span>
+            <span class="text-[10px] font-mono bg-[#252020] text-[#C6A15B] px-2.5 py-0.5 rounded-full font-bold">{{ customer_card.card_number }}</span>
+          </div>
+          {% if customer_card.is_reward_unlocked %}
+            <p class="font-semibold text-emerald-700 dark:text-emerald-400">
+              👑 Congratulations! You've completed all 5 stamps and unlocked your exclusive reward.
+            </p>
+          {% else %}
+            <p class="text-[#252020]/85 dark:text-[#EADCCB]">
+              You're <strong>{{ customer_card.remaining_stamps }} out of 5 stamps</strong> away from completing your journey.
+            </p>
+          {% endif %}
         </div>
-        <p class="text-[#30251D] dark:text-[#F8F1E5]/90">
-          You currently have <strong>{{ customer_card.current_stamps }} of 10 stamps</strong> collected. Status: <strong>{{ customer_card.get_status_display }}</strong>.
-        </p>
-        {% if customer_card.current_stamps >= 5 %}
-        <div class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300 font-bold text-[11px] mt-1">
-          <span>🎁</span>
-          <span>You have unlocked your Free Aroma Candle Tin! Click below to claim via WhatsApp.</span>
-        </div>
-        {% endif %}
+        <a href="{{ stamp_claim_whatsapp_url }}" target="_blank" rel="noopener noreferrer" data-wa-source="stamp_card" class="px-5 py-2.5 bg-[#25D366] hover:bg-[#1fb355] text-white text-xs font-bold rounded-xl shadow-xs transition-colors shrink-0">
+          Connect on WhatsApp
+        </a>
       </div>
-      <a href="{{ stamp_claim_whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 bg-[#25D366] hover:bg-[#1fb355] text-white text-xs font-bold rounded-xl shadow-xs transition-colors shrink-0 inline-flex items-center gap-1.5">
-        <span>Claim via WhatsApp</span>
-        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-      </a>
-    </div>
     {% elif card_not_found %}
-    <div class="p-4 rounded-2xl bg-amber-50 dark:bg-[#1C1612] border border-amber-300 dark:border-amber-500/40 text-xs text-amber-900 dark:text-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-fade-in">
-      <div>
-        <span class="font-bold">Number not registered yet:</span> {{ searched_phone }}
-        <p class="text-[11px] text-amber-800 dark:text-amber-300/80 mt-0.5">
-          Leave a 5-Star Google Review today or send your first order on WhatsApp to receive your instant digital stamp card + रू 500 voucher!
-        </p>
+      <div class="p-4 rounded-2xl bg-[#FFF9F0] dark:bg-[#181313] border border-[#EADCCB] dark:border-[#3A3232] text-xs text-[#252020] dark:text-[#EADCCB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div>
+          <span class="font-bold">Membership not found for:</span> {{ searched_phone }}
+          <p class="text-[11px] opacity-80 mt-0.5">Enquire on WhatsApp after your purchase to register your Privilege Stamp Card.</p>
+        </div>
+        <a href="{{ stamp_claim_whatsapp_url }}" target="_blank" rel="noopener noreferrer" data-wa-source="stamp_card" class="px-4 py-2 bg-[#651B32] text-[#FFF9F0] text-xs font-bold rounded-xl shrink-0">
+          Request Enrollment &rarr;
+        </a>
       </div>
-      <a href="{{ stamp_claim_whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#25D366] text-white text-xs font-bold rounded-xl shrink-0">
-        Register via WhatsApp &rarr;
-      </a>
-    </div>
     {% endif %}
   </div>
 
-
   <!-- =======================================================================
-       THE DIGITAL PRIVILEGE STAMP CARD (INTERACTIVE EMBOSSED LUXURY CARD)
+       LUXURY DIGITAL 5-STAMP MEMBERSHIP CARD
        ======================================================================= -->
-  <div class="relative rounded-3xl p-6 sm:p-10 md:p-12 bg-gradient-to-br from-[#080706] via-[#1C1612] to-[#080706] text-white border-2 border-[#D4AF37] shadow-[0_20px_60px_-15px_rgba(212,175,55,0.35)] overflow-hidden">
-    
-    <!-- Gold Ambient Shimmer Accents -->
-    <div class="absolute -top-24 -right-24 w-72 h-72 bg-[#D4AF37]/20 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-[#641E2B]/30 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="relative rounded-3xl p-6 sm:p-10 md:p-12 bg-gradient-to-br from-[#252020] via-[#341520] to-[#252020] text-[#FFF9F0] border-2 border-[#C6A15B] shadow-2xl overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-72 h-72 bg-[#C6A15B]/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-[#651B32]/40 rounded-full blur-3xl pointer-events-none"></div>
 
     <!-- Card Header -->
-    <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between pb-8 border-b border-[#30251D] gap-4">
+    <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-[#C6A15B]/25 gap-4">
       <div class="flex items-center gap-3.5">
-        <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.4)] shrink-0 bg-[#080706]">
+        <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-[#C6A15B] shrink-0 bg-[#252020]">
           <img src="{% if site_settings.logo %}{{ site_settings.logo.url }}{% else %}{% static 'images/mithila_sutra_logo.jpg' %}{% endif %}" alt="Mithila Sutra" class="w-full h-full object-cover">
         </div>
         <div>
-          <span class="font-serif font-extrabold text-2xl text-white tracking-tight leading-none block">
-            {% if customer_card %}{{ customer_card.customer_name }}{% else %}{{ site_settings.site_name|default:"Mithila Sutra" }}{% endif %}
+          <span class="font-serif font-bold text-2xl text-[#FFF9F0] block leading-none">
+            {% if customer_card %}{{ customer_card.customer_name }}{% else %}MITHILA SUTRA{% endif %}
           </span>
-          <span class="text-[10px] uppercase tracking-[0.26em] text-[#F4D27A] font-bold block mt-1">Royal Patron Privilege Card</span>
+          <span class="text-[10px] uppercase tracking-[0.26em] text-[#C6A15B] font-bold block mt-1">Privilege Stamp Card</span>
         </div>
       </div>
 
-      <div class="flex flex-col sm:items-end">
-        <span class="text-[10px] uppercase tracking-widest text-[#BAA99B] font-mono">
-          Member ID: {% if customer_card %}{{ customer_card.card_number }}{% else %}MS-PATRON-NEPAL{% endif %}
+      <div class="flex flex-col sm:items-end text-xs">
+        <span class="font-mono text-[#EADCCB]">
+          Member ID: <strong class="text-[#C6A15B]">{% if customer_card %}{{ customer_card.card_number }}{% else %}MS-PRIVILEGE{% endif %}</strong>
         </span>
-        <span class="text-xs font-bold text-[#D4AF37] flex items-center gap-1 mt-0.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          {% if customer_card %}{{ customer_card.get_status_display }} ({{ customer_card.current_stamps }}/10 Stamps){% else %}Active Digital Card{% endif %}
-        </span>
+        {% if customer_card %}
+          <span class="mt-1 font-semibold text-[#E5C88A]">
+            {{ customer_card.current_stamps }} / 5 Completed &bull; {{ customer_card.get_progress_percent }}%
+          </span>
+        {% else %}
+          <span class="mt-1 font-semibold text-[#E5C88A]">5-Stamp Exclusive Journey</span>
+        {% endif %}
       </div>
     </div>
 
-    <!-- Dynamic Interactive Stamp Slots Grid (Configured by Admin) -->
-    <div class="relative z-10 py-8">
-      <div class="flex items-center justify-between mb-4">
-        <span class="text-xs uppercase tracking-widest font-bold text-[#F4D27A]">Patron Journey — Milestones</span>
-        <span class="text-[11px] text-[#BAA99B]">
-          {% if customer_card %}
-            {{ customer_card.current_stamps }} of 10 stamps collected
+    <!-- Progress Bar -->
+    {% if customer_card %}
+    <div class="relative z-10 pt-6">
+      <div class="flex items-center justify-between text-xs mb-2 text-[#EADCCB]">
+        <span>
+          {% if customer_card.is_reward_unlocked %}
+            🎉 Reward Unlocked!
           {% else %}
-            All rewards fully verified &amp; guaranteed by Biratnagar atelier
+            Next Milestone: <strong class="text-[#C6A15B]">{{ next_milestone.title|default:"Grand Reward" }}</strong>
           {% endif %}
         </span>
+        <span>{{ customer_card.remaining_stamps }} remaining</span>
       </div>
+      <div class="w-full h-2.5 rounded-full bg-[#181313] border border-[#C6A15B]/30 overflow-hidden">
+        <div class="h-full rounded-full bg-gradient-to-r from-[#651B32] via-[#C6A15B] to-[#E5C88A] transition-all duration-700"
+             style="width: {{ customer_card.get_progress_percent }}%;"></div>
+      </div>
+    </div>
+    {% endif %}
 
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 sm:gap-5">
+    <!-- 5-Stamp Visual Grid -->
+    <div class="relative z-10 py-8">
+      <div class="grid grid-cols-1 sm:grid-cols-5 gap-4">
         {% for reward in rewards %}
-          <div class="group/stamp rounded-2xl p-4 border-2 transition-all cursor-pointer relative overflow-hidden flex flex-col items-center text-center shadow-lg
-                      {% if customer_card and reward.stamp_number <= customer_card.current_stamps %}
-                        bg-gradient-to-br from-[#641E2B]/50 via-[#1C1612] to-[#080706] border-[#D4AF37] shadow-[0_0_16px_rgba(212,175,55,0.4)]
-                      {% elif reward.is_milestone_reward %}
-                        bg-gradient-to-br from-[#641E2B]/30 to-[#1C1612] border-[#D4AF37]/80 hover:border-[#F4D27A]
-                      {% else %}
-                        bg-[#1C1612] border-[#443428] hover:border-[#D4AF37]/60
-                      {% endif %}">
-            
-            <!-- Ribbon Badge -->
-            {% if customer_card and reward.stamp_number <= customer_card.current_stamps %}
-            <div class="absolute -top-2 -right-2 bg-emerald-500 text-white text-[8px] font-extrabold px-2 py-0.5 rounded-bl-lg uppercase tracking-wider">
-              Stamped ✓
+          {% if customer_card and reward.stamp_number <= customer_card.current_stamps %}
+            <!-- Earned Stamp (Burgundy & Champagne Gold) -->
+            <div class="rounded-2xl p-5 border-2 border-[#C6A15B] bg-gradient-to-br from-[#651B32] to-[#3D101E] text-center flex flex-col items-center justify-between shadow-lg transform transition-transform duration-300 hover:-translate-y-1">
+              <span class="text-[10px] uppercase tracking-widest font-bold text-[#E5C88A] mb-2">Stamp {{ reward.stamp_number }} ✓</span>
+              <div class="w-14 h-14 rounded-full bg-[#C6A15B] text-[#252020] flex items-center justify-center text-2xl shadow-md mb-3 animate-fade-in">
+                {{ reward.icon }}
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-sm text-[#FFF9F0]">{{ reward.title }}</h3>
+                <p class="text-[11px] text-[#EADCCB]/90 mt-1 leading-snug">{{ reward.subtitle }}</p>
+              </div>
             </div>
-            {% elif reward.badge_text %}
-            <div class="absolute -top-2 -right-2 bg-[#D4AF37] text-[#080706] text-[8px] font-bold px-2 py-0.5 rounded-bl-lg uppercase tracking-wider">
-              {{ reward.badge_text }}
+          {% else %}
+            <!-- Unclaimed Stamp (Muted Champagne) -->
+            <div class="rounded-2xl p-5 border border-[#C6A15B]/35 bg-[#181313]/65 text-center flex flex-col items-center justify-between transition-all hover:border-[#C6A15B]/70">
+              <span class="text-[10px] uppercase tracking-widest font-semibold text-[#C6A15B]/70 mb-2">Stamp {{ reward.stamp_number }}</span>
+              <div class="w-14 h-14 rounded-full bg-[#252020] border border-dashed border-[#C6A15B]/45 text-[#C6A15B]/70 flex items-center justify-center text-2xl mb-3">
+                {{ reward.icon }}
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-sm text-[#EADCCB]">{{ reward.title }}</h3>
+                <p class="text-[11px] text-[#EADCCB]/65 mt-1 leading-snug">{{ reward.subtitle }}</p>
+              </div>
             </div>
-            {% endif %}
-
-            <!-- Stamp Icon Medallion -->
-            <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mb-2 transition-transform duration-300 group-hover/stamp:scale-110
-                        {% if customer_card and reward.stamp_number <= customer_card.current_stamps %}
-                          bg-[#D4AF37] border-2 border-white text-[#080706] shadow-[0_0_12px_rgba(212,175,55,0.6)]
-                        {% elif reward.is_milestone_reward %}
-                          bg-[#641E2B] border-2 border-[#D4AF37] text-[#F4D27A] shadow-[0_0_10px_rgba(212,175,55,0.3)]
-                        {% else %}
-                          bg-[#080706] border border-[#D4AF37]/50 text-[#D4AF37]
-                        {% endif %}">
-              {{ reward.icon }}
-            </div>
-
-            <span class="text-xs font-bold font-serif {% if customer_card and reward.stamp_number <= customer_card.current_stamps %}text-[#F4D27A]{% elif reward.is_milestone_reward %}text-[#F4D27A]{% else %}text-white{% endif %}">
-              Stamp {{ reward.stamp_number }}
-            </span>
-            <span class="text-[10px] {% if customer_card and reward.stamp_number <= customer_card.current_stamps %}text-white font-bold{% else %}text-[#BAA99B]{% endif %} mt-0.5 leading-snug">
-              {{ reward.title }}
-            </span>
-            
-            {% if reward.reward_value_npr %}
-            <span class="text-[9px] font-bold text-emerald-400 mt-1 uppercase tracking-wider">
-              {{ reward.reward_value_npr }}
-            </span>
-            {% elif reward.subtitle %}
-            <span class="text-[9px] text-[#BAA99B] mt-1">
-              {{ reward.subtitle }}
-            </span>
-            {% endif %}
-
-          </div>
-        {% empty %}
-        <div class="col-span-full py-8 text-center text-stone-400 text-xs">
-          Milestone rewards are loading from atelier settings.
-        </div>
+          {% endif %}
         {% endfor %}
       </div>
     </div>
 
-    <!-- Card Footer / Claim Strip -->
-    <div class="relative z-10 pt-6 border-t border-[#30251D] flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="text-xs text-[#E8DCCF] text-center sm:text-left">
-        <span class="font-bold text-[#F4D27A]">Redemption Method:</span>
-        <span class="text-[#BAA99B]">Mention your registered phone number or Google Review username when inquiring.</span>
+    <!-- Final Physical Reward Preview & Redemption Status -->
+    <div class="relative z-10 pt-6 border-t border-[#C6A15B]/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#C6A15B]">Stamp 5 Exclusive Physical Reward</span>
+        <p class="font-serif text-base sm:text-lg font-bold text-[#FFF9F0]">
+          {% if final_reward %}{{ final_reward.reward_value_npr|default:final_reward.title }} — {{ final_reward.reward_description }}{% else %}Exclusive Handcrafted Mithila Sutra Gift{% endif %}
+        </p>
+        {% if customer_card %}
+          <p class="text-xs text-[#EADCCB]">
+            Redemption Status:
+            {% if customer_card.is_reward_redeemed %}
+              <strong class="text-emerald-400">Redeemed {% if latest_redemption %}({{ latest_redemption.redemption_code }}){% endif %}</strong>
+            {% elif customer_card.is_reward_unlocked %}
+              <strong class="text-[#E5C88A]">Unlocked &amp; Ready for Redemption at Atelier</strong>
+            {% else %}
+              <span class="text-[#EADCCB]/80">Unlocks upon completing Stamp 5</span>
+            {% endif %}
+          </p>
+        {% endif %}
       </div>
-      <a href="{{ stamp_claim_whatsapp_url }}" target="_blank" rel="noopener noreferrer"
-         class="touch-target inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1fb355] text-white text-xs font-bold py-3 px-6 rounded-xl shadow-md transition-all border border-emerald-400/40">
-        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-        <span>Claim Privilege via WhatsApp</span>
+
+      <a href="{{ stamp_claim_whatsapp_url }}" target="_blank" rel="noopener noreferrer" data-wa-source="stamp_card"
+         class="touch-target inline-flex items-center gap-2 bg-[#C6A15B] hover:bg-[#E5C88A] text-[#252020] text-xs font-bold uppercase tracking-wider py-3 px-6 rounded-full shadow-md transition-all shrink-0">
+        <span>Enquire on WhatsApp</span>
       </a>
     </div>
-
   </div>
 
-
-  <!-- =======================================================================
-       HOW TO PARTICIPATE & EARN (3 EASY STEPS)
-       ======================================================================= -->
-  <div class="space-y-8">
-    <div class="text-center max-w-2xl mx-auto space-y-2">
-      <span class="text-xs uppercase tracking-widest font-bold text-[#641E2B] dark:text-[#F4D27A]">Effortless Rewards</span>
-      <h2 class="font-serif text-3xl font-bold text-[#080706] dark:text-white">How to Earn Your Stamps</h2>
-      <p class="text-xs sm:text-sm text-[#6E5C50] dark:text-[#BAA99B]">
-        3 quick steps to turn your love for silk sarees and aroma candles into royal gifts.
+  <!-- Qualifying Rules & Voluntary Feedback Invitation -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white dark:bg-[#252020] p-7 rounded-3xl border border-[#EADCCB] dark:border-[#3A3232] space-y-3">
+      <h3 class="font-serif font-bold text-xl text-[#252020] dark:text-[#FFF9F0]">How the 5-Stamp Journey Works</h3>
+      <p class="text-xs sm:text-sm text-[#252020]/75 dark:text-[#EADCCB]/80 leading-relaxed font-light">
+        {{ settings_obj.stamp_qualifying_rules }}
+      </p>
+      <p class="text-xs text-[#651B32] dark:text-[#C6A15B] font-semibold">
+        ✦ Stamps are verified and issued exclusively by Mithila Sutra staff upon qualifying purchases.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      
-      <!-- Step 1: Google Review -->
-      <div class="bg-white dark:bg-[#1C1612] p-7 rounded-3xl border border-[#E8DCCF] dark:border-[#30251D] shadow-xs flex flex-col justify-between space-y-5">
-        <div class="space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-[#641E2B]/10 dark:bg-[#30251D] border border-[#641E2B]/20 text-[#641E2B] dark:text-[#F4D27A] flex items-center justify-center font-serif font-bold text-xl">
-            1
-          </div>
-          <h3 class="font-serif font-bold text-lg text-[#080706] dark:text-white">Leave a 5-Star Review</h3>
-          <p class="text-xs text-[#6E5C50] dark:text-[#BAA99B] leading-relaxed">
-            Write an authentic Google Review about your experience with Mithila Sutra sarees, candles, or concierge support.
-          </p>
-        </div>
+    <div class="bg-white dark:bg-[#252020] p-7 rounded-3xl border border-[#EADCCB] dark:border-[#3A3232] flex flex-col justify-between space-y-4">
+      <div class="space-y-2">
+        <span class="text-[10px] uppercase tracking-widest font-bold text-[#651B32] dark:text-[#C6A15B]">Voluntary Feedback</span>
+        <h3 class="font-serif font-bold text-xl text-[#252020] dark:text-[#FFF9F0]">Share Your Experience</h3>
+        <p class="text-xs sm:text-sm text-[#252020]/75 dark:text-[#EADCCB]/80 leading-relaxed font-light">
+          Loved your handcrafted saree or 3D candle? We warmly welcome your honest feedback on Google — completely optional and deeply appreciated by our artisans.
+        </p>
+      </div>
+      <div>
         <a href="{{ google_review_url }}" target="_blank" rel="noopener noreferrer"
-           class="touch-target inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#080706] dark:bg-[#D4AF37] text-[#F4D27A] dark:text-[#080706] text-xs font-bold transition-colors">
-          <span>⭐⭐⭐⭐⭐ Write Google Review</span>
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#C6A15B] text-[#651B32] dark:text-[#C6A15B] hover:bg-[#C6A15B] hover:text-[#252020] text-xs font-bold transition-all">
+          <span>Leave Voluntary Feedback &rarr;</span>
         </a>
-      </div>
-
-      <!-- Step 2: Send WhatsApp Screenshot -->
-      <div class="bg-white dark:bg-[#1C1612] p-7 rounded-3xl border border-[#E8DCCF] dark:border-[#30251D] shadow-xs flex flex-col justify-between space-y-5">
-        <div class="space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-[#641E2B]/10 dark:bg-[#30251D] border border-[#641E2B]/20 text-[#641E2B] dark:text-[#F4D27A] flex items-center justify-center font-serif font-bold text-xl">
-            2
-          </div>
-          <h3 class="font-serif font-bold text-lg text-[#080706] dark:text-white">WhatsApp Verification</h3>
-          <p class="text-xs text-[#6E5C50] dark:text-[#BAA99B] leading-relaxed">
-            Send a screenshot of your review or your order details to our Biratnagar concierge at <span class="font-mono font-bold text-[#641E2B] dark:text-[#F4D27A]">+{{ site_settings.whatsapp_number }}</span>.
-          </p>
-        </div>
-        <a href="{{ stamp_claim_whatsapp_url }}" target="_blank" rel="noopener noreferrer"
-           class="touch-target inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#25D366] text-white text-xs font-bold hover:bg-[#1fb355] transition-colors">
-          <span>Send Verification &rarr;</span>
-        </a>
-      </div>
-
-      <!-- Step 3: Redeem Gifts -->
-      <div class="bg-white dark:bg-[#1C1612] p-7 rounded-3xl border border-[#E8DCCF] dark:border-[#30251D] shadow-xs flex flex-col justify-between space-y-5">
-        <div class="space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-[#641E2B]/10 dark:bg-[#30251D] border border-[#641E2B]/20 text-[#641E2B] dark:text-[#F4D27A] flex items-center justify-center font-serif font-bold text-xl">
-            3
-          </div>
-          <h3 class="font-serif font-bold text-lg text-[#080706] dark:text-white">Enjoy Bespoke Gifts</h3>
-          <p class="text-xs text-[#6E5C50] dark:text-[#BAA99B] leading-relaxed">
-            Receive your complimentary 50-hour botanical candle tin at 5 stamps, and lifetime VIP status + bridal gift hamper at 10 stamps!
-          </p>
-        </div>
-        <a href="{% url 'product_list' %}"
-           class="touch-target inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F8F1E5] dark:bg-[#30251D] text-[#641E2B] dark:text-[#F4D27A] text-xs font-bold hover:bg-[#E8DCCF] transition-colors border border-[#E8DCCF] dark:border-[#443428]">
-          <span>Explore Saree Catalog</span>
-        </a>
-      </div>
-
-    </div>
-  </div>
-
-
-  <!-- =======================================================================
-       FREQUENTLY ASKED QUESTIONS
-       ======================================================================= -->
-  <div class="bg-white dark:bg-[#1C1612] p-8 sm:p-10 rounded-3xl border border-[#E8DCCF] dark:border-[#30251D] shadow-xs space-y-6">
-    <div class="border-b border-[#E8DCCF] dark:border-[#30251D] pb-4">
-      <h3 class="font-serif font-bold text-xl text-[#080706] dark:text-white">Frequently Asked Questions</h3>
-      <p class="text-xs text-[#6E5C50] dark:text-[#BAA99B] mt-0.5">Everything you need to know about the Mithila Sutra Privilege Card.</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
-      <div class="space-y-1.5">
-        <strong class="font-bold text-[#080706] dark:text-[#F8F1E5] block">Do my stamps ever expire?</strong>
-        <p class="text-[#6E5C50] dark:text-[#BAA99B] leading-relaxed font-light">
-          No! Mithila Sutra stamps remain linked to your registered phone number indefinitely.
-        </p>
-      </div>
-
-      <div class="space-y-1.5">
-        <strong class="font-bold text-[#080706] dark:text-[#F8F1E5] block">Can I redeem rewards with Cash on Delivery (COD)?</strong>
-        <p class="text-[#6E5C50] dark:text-[#BAA99B] leading-relaxed font-light">
-          Yes! Your complimentary aroma candle or discount voucher will be added directly into your courier parcel dispatched across Nepal.
-        </p>
-      </div>
-
-      <div class="space-y-1.5">
-        <strong class="font-bold text-[#080706] dark:text-[#F8F1E5] block">Can I visit the Biratnagar atelier to redeem?</strong>
-        <p class="text-[#6E5C50] dark:text-[#BAA99B] leading-relaxed font-light">
-          Absolutely. Visit our studio at Namuna Marg, Biratnagar-01, Morang, and our team will stamp your physical card or verify your digital card instantly.
-        </p>
-      </div>
-
-      <div class="space-y-1.5">
-        <strong class="font-bold text-[#080706] dark:text-[#F8F1E5] block">How do I verify my Google Review?</strong>
-        <p class="text-[#6E5C50] dark:text-[#BAA99B] leading-relaxed font-light">
-          Take a screenshot of your published Google Review and send it to our WhatsApp concierge. Your bonus stamp and welcome voucher will be credited within minutes.
-        </p>
       </div>
     </div>
   </div>
 
+  {% endif %}
 </div>
 {% endblock %}

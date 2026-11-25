@@ -1,0 +1,69 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Business Performance Reports — Mithila Sutra{% endblock %}
+{% block page_title %}Business Performance Reports{% endblock %}
+
+{% block dashboard_content %}
+<div class="space-y-8">
+
+  <!-- Date Filter & Export Actions -->
+  <div class="bg-white p-4 rounded-2xl border border-[#EADCCB] flex flex-wrap items-center justify-between gap-3 shadow-xs print:hidden">
+    <form method="GET" class="flex flex-wrap items-center gap-2 text-xs">
+      <a href="?period=daily" class="px-3 py-1.5 rounded-xl font-bold {% if dr.period == 'daily' %}bg-[#651B32] text-[#FFF9F0]{% else %}bg-[#FFF9F0] border border-[#EADCCB]{% endif %}">Today</a>
+      <a href="?period=weekly" class="px-3 py-1.5 rounded-xl font-bold {% if dr.period == 'weekly' %}bg-[#651B32] text-[#FFF9F0]{% else %}bg-[#FFF9F0] border border-[#EADCCB]{% endif %}">7 Days</a>
+      <a href="?period=monthly" class="px-3 py-1.5 rounded-xl font-bold {% if dr.period == 'monthly' %}bg-[#651B32] text-[#FFF9F0]{% else %}bg-[#FFF9F0] border border-[#EADCCB]{% endif %}">30 Days</a>
+      <input type="hidden" name="period" value="custom">
+      <input type="date" name="start_date" value="{{ dr.start_date }}" class="px-3 py-1.5 rounded-xl border border-[#EADCCB] bg-[#FFF9F0]">
+      <input type="date" name="end_date" value="{{ dr.end_date }}" class="px-3 py-1.5 rounded-xl border border-[#EADCCB] bg-[#FFF9F0]">
+      <button type="submit" class="px-4 py-1.5 rounded-xl bg-[#252020] text-[#C6A15B] font-bold">Filter</button>
+    </form>
+
+    <div class="flex items-center gap-2 text-xs">
+      <a href="?period={{ dr.period }}&start_date={{ dr.start_date }}&end_date={{ dr.end_date }}&export=csv"
+         class="px-4 py-2 rounded-xl bg-[#651B32] text-[#FFF9F0] font-bold border border-[#C6A15B]/50">
+        Export CSV
+      </a>
+      <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#C6A15B] text-[#252020] font-bold">
+        Print / Save PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Report Highlights -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">WhatsApp Enquiries</span><div class="text-2xl font-serif font-bold mt-1">{{ total_wa }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">Confirmed Enquiries</span><div class="text-2xl font-serif font-bold text-emerald-700 mt-1">{{ confirmed_wa }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">New Arrival Views</span><div class="text-2xl font-serif font-bold mt-1">{{ new_arrival_views }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">Repeat Enquirers</span><div class="text-2xl font-serif font-bold text-[#C6A15B] mt-1">{{ repeat_enquiries_count }}</div></div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white p-6 rounded-3xl border border-[#EADCCB]">
+      <h3 class="font-serif text-lg font-bold mb-3">Top-Performing Products</h3>
+      <div class="divide-y divide-[#EADCCB]/60 text-xs">
+        {% for p in top_products %}
+          <div class="py-2.5 flex justify-between"><span>{{ p.product__name }}</span><strong>{{ p.views }} views</strong></div>
+        {% empty %}<p class="py-4 text-xs opacity-60">No product data in this period.</p>{% endfor %}
+      </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-3xl border border-[#EADCCB]">
+      <h3 class="font-serif text-lg font-bold mb-3">Most Popular Categories &amp; Campaigns</h3>
+      <div class="divide-y divide-[#EADCCB]/60 text-xs mb-4">
+        {% for c in top_categories %}
+          <div class="py-2.5 flex justify-between"><span>{{ c.product__category__name }}</span><strong>{{ c.views }} views</strong></div>
+        {% empty %}<p class="py-4 text-xs opacity-60">No category data in this period.</p>{% endfor %}
+      </div>
+      {% if campaigns %}
+        <h4 class="font-bold text-xs uppercase text-[#651B32] mt-4 mb-2">UTM Campaigns</h4>
+        <div class="divide-y divide-[#EADCCB]/60 text-xs">
+          {% for camp in campaigns %}
+            <div class="py-2 flex justify-between"><span>{{ camp.utm_campaign }}</span><strong>{{ camp.visitors }} visitors</strong></div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}

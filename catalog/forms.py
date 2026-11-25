@@ -151,7 +151,8 @@ class SiteSettingsForm(forms.ModelForm):
             'currency_symbol', 'currency_code',
             'hero_badge', 'hero_title', 'hero_subtitle',
             'about_story', 'about_mission',
-            'stamp_program_title', 'stamp_program_subtitle', 'stamp_instant_bonus_text', 'stamp_google_review_url',
+            'stamp_program_active', 'stamp_program_title', 'stamp_program_subtitle', 'stamp_qualifying_rules',
+            'stamp_instant_bonus_text', 'stamp_google_review_url',
             'instagram_url', 'facebook_url', 'tiktok_url', 'pinterest_url'
         ]
         widgets = {
@@ -173,8 +174,10 @@ class SiteSettingsForm(forms.ModelForm):
             'hero_subtitle': forms.Textarea(attrs={'class': 'form-input-styled', 'rows': 3, 'placeholder': 'Curated wardrobe staples, bespoke tailoring, and sustainably crafted pieces. Discover luxury made personal.'}),
             'about_story': forms.Textarea(attrs={'class': 'form-input-styled', 'rows': 4}),
             'about_mission': forms.Textarea(attrs={'class': 'form-input-styled', 'rows': 3}),
-            'stamp_program_title': forms.TextInput(attrs={'class': 'form-input-styled', 'placeholder': 'Mithila Sutra Privilege Stamp Card'}),
-            'stamp_program_subtitle': forms.Textarea(attrs={'class': 'form-input-styled', 'rows': 3}),
+            'stamp_program_active': forms.CheckboxInput(attrs={'class': 'h-5 w-5 text-[#651B32] focus:ring-[#C6A15B] border-slate-300 rounded'}),
+            'stamp_program_title': forms.TextInput(attrs={'class': 'form-input-styled', 'placeholder': 'MITHILA SUTRA PRIVILEGE STAMP CARD'}),
+            'stamp_program_subtitle': forms.Textarea(attrs={'class': 'form-input-styled', 'rows': 2}),
+            'stamp_qualifying_rules': forms.Textarea(attrs={'class': 'form-input-styled', 'rows': 3}),
             'stamp_instant_bonus_text': forms.TextInput(attrs={'class': 'form-input-styled'}),
             'stamp_google_review_url': forms.URLInput(attrs={'class': 'form-input-styled', 'placeholder': 'https://maps.app.goo.gl/...'}),
             'instagram_url': forms.URLInput(attrs={'class': 'form-input-styled'}),
@@ -319,6 +322,10 @@ class StampRewardForm(forms.ModelForm):
                 'class': 'w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] text-sm',
                 'rows': 3,
                 'placeholder': "Explain the reward, how it is claimed, or delivery details..."
+            }),
+            'expiry_days': forms.NumberInput(attrs={
+                'class': 'w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] text-sm',
+                'min': 0
             }),
             'order': forms.NumberInput(attrs={
                 'class': 'w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] text-sm',

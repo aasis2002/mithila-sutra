@@ -13,6 +13,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     initTransparentNavbar();
     initLuxuryLightbox();
+    initWhatsAppClickTracking();
 
     if (!prefersReducedMotion) {
       initHeroThreeParticles();
@@ -311,6 +312,50 @@
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') showIndex(currentIndex - 1);
       if (e.key === 'ArrowRight') showIndex(currentIndex + 1);
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   * 6. Deduplicated WhatsApp Click Tracking (Non-blocking sendBeacon)
+   * -------------------------------------------------------------------------- */
+  function initWhatsAppClickTracking() {
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href*="wa.me"]');
+      if (!link) return;
+
+      const uid =
+        (window.crypto && crypto.randomUUID && crypto.randomUUID()) ||
+        `wa-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+
+      let source = link.dataset.waSource || '';
+      if (!source) {
+        if (link.closest('header')) source = 'navbar';
+        else if (link.closest('#hero-heading, section[aria-labelledby="hero-heading"]')) source = 'hero';
+        else if (link.closest('#contact, section[aria-labelledby="contact-heading"]')) source = 'contact';
+        else if (link.closest('#collections')) source = 'collections';
+        else if (link.closest('article')) source = 'product_card';
+        else if (link.id === 'primary-inquire-btn') source = 'product_detail';
+        else if (link.closest('.fixed')) source = 'floating_button';
+        else source = 'hero';
+      }
+
+      const payload = JSON.stringify({
+        event_uid: uid,
+        product_id: link.dataset.productId || null,
+        source: source,
+      });
+
+      if (navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: 'application/json' });
+        navigator.sendBeacon('/api/track-whatsapp/', blob);
+      } else {
+        fetch('/api/track-whatsapp/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+          keepalive: true,
+        }).catch(() => {});
+      }
     });
   }
 })();

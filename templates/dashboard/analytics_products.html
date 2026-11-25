@@ -1,0 +1,97 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Product Performance — Mithila Sutra{% endblock %}
+{% block page_title %}Product Performance Analytics{% endblock %}
+
+{% block dashboard_content %}
+<div class="space-y-8">
+
+  <!-- Segment & Date Filters -->
+  <form method="GET" class="bg-white p-4 rounded-2xl border border-[#EADCCB] flex flex-wrap items-center justify-between gap-3 shadow-xs">
+    <div class="flex flex-wrap items-center gap-2">
+      <a href="?segment=all&period={{ dr.period }}" class="px-3.5 py-1.5 rounded-xl text-xs font-bold {% if segment == 'all' %}bg-[#651B32] text-[#FFF9F0]{% else %}bg-[#FFF9F0] border border-[#EADCCB]{% endif %}">All Pieces</a>
+      <a href="?segment=sarees&period={{ dr.period }}" class="px-3.5 py-1.5 rounded-xl text-xs font-bold {% if segment == 'sarees' %}bg-[#651B32] text-[#FFF9F0]{% else %}bg-[#FFF9F0] border border-[#EADCCB]{% endif %}">Sarees</a>
+      <a href="?segment=candles&period={{ dr.period }}" class="px-3.5 py-1.5 rounded-xl text-xs font-bold {% if segment == 'candles' %}bg-[#651B32] text-[#FFF9F0]{% else %}bg-[#FFF9F0] border border-[#EADCCB]{% endif %}">3D Candles</a>
+      <a href="?segment=new_arrivals&period={{ dr.period }}" class="px-3.5 py-1.5 rounded-xl text-xs font-bold {% if segment == 'new_arrivals' %}bg-[#651B32] text-[#FFF9F0]{% else %}bg-[#FFF9F0] border border-[#EADCCB]{% endif %}">New Arrivals</a>
+      <a href="?segment=featured&period={{ dr.period }}" class="px-3.5 py-1.5 rounded-xl text-xs font-bold {% if segment == 'featured' %}bg-[#651B32] text-[#FFF9F0]{% else %}bg-[#FFF9F0] border border-[#EADCCB]{% endif %}">Featured</a>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <input type="hidden" name="segment" value="{{ segment }}">
+      <input type="hidden" name="period" value="custom">
+      <input type="date" name="start_date" value="{{ dr.start_date }}" class="px-3 py-1.5 rounded-xl border border-[#EADCCB] bg-[#FFF9F0]">
+      <span>to</span>
+      <input type="date" name="end_date" value="{{ dr.end_date }}" class="px-3 py-1.5 rounded-xl border border-[#EADCCB] bg-[#FFF9F0]">
+      <button type="submit" class="px-4 py-1.5 rounded-xl bg-[#252020] text-[#C6A15B] font-bold">Filter</button>
+    </div>
+  </form>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">Tracked Product Views</span><div class="text-2xl font-serif font-bold mt-1">{{ total_product_views }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">Product WhatsApp Clicks</span><div class="text-2xl font-serif font-bold text-[#25D366] mt-1">{{ total_product_wa }}</div></div>
+    <div class="bg-white p-5 rounded-2xl border border-[#EADCCB]"><span class="text-[11px] uppercase font-bold text-[#651B32]">Active Pieces Ranked</span><div class="text-2xl font-serif font-bold mt-1">{{ ranking|length }}</div></div>
+  </div>
+
+  <!-- Category Popularity Chart -->
+  <div class="bg-white p-6 rounded-3xl border border-[#EADCCB]">
+    <h3 class="font-serif text-lg font-bold mb-4">Most Popular Categories (Views)</h3>
+    <div class="h-56"><canvas id="catViewsChart"></canvas></div>
+  </div>
+
+  <!-- Popular Products Ranking Table -->
+  <div class="bg-white rounded-3xl border border-[#EADCCB] overflow-hidden shadow-xs">
+    <div class="p-6 border-b border-[#EADCCB]">
+      <h3 class="font-serif text-lg font-bold">Product Engagement Ranking</h3>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-[#FFF9F0] text-[#651B32] uppercase tracking-wider font-bold border-b border-[#EADCCB]">
+          <tr>
+            <th class="px-5 py-3.5">Rank</th>
+            <th class="px-5 py-3.5">Product</th>
+            <th class="px-5 py-3.5">Category</th>
+            <th class="px-5 py-3.5">Tags</th>
+            <th class="px-5 py-3.5">Views</th>
+            <th class="px-5 py-3.5">Unique Views</th>
+            <th class="px-5 py-3.5">WhatsApp Clicks</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#EADCCB]/60">
+          {% for row in ranking %}
+            <tr class="hover:bg-[#FFF9F0]/60">
+              <td class="px-5 py-3.5 font-bold">#{{ forloop.counter }}</td>
+              <td class="px-5 py-3.5 font-semibold text-[#252020]">{{ row.product.name }}</td>
+              <td class="px-5 py-3.5">{{ row.product.category.name|default:"-" }}</td>
+              <td class="px-5 py-3.5 space-x-1">
+                {% if row.product.is_new_arrival %}<span class="px-2 py-0.5 rounded-full bg-[#651B32] text-[#FFF9F0] text-[10px] font-bold">New</span>{% endif %}
+                {% if row.product.is_featured %}<span class="px-2 py-0.5 rounded-full bg-[#C6A15B]/25 text-[#651B32] text-[10px] font-bold">Featured</span>{% endif %}
+              </td>
+              <td class="px-5 py-3.5 font-bold">{{ row.views }}</td>
+              <td class="px-5 py-3.5">{{ row.unique_views }}</td>
+              <td class="px-5 py-3.5 font-bold text-[#25D366]">{{ row.wa_clicks }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="px-5 py-8 text-center opacity-60">No products found in this segment.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const ctx = document.getElementById('catViewsChart');
+  if (!ctx || typeof Chart === 'undefined') return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: {{ cat_labels_json|safe }},
+      datasets: [{ label: 'Product Views', data: {{ cat_counts_json|safe }}, backgroundColor: ['#651B32', '#C6A15B', '#252020', '#9B7B3C'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+});
+</script>
+{% endblock %}

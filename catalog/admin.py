@@ -2,7 +2,8 @@ from django.contrib import admin
 from django.utils.html import format_html
 from .models import (
     Category, Product, ProductImage, SiteSettings, ContactInquiry,
-    StampReward, CustomerStampCard, StampRedemption
+    StampReward, CustomerStampCard, StampRedemption, StampAuditLog,
+    PageViewEvent, WhatsAppEnquiry
 )
 
 
@@ -91,8 +92,8 @@ class SiteSettingsAdmin(admin.ModelAdmin):
             'description': "Direct WhatsApp inquiries will open this phone number with the prefilled message."
         }),
         ("Privilege Stamp Card Program", {
-            'fields': ('stamp_program_title', 'stamp_program_subtitle', 'stamp_instant_bonus_text', 'stamp_google_review_url'),
-            'description': "Configure public copy and Google review linking for the loyalty rewards program."
+            'fields': ('stamp_program_active', 'stamp_program_title', 'stamp_program_subtitle', 'stamp_qualifying_rules', 'stamp_google_review_url'),
+            'description': "Configure the 5-Stamp Privilege Card program, qualifying rules, and optional voluntary Google review link."
         }),
         ("Currency & Regional Settings", {
             'fields': ('currency_symbol', 'currency_code')
@@ -166,19 +167,45 @@ class CustomerStampCardAdmin(admin.ModelAdmin):
     )
 
     def stamp_progress(self, obj):
-        filled = obj.current_stamps
-        unfilled = max(0, 10 - filled)
+        filled = min(obj.current_stamps, 5)
+        unfilled = max(0, 5 - filled)
         stars = '★' * filled + '☆' * unfilled
-        color = '#D4AF37' if filled >= 10 else ('#10B981' if filled >= 5 else '#6366F1')
+        color = '#C6A15B' if filled >= 5 else ('#651B32' if filled >= 3 else '#6366F1')
         return format_html(
-            '<span style="font-family: monospace; font-size: 1.1rem; color: {};">{}</span> (<b>{}/10</b>)',
+            '<span style="font-family: monospace; font-size: 1.1rem; color: {};">{}</span> (<b>{}/5</b>)',
             color, stars, filled
         )
-    stamp_progress.short_description = "Stamps (1-10)"
+    stamp_progress.short_description = "Stamps (1-5)"
 
 
 @admin.register(StampRedemption)
 class StampRedemptionAdmin(admin.ModelAdmin):
-    list_display = ('card', 'reward', 'redeemed_at', 'is_delivered', 'notes')
-    list_filter = ('is_delivered', 'redeemed_at')
-    search_fields = ('card__customer_name', 'card__phone_number', 'reward__title', 'notes')
+    list_display = ('redemption_code', 'card', 'reward', 'status', 'redeemed_by', 'redeemed_at', 'is_delivered')
+    list_filter = ('status', 'is_delivered', 'redeemed_at')
+    search_fields = ('redemption_code', 'card__customer_name', 'card__phone_number', 'reward__title', 'notes')
+    readonly_fields = ('redemption_code', 'redeemed_at')
+
+
+@admin.register(StampAuditLog)
+class StampAuditLogAdmin(admin.ModelAdmin):
+    list_display = ('card', 'action', 'stamps_delta', 'stamps_after', 'transaction_ref', 'staff_user', 'created_at')
+    list_filter = ('action', 'created_at')
+    search_fields = ('card__card_number', 'card__customer_name', 'transaction_ref', 'reason')
+    readonly_fields = ('card', 'action', 'stamps_delta', 'stamps_after', 'reason', 'transaction_ref', 'staff_user', 'created_at')
+
+
+@admin.register(PageViewEvent)
+class PageViewEventAdmin(admin.ModelAdmin):
+    list_display = ('path', 'product', 'traffic_source', 'device_type', 'is_returning', 'country', 'created_at')
+    list_filter = ('device_type', 'traffic_source', 'is_returning', 'created_at')
+    search_fields = ('path', 'visitor_id', 'referrer', 'utm_campaign')
+    readonly_fields = ('visitor_id', 'is_returning', 'path', 'page_title', 'referrer', 'traffic_source', 'utm_campaign', 'device_type', 'country', 'product', 'created_at')
+
+
+@admin.register(WhatsAppEnquiry)
+class WhatsAppEnquiryAdmin(admin.ModelAdmin):
+    list_display = ('reference', 'product', 'source', 'status', 'customer_name', 'follow_up_date', 'created_at')
+    list_editable = ('status', 'follow_up_date')
+    list_filter = ('status', 'source', 'created_at')
+    search_fields = ('reference', 'customer_name', 'customer_phone', 'notes', 'product__name')
+    readonly_fields = ('reference', 'event_uid', 'visitor_id', 'created_at', 'updated_at')

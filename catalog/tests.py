@@ -194,15 +194,15 @@ class WearWellDashboardTests(TestCase):
         })
         self.assertEqual(response.status_code, 302)
         card.refresh_from_db()
-        self.assertEqual(card.current_stamps, 6)
+        self.assertEqual(card.current_stamps, 5)
 
-        # Decrement
+        # Decrement (capped at 5 so decrement goes to 4)
         response = self.client.post(reverse('dashboard_stamp_card_adjust', kwargs={'pk': card.pk}), {
             'action': 'decrement'
         })
         self.assertEqual(response.status_code, 302)
         card.refresh_from_db()
-        self.assertEqual(card.current_stamps, 5)
+        self.assertEqual(card.current_stamps, 4)
 
     def test_dashboard_stamp_rewards_list_and_edit(self):
         self.client.login(username='staffadmin', password='securepassword123')
@@ -249,48 +249,146 @@ class StampCardStorefrontTests(TestCase):
         self.client = Client()
         self.reward_1 = StampReward.objects.create(
             stamp_number=1,
-            title="Google Review Bonus",
-            subtitle="Instant Bonus",
+            title="First Stamp",
+            subtitle="Your Mithila Sutra journey begins.",
             icon="⭐",
-            is_milestone_reward=True,
-            reward_value_npr="रू 500 Voucher",
+            is_milestone_reward=False,
             is_active=True
         )
         self.reward_5 = StampReward.objects.create(
             stamp_number=5,
-            title="Free Candle Tin",
-            subtitle="रू 1,850 Gift",
-            icon="🎁",
+            title="Grand Reward Unlocked!",
+            subtitle="Congratulations! You've completed all five stamps.",
+            icon="👑",
             is_milestone_reward=True,
-            reward_value_npr="रू 1,850",
+            reward_value_npr="Exclusive Atelier Gift",
+            reward_description="Handcrafted 3D Candle Gift Set",
             is_active=True
         )
         self.customer = CustomerStampCard.objects.create(
             customer_name="Pooja Shrestha",
             phone_number="9801234567",
-            current_stamps=6,
-            google_review_verified=True,
+            current_stamps=1,
             status="active"
         )
 
     def test_public_stamp_card_view(self):
         response = self.client.get(reverse('stamp_card'))
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Google Review Bonus")
-        self.assertContains(response, "Free Candle Tin")
+        self.assertContains(response, "First Stamp")
+        self.assertContains(response, "Grand Reward Unlocked!")
         self.assertContains(response, "Check Your Live Digital Card")
+        self.assertNotContains(response, "500 Voucher")
 
     def test_customer_phone_lookup_found(self):
         response = self.client.get(reverse('stamp_card'), {'phone': '9801234567'})
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Namaste, Pooja Shrestha!")
-        self.assertContains(response, "6 of 10 stamps")
-        self.assertContains(response, "Stamped ✓")
+        self.assertContains(response, "Pooja Shrestha")
+        self.assertContains(response, "4 out of 5 stamps")
+        self.assertFalse(self.customer.is_reward_unlocked)
 
     def test_customer_phone_lookup_not_found(self):
         response = self.client.get(reverse('stamp_card'), {'phone': '9800000000'})
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Number not registered yet")
+        self.assertContains(response, "Membership not found")
+
+
+class BusinessIntelligenceAndLoyaltyTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+        User = get_user_model()
+        self.staff = User.objects.create_user(username='bistaff', password='pw123456', is_staff=True)
+        self.cat = Category.objects.create(name="Silk Sarees", slug="silk-sarees")
+        self.prod = Product.objects.create(
+            name="Royal Mithila Saree",
+            slug="royal-mithila-saree",
+            category=self.cat,
+            is_new_arrival=True,
+            is_active=True
+        )
+        self.reward_5 = StampReward.objects.create(
+            stamp_number=5,
+            title="Grand Reward Unlocked!",
+            subtitle="Completed all 5 stamps",
+            icon="👑",
+            is_milestone_reward=True,
+            reward_value_npr="3D Candle Set",
+            is_active=True
+        )
+
+    def test_visitor_and_product_tracking(self):
+        from .models import PageViewEvent
+        self.client.get(reverse('home'))
+        self.client.get(reverse('product_detail', kwargs={'slug': self.prod.slug}))
+        self.assertEqual(PageViewEvent.objects.count(), 2)
+        self.assertEqual(PageViewEvent.objects.filter(product=self.prod).count(), 1)
+
+    def test_whatsapp_click_deduplication_and_crm(self):
+        import json
+        from .models import WhatsAppEnquiry
+        payload = json.dumps({'event_uid': 'evt-unique-1', 'product_id': self.prod.id, 'source': 'product_detail'})
+        r1 = self.client.post(reverse('track_whatsapp_click'), data=payload, content_type='application/json')
+        r2 = self.client.post(reverse('track_whatsapp_click'), data=payload, content_type='application/json')
+        self.assertEqual(r1.status_code, 200)
+        self.assertEqual(r2.json()['status'], 'duplicate_ignored')
+        self.assertEqual(WhatsAppEnquiry.objects.count(), 1)
+
+        enq = WhatsAppEnquiry.objects.first()
+        self.client.login(username='bistaff', password='pw123456')
+        self.client.post(reverse('dashboard_whatsapp_enquiries'), {
+            'action': 'update_status',
+            'enquiry_id': enq.pk,
+            'status': 'confirmed',
+            'notes': 'Confirmed order'
+        })
+        enq.refresh_from_db()
+        self.assertEqual(enq.status, 'confirmed')
+
+    def test_stamp_issuance_duplicate_tx_and_redemption(self):
+        from .models import StampAuditLog
+        card = CustomerStampCard.objects.create(customer_name="Sita Devi", phone_number="9840001122", current_stamps=4)
+        self.client.login(username='bistaff', password='pw123456')
+
+        # Issue 5th stamp with tx_ref
+        self.client.post(reverse('dashboard_stamp_card_detail', kwargs={'pk': card.pk}), {
+            'action': 'issue_stamp',
+            'reason': '5th purchase',
+            'transaction_ref': 'TX-1001'
+        })
+        card.refresh_from_db()
+        self.assertEqual(card.current_stamps, 5)
+        self.assertTrue(card.is_reward_unlocked)
+        self.assertEqual(StampAuditLog.objects.filter(card=card, action='issue').count(), 1)
+
+        # Redeem reward once
+        self.client.post(reverse('dashboard_stamp_card_detail', kwargs={'pk': card.pk}), {
+            'action': 'redeem_reward',
+            'reason': 'Handed over at studio'
+        })
+        # Attempt duplicate redemption
+        self.client.post(reverse('dashboard_stamp_card_detail', kwargs={'pk': card.pk}), {
+            'action': 'redeem_reward',
+            'reason': 'Duplicate attempt'
+        })
+        self.assertEqual(StampRedemption.objects.filter(card=card).count(), 1)
+
+    def test_all_bi_dashboard_routes_and_csv_export(self):
+        self.client.login(username='bistaff', password='pw123456')
+        for url_name in [
+            'dashboard_home',
+            'dashboard_analytics_traffic',
+            'dashboard_analytics_products',
+            'dashboard_whatsapp_enquiries',
+            'dashboard_rewards',
+            'dashboard_analytics_loyalty',
+            'dashboard_reports',
+        ]:
+            resp = self.client.get(reverse(url_name))
+            self.assertEqual(resp.status_code, 200, f"Failed on {url_name}")
+
+        csv_resp = self.client.get(reverse('dashboard_reports'), {'export': 'csv'})
+        self.assertEqual(csv_resp.status_code, 200)
+        self.assertIn('text/csv', csv_resp['Content-Type'])
 
 
 class ShowcaseAndHealthTests(TestCase):

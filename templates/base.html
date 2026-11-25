@@ -235,6 +235,11 @@
             Gallery
           </a>
 
+          <a href="{% url 'stamp_card' %}"
+            class="nav-item-text nav-link-luxury px-2.5 xl:px-3 py-2 rounded-lg hover:text-[#C6A15B] {% if request.resolver_match.url_name == 'stamp_card' %}active text-[#C6A15B] font-bold{% endif %}">
+            Privilege Card
+          </a>
+
           <a href="{% url 'contact' %}"
             class="nav-item-text nav-link-luxury px-2.5 xl:px-3 py-2 rounded-lg hover:text-[#C6A15B] {% if request.resolver_match.url_name == 'contact' %}active text-[#C6A15B] font-bold{% endif %}">
             Contact
@@ -352,6 +357,10 @@
         <a href="{% url 'gallery' %}" class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-[#252020] dark:text-[#FFF9F0] hover:bg-[#EADCCB]/50 dark:hover:bg-[#252020] {% if request.resolver_match.url_name == 'gallery' %}bg-[#651B32]/10 dark:bg-[#C6A15B]/15 text-[#651B32] dark:text-[#C6A15B] font-bold{% endif %}">
           <span>Gallery</span><span>&rsaquo;</span>
         </a>
+        <a href="{% url 'stamp_card' %}" class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-[#252020] dark:text-[#FFF9F0] hover:bg-[#EADCCB]/50 dark:hover:bg-[#252020] {% if request.resolver_match.url_name == 'stamp_card' %}bg-[#651B32]/10 dark:bg-[#C6A15B]/15 text-[#651B32] dark:text-[#C6A15B] font-bold{% endif %}">
+          <span>Privilege Stamp Card</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#651B32] text-[#FFF9F0]">VIP</span>
+        </a>
         <a href="{% url 'contact' %}" class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-[#252020] dark:text-[#FFF9F0] hover:bg-[#EADCCB]/50 dark:hover:bg-[#252020] {% if request.resolver_match.url_name == 'contact' %}bg-[#651B32]/10 dark:bg-[#C6A15B]/15 text-[#651B32] dark:text-[#C6A15B] font-bold{% endif %}">
           <span>Contact</span><span>&rsaquo;</span>
         </a>
@@ -423,6 +432,7 @@
             <li><a href="{% url 'new_arrivals' %}" class="hover:text-[#C6A15B] transition-colors">New Arrivals</a></li>
             <li><a href="{% url 'about' %}" class="hover:text-[#C6A15B] transition-colors">Our Story</a></li>
             <li><a href="{% url 'gallery' %}" class="hover:text-[#C6A15B] transition-colors">Gallery</a></li>
+            <li><a href="{% url 'stamp_card' %}" class="hover:text-[#C6A15B] transition-colors">Privilege Stamp Card</a></li>
             <li><a href="{% url 'contact' %}" class="hover:text-[#C6A15B] transition-colors">Contact</a></li>
           </ul>
         </div>

@@ -102,7 +102,7 @@
           <tr class="bg-[#F8F1E5]/70 text-[#080706] border-b border-[#E8DCCF] uppercase tracking-wider text-[10px] font-bold">
             <th class="py-4 px-5">Patron / Member ID</th>
             <th class="py-4 px-4">Contact &amp; Phone</th>
-            <th class="py-4 px-4">Progress (1-10)</th>
+            <th class="py-4 px-4">Progress (1-5)</th>
             <th class="py-4 px-4 text-center">Google Review</th>
             <th class="py-4 px-4">Status</th>
             <th class="py-4 px-4 text-center">Quick Stamp</th>
@@ -120,7 +120,7 @@
                   {{ card.customer_name|slice:":1"|upper }}
                 </div>
                 <div>
-                  <a href="{% url 'dashboard_stamp_card_edit' card.pk %}" class="font-bold text-sm text-[#080706] hover:text-[#641E2B] transition-colors block">
+                  <a href="{% url 'dashboard_stamp_card_detail' card.pk %}" class="font-bold text-sm text-[#080706] hover:text-[#641E2B] transition-colors block">
                     {{ card.customer_name }}
                   </a>
                   <span class="font-mono text-[10px] text-slate-500 font-semibold">{{ card.card_number }}</span>
@@ -144,12 +144,10 @@
                 <div class="flex items-center justify-between text-xs">
                   <span class="font-bold text-[#080706] flex items-center gap-1">
                     <span class="text-amber-500">★</span>
-                    <span>{{ card.current_stamps }} of 10</span>
+                    <span>{{ card.current_stamps }} of 5</span>
                   </span>
-                  {% if card.current_stamps >= 10 %}
-                  <span class="text-[10px] font-extrabold text-[#D4AF37] bg-[#080706] px-2 py-0.5 rounded-full uppercase">VIP 10★</span>
-                  {% elif card.current_stamps >= 5 %}
-                  <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Candle Unlocked</span>
+                  {% if card.current_stamps >= 5 %}
+                  <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">5/5 Unlocked</span>
                   {% endif %}
                 </div>
                 <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
