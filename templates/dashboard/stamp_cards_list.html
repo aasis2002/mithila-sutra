@@ -33,7 +33,7 @@
         👑
       </div>
       <div>
-        <span class="text-[11px] font-bold text-[#6E5C50] uppercase tracking-wider block">Lifetime VIPs</span>
+        <span class="text-[11px] font-bold text-[#6E5C50] uppercase tracking-wider block">Completed (5/5)</span>
         <span class="font-serif font-black text-2xl text-emerald-700">{{ vip_cards }}</span>
       </div>
     </div>
@@ -77,8 +77,8 @@
         <a href="{% url 'dashboard_stamp_cards' %}?status=active" class="px-3 py-1.5 rounded-xl font-bold transition-colors {% if current_status == 'active' %}bg-[#080706] text-[#F4D27A]{% else %}text-slate-600 hover:bg-slate-100{% endif %}">
           Active
         </a>
-        <a href="{% url 'dashboard_stamp_cards' %}?status=vip" class="px-3 py-1.5 rounded-xl font-bold transition-colors {% if current_status == 'vip' %}bg-[#080706] text-[#F4D27A]{% else %}text-slate-600 hover:bg-slate-100{% endif %}">
-          VIP 10★
+        <a href="{% url 'dashboard_stamp_cards' %}?status=completed" class="px-3 py-1.5 rounded-xl font-bold transition-colors {% if current_status == 'completed' %}bg-[#080706] text-[#F4D27A]{% else %}text-slate-600 hover:bg-slate-100{% endif %}">
+          5/5 Completed
         </a>
       </div>
 
@@ -103,7 +103,7 @@
             <th class="py-4 px-5">Patron / Member ID</th>
             <th class="py-4 px-4">Contact &amp; Phone</th>
             <th class="py-4 px-4">Progress (1-5)</th>
-            <th class="py-4 px-4 text-center">Google Review</th>
+            <th class="py-4 px-4 text-center">Voluntary Feedback</th>
             <th class="py-4 px-4">Status</th>
             <th class="py-4 px-4 text-center">Quick Stamp</th>
             <th class="py-4 px-5 text-right">Actions</th>
@@ -171,7 +171,7 @@
             <td class="py-4 px-4">
               {% if card.status == 'vip' %}
               <span class="text-[10px] uppercase font-extrabold px-2.5 py-1 rounded-md bg-[#080706] text-[#F4D27A] border border-[#D4AF37]/50">
-                👑 Lifetime VIP
+                👑 5/5 Completed
               </span>
               {% elif card.status == 'active' %}
               <span class="text-[10px] uppercase font-bold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800">

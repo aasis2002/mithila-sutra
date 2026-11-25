@@ -301,7 +301,7 @@ class StampRewardForm(forms.ModelForm):
             }),
             'subtitle': forms.TextInput(attrs={
                 'class': 'w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] text-sm',
-                'placeholder': "e.g. रू 1,850 Gift or 15% Lifetime"
+                'placeholder': "e.g. Your Mithila Sutra journey begins."
             }),
             'icon': forms.TextInput(attrs={
                 'class': 'w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] text-sm text-center text-lg',
@@ -312,11 +312,11 @@ class StampRewardForm(forms.ModelForm):
             }),
             'badge_text': forms.TextInput(attrs={
                 'class': 'w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] text-sm',
-                'placeholder': "e.g. Instant Bonus, Reward, Grand Finale"
+                'placeholder': "e.g. Grand Reward (Stamp 5)"
             }),
             'reward_value_npr': forms.TextInput(attrs={
                 'class': 'w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] text-sm',
-                'placeholder': "e.g. रू 1,850 Gift or रू 500 Voucher"
+                'placeholder': "e.g. Handcrafted 3D Candle Gift Set"
             }),
             'reward_description': forms.Textarea(attrs={
                 'class': 'w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] text-sm',

@@ -382,25 +382,25 @@ class StampReward(models.Model):
     )
     title = models.CharField(
         max_length=100,
-        help_text="Milestone title, e.g. 'Google Review', 'Free Candle Tin', 'Grand Finale'"
+        help_text="Milestone title, e.g. 'First Stamp', 'Grand Reward Unlocked!'"
     )
     subtitle = models.CharField(
         max_length=150,
-        help_text="Short subtitle, e.g. 'Instant Bonus', 'रू 1,850 Gift', '15% Lifetime'"
+        help_text="Short subtitle, e.g. 'Your Mithila Sutra journey begins.'"
     )
     icon = models.CharField(
         max_length=20,
         default="⭐",
-        help_text="Icon or emoji symbol (e.g. ⭐, 🪔, 🕯️, 🥻, 🎁, ✨, 🌸, 👑, 🏆)"
+        help_text="Icon or emoji symbol (e.g. ⭐, 🎁, ✨, 🏆, 👑)"
     )
     is_milestone_reward = models.BooleanField(
         default=False,
-        help_text="Check if this milestone unlocks a special gift or voucher (e.g. Stamp 5, Stamp 10)"
+        help_text="Check if this milestone unlocks the physical reward (Stamp 5 only)"
     )
     badge_text = models.CharField(
         max_length=50,
         blank=True,
-        help_text="Optional ribbon badge, e.g. 'Instant Bonus', 'Reward', 'Grand Finale'"
+        help_text="Optional ribbon badge, e.g. 'Grand Reward'"
     )
     reward_description = models.TextField(
         blank=True,
