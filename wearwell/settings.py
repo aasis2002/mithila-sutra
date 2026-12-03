@@ -31,7 +31,12 @@ RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
 if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
-# CSRF Trusted Origins for HTTPS hosting (Render, custom domain, or localhost)
+# PythonAnywhere automatic domain integration
+PYTHONANYWHERE_DOMAIN = os.environ.get('PYTHONANYWHERE_DOMAIN')
+if PYTHONANYWHERE_DOMAIN and '.pythonanywhere.com' not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append('.pythonanywhere.com')
+
+# CSRF Trusted Origins for HTTPS hosting (Render, PythonAnywhere, custom domain, or localhost)
 raw_csrf = os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '')
 if raw_csrf:
     CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in raw_csrf.split(',') if origin.strip()]
@@ -41,9 +46,11 @@ else:
         CSRF_TRUSTED_ORIGINS.append(f'https://{RENDER_EXTERNAL_HOSTNAME}')
         CSRF_TRUSTED_ORIGINS.append(f'http://{RENDER_EXTERNAL_HOSTNAME}')
 
-# Also allow wildcard onrender.com subdomains if specified or fallback
+# Also allow wildcard onrender.com / pythonanywhere.com subdomains if specified or fallback
 if any('.onrender.com' in host for host in ALLOWED_HOSTS):
     CSRF_TRUSTED_ORIGINS.append('https://*.onrender.com')
+if PYTHONANYWHERE_DOMAIN or any('.pythonanywhere.com' in host for host in ALLOWED_HOSTS) or '*' in ALLOWED_HOSTS:
+    CSRF_TRUSTED_ORIGINS.append('https://*.pythonanywhere.com')
 
 
 # Application definition
