@@ -19,6 +19,7 @@ class Command(BaseCommand):
         settings.address = "Namuna Marg, Biratnagar-01, Morang, Nepal"
         settings.currency_symbol = "रू"
         settings.currency_code = "NPR"
+        settings.stamp_program_active = True
         if not settings.whatsapp_number or settings.whatsapp_number == "15550192834":
             settings.whatsapp_number = os.environ.get('WHATSAPP_NUMBER', '9779800000000')
         settings.save()

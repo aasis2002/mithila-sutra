@@ -126,9 +126,9 @@ class SiteSettings(models.Model):
         return obj
 
     def clean_whatsapp_number(self):
-        """Sanitize phone number to keep only digits, falling back to WHATSAPP_NUMBER env var if unconfigured."""
+        """Sanitize phone number to keep only digits, falling back to WHATSAPP_NUMBER env var if blank."""
         raw = self.whatsapp_number or ""
-        if (not raw or raw == "15550192834") and os.environ.get("WHATSAPP_NUMBER"):
+        if not raw and os.environ.get("WHATSAPP_NUMBER"):
             raw = os.environ.get("WHATSAPP_NUMBER", "")
         return "".join(c for c in raw if c.isdigit())
 

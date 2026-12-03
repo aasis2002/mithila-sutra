@@ -286,6 +286,18 @@
         </a>
       </div>
 
+      <div class="p-4 rounded-2xl bg-[#FFF9F0] border border-[#C6A15B]/40 flex items-start gap-3">
+        {{ form.stamp_program_active }}
+        <div>
+          <label for="{{ form.stamp_program_active.id_for_label }}" class="text-xs font-bold text-slate-900 cursor-pointer block">
+            Privilege Stamp Card Program Active
+          </label>
+          <span class="text-[11px] text-slate-600">
+            Keep this checked so customers can view and look up their 5-Stamp Privilege Card on the website.
+          </span>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Stamp Program Headline</label>
@@ -293,20 +305,20 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Instant Review Bonus Callout</label>
-          {{ form.stamp_instant_bonus_text }}
+          <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Program Tagline</label>
+          {{ form.stamp_program_subtitle }}
         </div>
       </div>
 
       <div>
-        <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Program Narrative / Subtitle</label>
-        {{ form.stamp_program_subtitle }}
+        <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Qualifying Purchase Rules</label>
+        {{ form.stamp_qualifying_rules }}
       </div>
 
       <div>
-        <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Direct Google Review Destination Link</label>
+        <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">Optional Voluntary Feedback Link (Google)</label>
         {{ form.stamp_google_review_url }}
-        <p class="text-[11px] text-slate-500 mt-1">Direct Google Maps / Business Profile review link for customers. If empty, defaults to Biratnagar studio search.</p>
+        <p class="text-[11px] text-slate-500 mt-1">Optional voluntary feedback link (not tied to rewards). If empty, defaults to studio search.</p>
       </div>
     </div>
 
