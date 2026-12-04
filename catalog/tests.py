@@ -94,8 +94,13 @@ class WearWellStorefrontViewTests(TestCase):
         self.assertContains(response, "Classic Cashmere Sweater")
 
     def test_about_page(self):
+        self.settings.google_maps_url = "https://maps.app.goo.gl/mithilasutra"
+        self.settings.stamp_google_review_url = "https://g.page/r/mithilasutra/review"
+        self.settings.save()
         response = self.client.get(reverse('about'))
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "https://maps.app.goo.gl/mithilasutra")
+        self.assertContains(response, "https://g.page/r/mithilasutra/review")
 
     def test_contact_page_get(self):
         response = self.client.get(reverse('contact'))

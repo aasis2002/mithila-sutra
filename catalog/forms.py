@@ -147,7 +147,7 @@ class SiteSettingsForm(forms.ModelForm):
         fields = [
             'site_name', 'tagline', 'logo', 'favicon',
             'whatsapp_number', 'whatsapp_default_message',
-            'email', 'phone', 'address', 'business_hours',
+            'email', 'phone', 'address', 'google_maps_url', 'business_hours',
             'currency_symbol', 'currency_code',
             'hero_badge', 'hero_title', 'hero_subtitle',
             'about_story', 'about_mission',
@@ -166,6 +166,7 @@ class SiteSettingsForm(forms.ModelForm):
             'email': forms.EmailInput(attrs={'class': 'form-input-styled'}),
             'phone': forms.TextInput(attrs={'class': 'form-input-styled'}),
             'address': forms.Textarea(attrs={'class': 'form-input-styled', 'rows': 2, 'placeholder': 'Namuna Marg, Biratnagar-01, Morang, Nepal'}),
+            'google_maps_url': forms.URLInput(attrs={'class': 'form-input-styled', 'placeholder': 'https://maps.app.goo.gl/... (Google Business Profile link)'}),
             'business_hours': forms.TextInput(attrs={'class': 'form-input-styled', 'placeholder': 'Sun - Fri: 10:00 AM - 7:00 PM NPT'}),
             'currency_symbol': forms.TextInput(attrs={'class': 'form-input-styled', 'placeholder': 'रू'}),
             'currency_code': forms.TextInput(attrs={'class': 'form-input-styled', 'placeholder': 'NPR'}),

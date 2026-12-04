@@ -330,10 +330,11 @@ class AboutView(TemplateView):
         clean_num = settings.clean_whatsapp_number()
         import urllib.parse
         encoded_addr = urllib.parse.quote(settings.address)
-        context['google_maps_studio_url'] = f"https://www.google.com/maps/search/?api=1&query={encoded_addr}"
+        default_maps_url = f"https://www.google.com/maps/search/?api=1&query={encoded_addr}"
+        context['google_maps_studio_url'] = settings.google_maps_url or default_maps_url
         review_wa_text = f"Hello {settings.site_name} Concierge, I would like to leave feedback and review your collection from Biratnagar-01."
         context['feedback_whatsapp_url'] = f"https://wa.me/{clean_num}?text={urllib.parse.quote(review_wa_text)}"
-        context['google_review_url'] = f"https://www.google.com/maps/search/?api=1&query={encoded_addr}+Mithila+Sutra+Nepal"
+        context['google_review_url'] = settings.stamp_google_review_url or context['google_maps_studio_url']
         return context
 
 

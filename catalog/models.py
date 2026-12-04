@@ -36,6 +36,11 @@ class SiteSettings(models.Model):
     email = models.EmailField(default="concierge@wearwell.com")
     phone = models.CharField(max_length=40, default="+977 980-0000000")
     address = models.TextField(default="Namuna Marg, Biratnagar-01, Morang, Nepal")
+    google_maps_url = models.URLField(
+        blank=True,
+        default="",
+        help_text="Direct Google Business Profile / Google Maps link for Atelier Studio & Location"
+    )
     business_hours = models.CharField(max_length=150, default="Mon - Sat: 10:00 AM - 7:00 PM NPT")
     
     # Currency

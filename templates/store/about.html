@@ -319,63 +319,13 @@
             Scan with your phone camera to share your honest feedback, suggestions, or get in touch directly.
           </p>
 
-          <!-- SVG Luxury QR Code with Lotus Emblem -->
-          <div class="my-5 p-4 rounded-3xl bg-white shadow-md border-2 border-[#D4AF37]/50 max-w-[200px] mx-auto relative group-hover:scale-105 transition-transform duration-300">
-            <!-- Stylized QR Code SVG -->
-            <svg class="w-full h-auto aspect-square text-[#080706]" viewBox="0 0 100 100" fill="currentColor">
-              <!-- Corner Finder 1 (Top-Left) -->
-              <rect x="5" y="5" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="5"/>
-              <rect x="12" y="12" width="14" height="14" rx="2" fill="currentColor"/>
-              <!-- Corner Finder 2 (Top-Right) -->
-              <rect x="67" y="5" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="5"/>
-              <rect x="74" y="12" width="14" height="14" rx="2" fill="currentColor"/>
-              <!-- Corner Finder 3 (Bottom-Left) -->
-              <rect x="5" y="67" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="5"/>
-              <rect x="12" y="74" width="14" height="14" rx="2" fill="currentColor"/>
-              
-              <!-- Data Pattern Dots -->
-              <rect x="38" y="8" width="6" height="6" rx="1"/>
-              <rect x="48" y="8" width="6" height="6" rx="1"/>
-              <rect x="56" y="8" width="6" height="6" rx="1"/>
-              <rect x="38" y="18" width="6" height="6" rx="1"/>
-              <rect x="56" y="18" width="6" height="6" rx="1"/>
-              <rect x="38" y="28" width="6" height="6" rx="1"/>
-              <rect x="48" y="28" width="6" height="6" rx="1"/>
-              
-              <rect x="8" y="38" width="6" height="6" rx="1"/>
-              <rect x="18" y="38" width="6" height="6" rx="1"/>
-              <rect x="28" y="38" width="6" height="6" rx="1"/>
-              <rect x="8" y="48" width="6" height="6" rx="1"/>
-              <rect x="28" y="48" width="6" height="6" rx="1"/>
-              <rect x="8" y="56" width="6" height="6" rx="1"/>
-              <rect x="18" y="56" width="6" height="6" rx="1"/>
-              
-              <rect x="67" y="38" width="6" height="6" rx="1"/>
-              <rect x="77" y="38" width="6" height="6" rx="1"/>
-              <rect x="87" y="38" width="6" height="6" rx="1"/>
-              <rect x="67" y="48" width="6" height="6" rx="1"/>
-              <rect x="87" y="48" width="6" height="6" rx="1"/>
-              <rect x="77" y="56" width="6" height="6" rx="1"/>
-              
-              <rect x="38" y="67" width="6" height="6" rx="1"/>
-              <rect x="48" y="67" width="6" height="6" rx="1"/>
-              <rect x="56" y="67" width="6" height="6" rx="1"/>
-              <rect x="38" y="77" width="6" height="6" rx="1"/>
-              <rect x="56" y="87" width="6" height="6" rx="1"/>
-              <rect x="48" y="87" width="6" height="6" rx="1"/>
-              <rect x="67" y="67" width="6" height="6" rx="1"/>
-              <rect x="87" y="77" width="6" height="6" rx="1"/>
-              <rect x="77" y="87" width="6" height="6" rx="1"/>
-              <rect x="87" y="87" width="6" height="6" rx="1"/>
-              
-              <!-- Center Mithila Sutra Lotus Emblem -->
-              <circle cx="50" cy="50" r="13" fill="#080706" stroke="#D4AF37" stroke-width="2"/>
-              <path d="M50 42 C53 45 55 49 50 54 C45 49 47 45 50 42 Z" fill="#F4D27A"/>
-              <path d="M43 47 C46 48 48 51 46 54 C43 53 42 50 43 47 Z" fill="#D4AF37"/>
-              <path d="M57 47 C54 48 52 51 54 54 C57 53 58 50 57 47 Z" fill="#D4AF37"/>
-            </svg>
-            <span class="text-[9px] font-bold text-[#641E2B] uppercase tracking-wider block mt-1">Mithila Sutra QR</span>
-          </div>
+          <!-- Real Scannable QR Code for Google Review Link -->
+          <a href="{{ google_review_url }}" target="_blank" rel="noopener noreferrer"
+             class="block my-5 p-4 rounded-3xl bg-white shadow-md border-2 border-[#C6A15B]/70 max-w-[216px] mx-auto relative group-hover:scale-105 transition-transform duration-300"
+             title="Scan or click to open Google Review">
+            <div id="feedback-qr-code" class="w-full aspect-square flex items-center justify-center rounded-xl overflow-hidden bg-white p-1"></div>
+            <span class="text-[9px] font-bold text-[#651B32] uppercase tracking-[0.2em] block mt-2">Scan or Tap &bull; Mithila Sutra</span>
+          </a>
 
           <div class="flex items-center justify-center gap-1 text-amber-500 text-sm">
             <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
@@ -401,4 +351,28 @@
   </div>
 
 </div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const qrTarget = document.getElementById('feedback-qr-code');
+    const reviewUrl = "{{ google_review_url|escapejs }}";
+    if (!qrTarget || !reviewUrl || typeof qrcode === 'undefined') return;
+
+    const qr = qrcode(0, 'M');
+    qr.addData(reviewUrl);
+    qr.make();
+
+    qrTarget.innerHTML = qr.createSvgTag({ scalable: true, margin: 2 });
+    const svg = qrTarget.querySelector('svg');
+    if (svg) {
+      svg.setAttribute('class', 'w-full h-full');
+      svg.querySelectorAll('path').forEach((p) => {
+        p.setAttribute('fill', '#252020');
+      });
+    }
+  });
+</script>
 {% endblock %}

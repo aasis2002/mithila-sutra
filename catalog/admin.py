@@ -85,7 +85,7 @@ class SiteSettingsAdmin(admin.ModelAdmin):
             'fields': ('site_name', 'tagline', 'logo', 'favicon')
         }),
         ("Store Location & Contact Information", {
-            'fields': ('address', 'phone', 'email', 'business_hours')
+            'fields': ('address', 'google_maps_url', 'phone', 'email', 'business_hours')
         }),
         ("WhatsApp Concierge Integration", {
             'fields': ('whatsapp_number', 'whatsapp_default_message'),
